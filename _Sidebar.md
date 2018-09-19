@@ -1,4 +1,4 @@
-[App](App)
+[[App]]
 [Elements](Elements)
 [Element-Types-and-Methods](Element-Types-and-Methods)
 [Examples](Examples)
