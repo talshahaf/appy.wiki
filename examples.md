@@ -43,16 +43,16 @@ Counting user present intents.
 [collection attributes ref]: elements#collection-attributes
 [ListView ref]: methods#listview-extends-view
 [updating_list ref]: templates#updating-list
-[download_resource ref]: widget_module#download_resource-url-
+[download_resource ref]: widget_module#download_resourceurl
 [state ref]: state_config#state
 [configuration ref]: state_config#configurations
 [updating_text ref]: templates#updating-text
 [AdapterViewFlipper ref]: methods#adapterviewflipper-extends-view
 [refresh_button ref]: templates#refresh-button
 [background ref]: templates#background
-[request_permissions ref]: widget_module#request_permissions-permissions-timeout-none-
+[request_permissions ref]: widget_module#request_permissionspermissions-timeoutnone
 [AttributeFunction ref]: elements#attribute-functions
-[reset_refresh_buttons_if_needed ref]: templates#reset_refresh_buttons_if_needed-widget-views-
+[reset_refresh_buttons_if_needed ref]: templates#reset_refresh_buttons_if_neededwidget-views
 [java android ref]: java#android
 [__del__ ref]: widgets#unloading
 [post ref]: widgets#post

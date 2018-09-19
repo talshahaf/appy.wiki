@@ -28,7 +28,7 @@ Additionally, these helper methods are available:
 * `clean_global(self)` - Clean global state.
 
 ### Timers
-See [timers][timers ref].
+See [timers][timer ref].
 * `set_absolute_timer(self, seconds, f, **captures)` - Set a timer to an absolute time to be called once. Returns timer id.
 * `set_timeout(self, seconds, f, **captures)` - Set a timer to a relative time to be called once. Returns timer id.
 * `set_interval(self, seconds, f, **captures)` - Set a timer to an interval to be called multiple times. Returns timer id.

@@ -380,7 +380,7 @@ Use [RelativeLayout][RelativeLayout ref] with background to create shape element
 [elist getitem ref]: widget_module#elist-class
 [callback ref]: #callbacks
 [note image]: note.png
-[call_general_function ref]: widget_module#call_general_function-func-kwargs-
+[call_general_function ref]: widget_module#call_general_functionfunc-kwargs-
 [widget class ref]: widget_module#widget-class
 [layout attributes 1 example image]: layout_attributes1.png
 [inverted attributes right marked image]: inverted_right_marked.png
@@ -389,8 +389,8 @@ Use [RelativeLayout][RelativeLayout ref] with background to create shape element
 [all styles image]: styles.png
 [state ref]: state_config#state
 [bootstrap ref]: https://getbootstrap.com/docs/4.0/components/buttons/
-[download_resource ref]: widget_module#download_resource-url-
-[Widget.color ref]: widget_module#color-r-0-g-0-b-0-a-255-
+[download_resource ref]: widget_module#download_resourceurl
+[Widget.color ref]: widget_module#color-r0-g0-b0-a255
 [drawableParameters source ref]: https://android.googlesource.com/platform/frameworks/base/+/da996f390e17e16f2dfa60e972e7ebc4f868f37e/core/java/android/widget/RemoteViews.java#807
 [ImageView ref]: methods#imageview-extends-view
 [ImageButton ref]: methods#imagebutton-extends-imageview

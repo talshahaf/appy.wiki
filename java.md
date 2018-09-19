@@ -357,8 +357,8 @@ See [user present example][user present example ref]
 [clazz ref]: #new-and-clazz
 [new ref]: #new-and-clazz
 [Null ref]: #null
-[a.b.B class ref]: #java-class-a-b-b
+[a.b.B class ref]: #java-class-abb
 [note image]: note.png
 [__del__ ref]: widgets#unloading
-[widgets.java_context ref]: widget_module#java_context-
+[widgets.java_context ref]: widget_module#java_context
 [user present example ref]: examples#user-present

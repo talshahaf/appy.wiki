@@ -49,8 +49,8 @@ The second panel displays process crashes using the [faulthandler python module]
 [error indicator]: error_indicator.png
 [state ref]: state_config#state
 [timer ref]: widgets#timers
-[wipe_state ref]: widget_module#wipe_state-
-[restart ref]: widget_module#restart-
+[wipe_state ref]: widget_module#wipe_state
+[restart ref]: widget_module#restart
 [configuration ref]: state_config#configurations
 [faulthandler ref]: https://docs.python.org/3/library/faulthandler.html
 [correction ref]: setup#correcting-widget-size

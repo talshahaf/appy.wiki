@@ -83,7 +83,7 @@ Same as [`updating_text`][updating_text ref] except:
 [register_widget ref]: widgets#register_widget
 [refresh_button ref]: #refresh-button
 [background ref]: #background
-[reset_refresh_buttons_if_needed ref]: #reset_refresh_buttons_if_needed-widget-views-
+[reset_refresh_buttons_if_needed ref]: #reset_refresh_buttons_if_neededwidget-views
 [elist ref]: widget_module#elist-class
 [updating_text ref]: #updating-text
 [collection children ref]: elements#collection-attributes
