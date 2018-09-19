@@ -1,60 +1,60 @@
-## Correction
-Helper for adjusting dimensions (See [correction][correction ref]).
-* Calling [java methods][java method ref].
-* Using [callback captures][callback ref].
-* Using [layout attributes][layout attributes ref] and [inverted attributes][inverted attributes ref].
+## Correction  
+Helper for adjusting dimensions (See [correction][correction ref]).  
+* Calling [java methods][java method ref].  
+* Using [callback captures][callback ref].  
+* Using [layout attributes][layout attributes ref] and [inverted attributes][inverted attributes ref].  
 
-## Crypto
-A widget that monitors crypto currencies.
-* Using a [collection][collection attributes ref] ([`ListView`][ListView ref]).
-* Using [templates][templates ref] ([`updating_list`][updating_list ref]).
-* Displaying an image from url (See [`download_resource`][download_resource ref]).
-* Using [nonlocal state][state ref].
-* Using [configurations][configuration ref].
+## Crypto  
+A widget that monitors crypto currencies.  
+* Using a [collection][collection attributes ref] ([`ListView`][ListView ref]).  
+* Using [templates][templates ref] ([`updating_list`][updating_list ref]).  
+* Displaying an image from url (See [`download_resource`][download_resource ref]).  
+* Using [nonlocal state][state ref].  
+* Using [configurations][configuration ref].  
 
-## Bit Payoff
-* Using [templates][templates ref] ([`updating_text`][updating_text ref]).
+## Bit Payoff  
+* Using [templates][templates ref] ([`updating_text`][updating_text ref]).  
 
-## RSS
-A simple RSS viewer.
-* Using a [collection][collection attributes ref] ([`AdapterViewFlipper`][AdapterViewFlipper ref]).
-* Using [templates][templates ref] ([`refresh_button`][refresh_button ref] and [`background`][background ref]).
-* Displaying an image from url (See [`download_resource`][download_resource ref]).
+## RSS  
+A simple RSS viewer.  
+* Using a [collection][collection attributes ref] ([`AdapterViewFlipper`][AdapterViewFlipper ref]).  
+* Using [templates][templates ref] ([`refresh_button`][refresh_button ref] and [`background`][background ref]).  
+* Displaying an image from url (See [`download_resource`][download_resource ref]).  
 
-## Weather
-* Using [`request_permissions`][request_permissions ref].
-* Using [`AttributeFunction`][AttributeFunction ref].
-* Using [`reset_refresh_buttons_if_needed`][reset_refresh_buttons_if_needed ref].
+## Weather  
+* Using [`request_permissions`][request_permissions ref].  
+* Using [`AttributeFunction`][AttributeFunction ref].  
+* Using [`reset_refresh_buttons_if_needed`][reset_refresh_buttons_if_needed ref].  
 
-## User Present
-Counting user present intents.
-* Registering a [BroadcastReceiver][java android ref].
-* Using [`__del__`][__del__ ref].
-* Using [`post`][post ref].
-* Using [`Widget.by_name`][Widget.by_name ref].
-* Using [nonlocal state][state ref].
+## User Present  
+Counting user present intents.  
+* Registering a [BroadcastReceiver][java android ref].  
+* Using [`__del__`][__del__ ref].  
+* Using [`post`][post ref].  
+* Using [`Widget.by_name`][Widget.by_name ref].  
+* Using [nonlocal state][state ref].  
 
 
-[correction ref]: Getting-Started#correcting-widget-size
-[callback ref]: Elements#callbacks
-[layout attributes ref]: Elements#position-and-size
-[inverted layout attributes ref]: Elements#inverted-attributes
-[collection attributes ref]: Elements#collection-attributes
-[ListView ref]: Element-Types-and-Methods#listview-extends-view
-[updating_list ref]: Templates#updating-list
-[download_resource ref]: Widget-Module#download_resourceurl
-[state ref]: State-and-Configuration#state
-[configuration ref]: State-and-Configuration#configurations
-[updating_text ref]: Templates#updating-text
-[AdapterViewFlipper ref]: Element-Types-and-Methods#adapterviewflipper-extends-view
-[refresh_button ref]: Templates#refresh-button
-[background ref]: Templates#background
-[request_permissions ref]: Widget-Module#request_permissionspermissions-timeoutnone
-[AttributeFunction ref]: Elements#attribute-functions
-[reset_refresh_buttons_if_needed ref]: Templates#reset_refresh_buttons_if_neededwidget-views
-[java android ref]: Java-Interface#android
-[__del__ ref]: Widgets#unloading
-[post ref]: Widgets#post
-[Widget.by_name ref]: Widget-Module#creating-widget-instances
-[templates ref]: Templates
-[java method ref]: Java-Interface#fields-and-methods
+[correction ref]: Getting-Started#correcting-widget-size  
+[callback ref]: Elements#callbacks  
+[layout attributes ref]: Elements#position-and-size  
+[inverted layout attributes ref]: Elements#inverted-attributes  
+[collection attributes ref]: Elements#collection-attributes  
+[ListView ref]: Element-Types-and-Methods#listview-extends-view  
+[updating_list ref]: Templates#updating-list  
+[download_resource ref]: Widget-Module#download_resourceurl  
+[state ref]: State-and-Configuration#state  
+[configuration ref]: State-and-Configuration#configurations  
+[updating_text ref]: Templates#updating-text  
+[AdapterViewFlipper ref]: Element-Types-and-Methods#adapterviewflipper-extends-view  
+[refresh_button ref]: Templates#refresh-button  
+[background ref]: Templates#background  
+[request_permissions ref]: Widget-Module#request_permissionspermissions-timeoutnone  
+[AttributeFunction ref]: Elements#attribute-functions  
+[reset_refresh_buttons_if_needed ref]: Templates#reset_refresh_buttons_if_neededwidget-views  
+[java android ref]: Java-Interface#android  
+[__del__ ref]: Widgets#unloading  
+[post ref]: Widgets#post  
+[Widget.by_name ref]: Widget-Module#creating-widget-instances  
+[templates ref]: Templates  
+[java method ref]: Java-Interface#fields-and-methods  

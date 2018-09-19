@@ -1,405 +1,405 @@
-Every widget is composed of elements.
+Every widget is composed of elements.  
 
-## Available Elements
-Available non-collection elements are:
-* [ImageView][ImageView ref]
-* [ImageButton][ImageButton ref]
-* [TextView][TextView ref]
-* [Button][Button ref]
-* [Chronometer][Chronometer ref]
-* [RelativeLayout][RelativeLayout ref]
+## Available Elements  
+Available non-collection elements are:  
+* [ImageView][ImageView ref]  
+* [ImageButton][ImageButton ref]  
+* [TextView][TextView ref]  
+* [Button][Button ref]  
+* [Chronometer][Chronometer ref]  
+* [RelativeLayout][RelativeLayout ref]  
 
-Collections are elements which displays their children in various ways.
-Available collections are:
-* [GridView][GridView ref]
-* [AdapterViewFlipper][AdapterViewFlipper ref]
-* [StackView][StackView ref]
-* [ListView][ListView ref]
+Collections are elements which displays their children in various ways.  
+Available collections are:  
+* [GridView][GridView ref]  
+* [AdapterViewFlipper][AdapterViewFlipper ref]  
+* [StackView][StackView ref]  
+* [ListView][ListView ref]  
 
-## Attributes
-### Basic Attributes
-All elements have these basic attributes:
-* `id` - (read-only) used to differentiate elements. Use [`elist.find_id`][elist find_id ref] to search for elements by `id`. An element's `id` is always unique.
-* `name` - optional attribute given to elements. Use [`elist.find_name`][elist find_name ref] and [`elist.__getitem__`][elist getitem ref] to search by name.
-* `tag` - general purpose `AttrDict`. Must be picklable.
-* `type` - (read-only) the element's type as a string.
-* `click` - set [callback (callable or tuple)][callback ref] accepting `(widget, views, view)` to be called when the element is clicked.
+## Attributes  
+### Basic Attributes  
+All elements have these basic attributes:  
+* `id` - (read-only) used to differentiate elements. Use [`elist.find_id`][elist find_id ref] to search for elements by `id`. An element's `id` is always unique.  
+* `name` - optional attribute given to elements. Use [`elist.find_name`][elist find_name ref] and [`elist.__getitem__`][elist getitem ref] to search by name.  
+* `tag` - general purpose `AttrDict`. Must be picklable.  
+* `type` - (read-only) the element's type as a string.  
+* `click` - set [callback (callable or tuple)][callback ref] accepting `(widget, views, view)` to be called when the element is clicked.  
 
-And [layout attributes][layout attributes ref]
+And [layout attributes][layout attributes ref]  
 
-```py
-from appy.widgets import register_widget, Button
+```py  
+from appy.widgets import register_widget, Button  
 
-def onclick(widget, views):
-    # searching views by name (__getitem__)
-    btn = views['btn']
-    # using tag dict to store click count
-    btn.tag.counter += 1
-    # update text to the current click count
-    btn.text = str(btn.tag.counter)
-    
-def create(widget):
-    btn = Button()
-    btn.name = 'btn'
-    btn.tag.counter = 0
-    btn.text = '0'
-    # setting click callback
-    btn.click = onclick
-    return [btn]
-    
-register_widget('click counter', create)
-```
+def onclick(widget, views):  
+    # searching views by name (__getitem__)  
+    btn = views['btn']  
+    # using tag dict to store click count  
+    btn.tag.counter += 1  
+    # update text to the current click count  
+    btn.text = str(btn.tag.counter)  
+  
+def create(widget):  
+    btn = Button()  
+    btn.name = 'btn'  
+    btn.tag.counter = 0  
+    btn.text = '0'  
+    # setting click callback  
+    btn.click = onclick  
+    return [btn]  
+  
+register_widget('click counter', create)  
+```  
 
-Additionally, each element has [specific attributes][methods ref].
+Additionally, each element has [specific attributes][methods ref].  
 
-### Collection Attributes
-All collection elements have these attributes:
-* `children` - a list of elists. Each elist is a child.
-* `itemclick` - set [callback (callable or tuple)][callback ref] accepting `(widget, views, collection, position, view)` to be called when a child is clicked. Note that button children will not always trigger an itemclick event.
+### Collection Attributes  
+All collection elements have these attributes:  
+* `children` - a list of elists. Each elist is a child.  
+* `itemclick` - set [callback (callable or tuple)][callback ref] accepting `(widget, views, collection, position, view)` to be called when a child is clicked. Note that button children will not always trigger an itemclick event.  
 
-The `itemclick` callback can return True to indicate the event has been handled. Otherwise, a `click` event will be generated for the specific element clicked.
+The `itemclick` callback can return True to indicate the event has been handled. Otherwise, a `click` event will be generated for the specific element clicked.  
 
-> -----------------------------------------------------------------------------
-> ### ![][note image] Note
-> `itemclick` can usually be replaced with click with captures (tuple).
->
-> -----------------------------------------------------------------------------
+> -----------------------------------------------------------------------------  
+> ### ![][note image] Note  
+> `itemclick` can usually be replaced with click with captures (tuple).  
+>  
+> -----------------------------------------------------------------------------  
 
-```py
-from appy.widgets import register_widget, TextView, ListView
+```py  
+from appy.widgets import register_widget, TextView, ListView  
 
-# we don't have to accept all arguments (collection, view)
-def itemclick(widget, views, position):
-    print(f'{position} was clicked')
-    # returning None will cause click callbacks to be called. (there aren't any here)
-    
-def create(widget):
-    lst = ListView(top=30, children=[TextView() for i in range(5)])
-    lst.itemclick = itemclick
-    return [lst]
+# we don't have to accept all arguments (collection, view)  
+def itemclick(widget, views, position):  
+    print(f'{position} was clicked')  
+    # returning None will cause click callbacks to be called. (there aren't any here)  
+  
+def create(widget):  
+    lst = ListView(top=30, children=[TextView() for i in range(5)])  
+    lst.itemclick = itemclick  
+    return [lst]  
 
-register_widget('collections', create)
-```
+register_widget('collections', create)  
+```  
 
-Or alternatively, without using `itemclick`:
+Or alternatively, without using `itemclick`:  
 
-```py
-from appy.widgets import register_widget, TextView, ListView
+```py  
+from appy.widgets import register_widget, TextView, ListView  
 
-# we don't have to accept all arguments (view)
-def click(widget, views, position):
-    print(f'{position} was clicked')
-    
-def create(widget):
-    lst = ListView(top=30)
-    lst.children = [TextView(name='txt', click=(click, dict(position=i))) for i in range(5)]
-    return [lst]
+# we don't have to accept all arguments (view)  
+def click(widget, views, position):  
+    print(f'{position} was clicked')  
+  
+def create(widget):  
+    lst = ListView(top=30)  
+    lst.children = [TextView(name='txt', click=(click, dict(position=i))) for i in range(5)]  
+    return [lst]  
 
-register_widget('collections2', create)
-```
+register_widget('collections2', create)  
+```  
 
-> -----------------------------------------------------------------------------
-> ### ![][note image] Note
-> Collection `children` attribute is a list of lists, to allow for multiple elements per child.
-> Therefore, one dimensional lists are automatically adapted, and accessing a child by index will return an [`elist`][elist ref]:
-> ```py
-> # Using lst from the previous code box
-> # child is a list of elements
-> child = lst.children[3]
-> # using the name attribute we set in the example above
-> txt = child['txt']
-> ```
->
-> -----------------------------------------------------------------------------
+> -----------------------------------------------------------------------------  
+> ### ![][note image] Note  
+> Collection `children` attribute is a list of lists, to allow for multiple elements per child.  
+> Therefore, one dimensional lists are automatically adapted, and accessing a child by index will return an [`elist`][elist ref]:  
+> ```py  
+> # Using lst from the previous code box  
+> # child is a list of elements  
+> child = lst.children[3]  
+> # using the name attribute we set in the example above  
+> txt = child['txt']  
+> ```  
+>  
+> -----------------------------------------------------------------------------  
 
-> -----------------------------------------------------------------------------
-> ### ![][note image] Note
-> All attributes are saved only upon successful return from the current callback (without raising an exception).
-> If you want to save data immediately, use [`state`][state ref].
->
-> -----------------------------------------------------------------------------
+> -----------------------------------------------------------------------------  
+> ### ![][note image] Note  
+> All attributes are saved only upon successful return from the current callback (without raising an exception).  
+> If you want to save data immediately, use [`state`][state ref].  
+>  
+> -----------------------------------------------------------------------------  
 
-## Callbacks
-All callbacks are called using [`call_general_function`][call_general_function ref] which accepts a callable object or a tuple (pair).
-If a tuple is passed, the first element is the callable object and the second element is a `dict` of captures which will be passed to the callable when it is called (if it chooses to accept them).
-The tuple must be picklable.
+## Callbacks  
+All callbacks are called using [`call_general_function`][call_general_function ref] which accepts a callable object or a tuple (pair).  
+If a tuple is passed, the first element is the callable object and the second element is a `dict` of captures which will be passed to the callable when it is called (if it chooses to accept them).  
+The tuple must be picklable.  
 
-```py
-from appy.widgets import register_widget
+```py  
+from appy.widgets import register_widget  
 
-# only b is passed to create
-def create(widget, b):
-    print(b) # prints 2
-    return [] # empty widget
-    
-# all captures are passed
-def update(widget, views, **kwargs):
-    print(kwargs) # prints {'c': 3, 'd': 4}
+# only b is passed to create  
+def create(widget, b):  
+    print(b) # prints 2  
+    return [] # empty widget  
+  
+# all captures are passed  
+def update(widget, views, **kwargs):  
+    print(kwargs) # prints {'c': 3, 'd': 4}  
 
-register_widget('callbacks', (create, dict(a=1, b=2)), (update, dict(c=3, d=4)))
-```
+register_widget('callbacks', (create, dict(a=1, b=2)), (update, dict(c=3, d=4)))  
+```  
 
-## Position and size
-Each element's position and size are determined using it's layout attributes.
-Each layout attribute is a linear combination of other layout attributes (any element's layout attribute).
-Available layout attributes are:
-* `width`
-* `height`
-* `top`
-* `bottom`
-* `left`
-* `right`
-* `vcenter` (vertical)
-* `hcenter` (horizontal)
+## Position and size  
+Each element's position and size are determined using it's layout attributes.  
+Each layout attribute is a linear combination of other layout attributes (any element's layout attribute).  
+Available layout attributes are:  
+* `width`  
+* `height`  
+* `top`  
+* `bottom`  
+* `left`  
+* `right`  
+* `vcenter` (vertical)  
+* `hcenter` (horizontal)  
 
-The [`Widget`][widget class ref] class (`widget` callback parameter) also has layout attributes representing the entire widget.
+The [`Widget`][widget class ref] class (`widget` callback parameter) also has layout attributes representing the entire widget.  
 
-For example:
-```py
-from appy.widgets import Button, register_widget
+For example:  
+```py  
+from appy.widgets import Button, register_widget  
 
-def create(widget):
-    btn1 = Button(text='1')
-    btn2 = Button(text='2')
-    # two buttons centered horizontally
-    btn1.hcenter = widget.hcenter
-    btn2.hcenter = widget.hcenter
-    btn1.top = 30
-    # btn2 is 30px below btn1 (top + height)
-    btn2.top = btn1.top + btn1.height + 30
-    return [btn1, btn2]
+def create(widget):  
+    btn1 = Button(text='1')  
+    btn2 = Button(text='2')  
+    # two buttons centered horizontally  
+    btn1.hcenter = widget.hcenter  
+    btn2.hcenter = widget.hcenter  
+    btn1.top = 30  
+    # btn2 is 30px below btn1 (top + height)  
+    btn2.top = btn1.top + btn1.height + 30  
+    return [btn1, btn2]  
 
-register_widget('layout attributes', create)
-```
+register_widget('layout attributes', create)  
+```  
 
-![layout attributes][layout attributes 1 example image]
+![layout attributes][layout attributes 1 example image]  
 
-Any linear combination of references are allowed:
-```py
-btn1 = Button(text='1')
-btn2 = Button(text='2')
-# arbitrary linear relations
-btn1.top = widget.height / 5
-btn2.top = 30 - btn1.height * 3 + widget.width / 4 + 15
-```
+Any linear combination of references are allowed:  
+```py  
+btn1 = Button(text='1')  
+btn2 = Button(text='2')  
+# arbitrary linear relations  
+btn1.top = widget.height / 5  
+btn2.top = 30 - btn1.height * 3 + widget.width / 4 + 15  
+```  
 
-### Inverted Attributes
-Because `element.top + element.height` is long and ugly, we might be tempted to do the following:
-```py
-...
+### Inverted Attributes  
+Because `element.top + element.height` is long and ugly, we might be tempted to do the following:  
+```py  
+...  
 
-btn1 = Button(text='1')
-btn2 = Button(text='2')
+btn1 = Button(text='1')  
+btn2 = Button(text='2')  
 
-btn1.top = 30
-btn2.top = btn1.bottom + 30
+btn1.top = 30  
+btn2.top = btn1.bottom + 30  
 
-...
-```
+...  
+```  
 
-Which results in:
-![inverted attributes wrong][inverted attributes wrong image]
+Which results in:  
+![inverted attributes wrong][inverted attributes wrong image]  
 
-The problem here is that `btn1.bottom` is the distance from the bottom of `btn1` to the bottom of the widget and `btn2.top` is the distance from the top of btn1 from the top of the widget.
-To solve this every layout attribute has an inverted counterpart prefixed with 'i'.
-For example: `btn1.ibottom` is the distance from the top of the widget to the bottom of `btn1` (as opposed `btn1.bottom`, which is the distance from the bottom of the widget to the bottom of `btn1`).
-Referencing this in `btn2.top` gives us exactly what we wanted above.
-```py
-...
+The problem here is that `btn1.bottom` is the distance from the bottom of `btn1` to the bottom of the widget and `btn2.top` is the distance from the top of btn1 from the top of the widget.  
+To solve this every layout attribute has an inverted counterpart prefixed with 'i'.  
+For example: `btn1.ibottom` is the distance from the top of the widget to the bottom of `btn1` (as opposed `btn1.bottom`, which is the distance from the bottom of the widget to the bottom of `btn1`).  
+Referencing this in `btn2.top` gives us exactly what we wanted above.  
+```py  
+...  
 
-btn1 = Button(text='1')
-btn2 = Button(text='2')
+btn1 = Button(text='1')  
+btn2 = Button(text='2')  
 
-btn1.top = 30
-btn2.top = btn1.ibottom + 30
+btn1.top = 30  
+btn2.top = btn1.ibottom + 30  
 
-...
-```
+...  
+```  
 
-![inverted attributes][inverted attributes right marked image]
+![inverted attributes][inverted attributes right marked image]  
 
-> -----------------------------------------------------------------------------
-> ### ![][note image] Note
-> Inverted attributes should be used only when referencing opposite attributes (left-right, top-bottom),
-> i.e.
->  ```py
->   btn2.bottom = btn1.itop
->   btn2.top = btn1.ibottom
->   btn2.bottom = btn1.bottom
->  ```
-> are probably 'what you meant to do'.
->
-> -----------------------------------------------------------------------------
+> -----------------------------------------------------------------------------  
+> ### ![][note image] Note  
+> Inverted attributes should be used only when referencing opposite attributes (left-right, top-bottom),  
+> i.e.  
+>  ```py  
+>   btn2.bottom = btn1.itop  
+>   btn2.top = btn1.ibottom  
+>   btn2.bottom = btn1.bottom  
+>  ```  
+> are probably 'what you meant to do'.  
+>  
+> -----------------------------------------------------------------------------  
 
-`vcenter` and `hcenter` are defined from the top and left sides respectively:
-```py
-from appy.widgets import Button, register_widget
+`vcenter` and `hcenter` are defined from the top and left sides respectively:  
+```py  
+from appy.widgets import Button, register_widget  
 
-def create(widget):
-    btn1 = Button(text='1')
-    btn2 = Button(text='2')
-    # two buttons centered horizontally
-    btn1.hcenter = widget.hcenter
-    btn2.hcenter = widget.hcenter
-    # center around the vertical center without overlapping
-    btn1.bottom = widget.ivcenter
-    btn2.top = widget.vcenter
-    return [btn1, btn2]
+def create(widget):  
+    btn1 = Button(text='1')  
+    btn2 = Button(text='2')  
+    # two buttons centered horizontally  
+    btn1.hcenter = widget.hcenter  
+    btn2.hcenter = widget.hcenter  
+    # center around the vertical center without overlapping  
+    btn1.bottom = widget.ivcenter  
+    btn2.top = widget.vcenter  
+    return [btn1, btn2]  
 
-register_widget('inverted layout attributes', create)
-```
-![layout attributes example 2][layout attributes 2 example image]
+register_widget('inverted layout attributes', create)  
+```  
+![layout attributes example 2][layout attributes 2 example image]  
 
-### Units
-All layout attribute values can include units:
-```py
-Button(text='1', top='5dp')
-```
+### Units  
+All layout attribute values can include units:  
+```py  
+Button(text='1', top='5dp')  
+```  
 
-Supported units are:
-* `dp` - Density independent pixels
-* `sp` - Scale independent pixels
-* `in` - Inches
-* `mm` - Millimeters
-* `px` - Pixels
+Supported units are:  
+* `dp` - Density independent pixels  
+* `sp` - Scale independent pixels  
+* `in` - Inches  
+* `mm` - Millimeters  
+* `px` - Pixels  
 
-If no unit is provided, `px` is used.
+If no unit is provided, `px` is used.  
 
-### Attribute functions
-`min` and `max` functions can also be used in layout attributes:
-```py
-from appy.widgets import ImageView, register_widget, AttributeFunctions
+### Attribute functions  
+`min` and `max` functions can also be used in layout attributes:  
+```py  
+from appy.widgets import ImageView, register_widget, AttributeFunctions  
 
-def create(widget):
-    image = ImageView()
-    # maintain aspect ratio
-    image.adjustViewBounds = True
-    # image width will be half the width of the widget but not wider than 400 pixels.
-    image.width = AttributeFunctions.min(400, widget.width / 2)
-    
-register_widget('attribute functions example', create)
-```
+def create(widget):  
+    image = ImageView()  
+    # maintain aspect ratio  
+    image.adjustViewBounds = True  
+    # image width will be half the width of the widget but not wider than 400 pixels.  
+    image.width = AttributeFunctions.min(400, widget.width / 2)  
+  
+register_widget('attribute functions example', create)  
+```  
 
-> -----------------------------------------------------------------------------
-> ### ![][note image] Note
-> Attribute functions cannot be added to or multiplied by other values:
-> ```py
->  # this will not work
->  image.width = AttributeFunctions.min(400, widget.width / 2) + 15
->  # do this instead
->  image.width = AttributeFunctions.min(400 + 15, widget.width / 2 + 15)
-> ```
-> 
-> -----------------------------------------------------------------------------
+> -----------------------------------------------------------------------------  
+> ### ![][note image] Note  
+> Attribute functions cannot be added to or multiplied by other values:  
+> ```py  
+>  # this will not work  
+>  image.width = AttributeFunctions.min(400, widget.width / 2) + 15  
+>  # do this instead  
+>  image.width = AttributeFunctions.min(400 + 15, widget.width / 2 + 15)  
+> ```  
+>  
+> -----------------------------------------------------------------------------  
 
-### Style
-Styling of `Button` and `ImageButton` is available using the `style` attribute.
-The button styles were inspired from [bootstrap][bootstrap ref].
-Available button styles are:
-* `{name}`
-* `outline_{name}`
-* `{name}_sml`
-* `outline_{name}_sml`
-* `{name}_lg`
-* `outline_{name}_lg`
-* `{name}_pad`
-* `outline_{name}_pad`
-* `{name}_nopad`
-* `outline_{name}_nopad`
+### Style  
+Styling of `Button` and `ImageButton` is available using the `style` attribute.  
+The button styles were inspired from [bootstrap][bootstrap ref].  
+Available button styles are:  
+* `{name}`  
+* `outline_{name}`  
+* `{name}_sml`  
+* `outline_{name}_sml`  
+* `{name}_lg`  
+* `outline_{name}_lg`  
+* `{name}_pad`  
+* `outline_{name}_pad`  
+* `{name}_nopad`  
+* `outline_{name}_nopad`  
 
 
-* `{name}_oval`
-* `outline_{name}_oval`
-* `{name}_oval_sml`
-* `outline_{name}_oval_sml`
-* `{name}_oval_lg`
-* `outline_{name}_oval_lg`
-* `{name}_oval_pad`
-* `outline_{name}_oval_pad`
-* `{name}_oval_nopad`
-* `outline_{name}_oval_nopad`
- 
-Where `{name}` can be:
-* `primary`
-* `secondary`
-* `success`
-* `danger`
-* `warning`
-* `info`
-* `light`
-* `dark`
+* `{name}_oval`  
+* `outline_{name}_oval`  
+* `{name}_oval_sml`  
+* `outline_{name}_oval_sml`  
+* `{name}_oval_lg`  
+* `outline_{name}_oval_lg`  
+* `{name}_oval_pad`  
+* `outline_{name}_oval_pad`  
+* `{name}_oval_nopad`  
+* `outline_{name}_oval_nopad`  
+  
+Where `{name}` can be:  
+* `primary`  
+* `secondary`  
+* `success`  
+* `danger`  
+* `warning`  
+* `info`  
+* `light`  
+* `dark`  
 
-Available styles:
-![available styles][all styles image]
+Available styles:  
+![available styles][all styles image]  
 
-### Alignment
-The `alignment` attribute affects only `TextView`, available alignments are:
-* `top`, `top_left`, `top_center`, `top_right`, `top_start`, `top_end`
-* `left`, `start`, `right`, `end`
-* `center`, `center_horizontal`, `center_vertical`, `center_left`, `center_start`, `center_right`, `center_end`
-* `bottom`, `bottom_left`, `bottom_center`, `bottom_right`, `bottom_start`, `bottom_end`
+### Alignment  
+The `alignment` attribute affects only `TextView`, available alignments are:  
+* `top`, `top_left`, `top_center`, `top_right`, `top_start`, `top_end`  
+* `left`, `start`, `right`, `end`  
+* `center`, `center_horizontal`, `center_vertical`, `center_left`, `center_start`, `center_right`, `center_end`  
+* `bottom`, `bottom_left`, `bottom_center`, `bottom_right`, `bottom_start`, `bottom_end`  
 
-### Tint and background
-Tinting relies on the undocumented [RemoteViews.drawableParameters][drawableParameters source ref].
-This method can be called directly using the `drawableParameters` attribute, or using these helper attributes:
-* tint(int) - 0xAARRGGBB (you can use [Widget.color][Widget.color ref])
-* backgroundTint(int) - 0xAARRGGBB (you can use [widget.color][widget.color ref])
-* alpha(int) - 0-255
-* backgroundAlpha(int) - 0-255
+### Tint and background  
+Tinting relies on the undocumented [RemoteViews.drawableParameters][drawableParameters source ref].  
+This method can be called directly using the `drawableParameters` attribute, or using these helper attributes:  
+* tint(int) - 0xAARRGGBB (you can use [Widget.color][Widget.color ref])  
+* backgroundTint(int) - 0xAARRGGBB (you can use [widget.color][widget.color ref])  
+* alpha(int) - 0-255  
+* backgroundAlpha(int) - 0-255  
 
-Background can be any [saved image][download_resource ref] or resource.
-For convenience, the following shapes are available:
-* `rounded_rect`
-* `rect`
-* `oval`
+Background can be any [saved image][download_resource ref] or resource.  
+For convenience, the following shapes are available:  
+* `rounded_rect`  
+* `rect`  
+* `oval`  
 
-Color can be added using `backgroundTint`.
-Use [RelativeLayout][RelativeLayout ref] with background to create shape elements.
+Color can be added using `backgroundTint`.  
+Use [RelativeLayout][RelativeLayout ref] with background to create shape elements.  
 
-```py
-    image = ImageView()
-    # refresh icon in a rounded rect background
-    image.imageResource = java.clazz.com.appy.R.drawable().ic_action_refresh
-    image.backgroundResource = java.clazz.com.appy.R.drawable().rounded_rect
-    
-    # since tint uses a color filter, a tint color with alpha is not the same as setting the alpha.
-    image.tint = Widget.color(r=255, a=128)
-    # the image itself is half visible
-    image.alpha = 128
-    
-    # yellow background
-    image.backgroundTint = Widget.color(r=255, g=255)
-    # faint yellow background
-    image.alpha = 50
-```
-    
-[elist ref]: Widget-Module#elist-class
-[elist find_id ref]: Widget-Module#elist-class
-[elist find_name ref]: Widget-Module#elist-class
-[elist getitem ref]: Widget-Module#elist-class
-[callback ref]: #callbacks
-[note image]: note.png
-[call_general_function ref]: Widget-Module#call_general_functionfunc-kwargs-
-[widget class ref]: Widget-Module#widget-class
-[layout attributes 1 example image]: layout_attributes1.png
-[inverted attributes right marked image]: inverted_right_marked.png
-[inverted attributes wrong image]: inverted_wrong.png
-[layout attributes 2 example image]: layout_attributes2.png
-[all styles image]: styles.png
-[state ref]: State-and-Configuration#state
-[bootstrap ref]: https://getbootstrap.com/docs/4.0/components/buttons/
-[download_resource ref]: Widget-Module#download_resourceurl
-[Widget.color ref]: Widget-Module#color-r0-g0-b0-a255
-[drawableParameters source ref]: https://android.googlesource.com/platform/frameworks/base/+/da996f390e17e16f2dfa60e972e7ebc4f868f37e/core/java/android/widget/RemoteViews.java#807
-[ImageView ref]: Element-Types-and-Methods#imageview-extends-view
-[ImageButton ref]: Element-Types-and-Methods#imagebutton-extends-imageview
-[TextView ref]: Element-Types-and-Methods#textview-extends-view
-[Button ref]: Element-Types-and-Methods#button-extends-textview
-[Chronometer ref]: Element-Types-and-Methods#chronometer-extends-textview
-[RelativeLayout ref]: Element-Types-and-Methods#relativelayout-extends-view
-[GridView ref]: Element-Types-and-Methods#gridview-extends-view
-[AdapterViewFlipper ref]: Element-Types-and-Methods#adapterviewflipper-extends-view
-[StackView ref]: Element-Types-and-Methods#stackview-extends-view
-[ListView ref]: Element-Types-and-Methods#listview-extends-view
-[layout attributes ref]: #position-and-size
-[methods ref]: Element-Types-and-Methods
+```py  
+    image = ImageView()  
+    # refresh icon in a rounded rect background  
+    image.imageResource = java.clazz.com.appy.R.drawable().ic_action_refresh  
+    image.backgroundResource = java.clazz.com.appy.R.drawable().rounded_rect  
+  
+    # since tint uses a color filter, a tint color with alpha is not the same as setting the alpha.  
+    image.tint = Widget.color(r=255, a=128)  
+    # the image itself is half visible  
+    image.alpha = 128  
+  
+    # yellow background  
+    image.backgroundTint = Widget.color(r=255, g=255)  
+    # faint yellow background  
+    image.alpha = 50  
+```  
+  
+[elist ref]: Widget-Module#elist-class  
+[elist find_id ref]: Widget-Module#elist-class  
+[elist find_name ref]: Widget-Module#elist-class  
+[elist getitem ref]: Widget-Module#elist-class  
+[callback ref]: #callbacks  
+[note image]: note.png  
+[call_general_function ref]: Widget-Module#call_general_functionfunc-kwargs-  
+[widget class ref]: Widget-Module#widget-class  
+[layout attributes 1 example image]: layout_attributes1.png  
+[inverted attributes right marked image]: inverted_right_marked.png  
+[inverted attributes wrong image]: inverted_wrong.png  
+[layout attributes 2 example image]: layout_attributes2.png  
+[all styles image]: styles.png  
+[state ref]: State-and-Configuration#state  
+[bootstrap ref]: https://getbootstrap.com/docs/4.0/components/buttons/  
+[download_resource ref]: Widget-Module#download_resourceurl  
+[Widget.color ref]: Widget-Module#color-r0-g0-b0-a255  
+[drawableParameters source ref]: https://android.googlesource.com/platform/frameworks/base/+/da996f390e17e16f2dfa60e972e7ebc4f868f37e/core/java/android/widget/RemoteViews.java#807  
+[ImageView ref]: Element-Types-and-Methods#imageview-extends-view  
+[ImageButton ref]: Element-Types-and-Methods#imagebutton-extends-imageview  
+[TextView ref]: Element-Types-and-Methods#textview-extends-view  
+[Button ref]: Element-Types-and-Methods#button-extends-textview  
+[Chronometer ref]: Element-Types-and-Methods#chronometer-extends-textview  
+[RelativeLayout ref]: Element-Types-and-Methods#relativelayout-extends-view  
+[GridView ref]: Element-Types-and-Methods#gridview-extends-view  
+[AdapterViewFlipper ref]: Element-Types-and-Methods#adapterviewflipper-extends-view  
+[StackView ref]: Element-Types-and-Methods#stackview-extends-view  
+[ListView ref]: Element-Types-and-Methods#listview-extends-view  
+[layout attributes ref]: #position-and-size  
+[methods ref]: Element-Types-and-Methods  
