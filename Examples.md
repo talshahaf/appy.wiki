@@ -1,4 +1,3 @@
-# Examples
 ## Correction
 Helper for adjusting dimensions (See [correction][correction ref]).
 * Calling [java methods][java method ref].
@@ -36,26 +35,26 @@ Counting user present intents.
 * Using [nonlocal state][state ref].
 
 
-[correction ref]: setup#correcting-widget-size
-[callback ref]: elements#callbacks
-[layout attributes ref]: elements#position-and-size
-[inverted layout attributes ref]: elements#inverted-attributes
-[collection attributes ref]: elements#collection-attributes
-[ListView ref]: methods#listview-extends-view
-[updating_list ref]: templates#updating-list
-[download_resource ref]: widget_module#download_resourceurl
-[state ref]: state_config#state
-[configuration ref]: state_config#configurations
-[updating_text ref]: templates#updating-text
-[AdapterViewFlipper ref]: methods#adapterviewflipper-extends-view
-[refresh_button ref]: templates#refresh-button
-[background ref]: templates#background
-[request_permissions ref]: widget_module#request_permissionspermissions-timeoutnone
-[AttributeFunction ref]: elements#attribute-functions
-[reset_refresh_buttons_if_needed ref]: templates#reset_refresh_buttons_if_neededwidget-views
-[java android ref]: java#android
-[__del__ ref]: widgets#unloading
-[post ref]: widgets#post
-[Widget.by_name ref]: widget_module#creating-widget-instances
-[templates ref]: templates#templates
-[java method ref]: java#fields-and-methods
+[correction ref]: Getting-Started#correcting-widget-size
+[callback ref]: Elements#callbacks
+[layout attributes ref]: Elements#position-and-size
+[inverted layout attributes ref]: Elements#inverted-attributes
+[collection attributes ref]: Elements#collection-attributes
+[ListView ref]: Element-Types-and-Methods#listview-extends-view
+[updating_list ref]: Templates#updating-list
+[download_resource ref]: Widget-Module#download_resourceurl
+[state ref]: State-and-Configuration#state
+[configuration ref]: State-and-Configuration#configurations
+[updating_text ref]: Templates#updating-text
+[AdapterViewFlipper ref]: Element-Types-and-Methods#adapterviewflipper-extends-view
+[refresh_button ref]: Templates#refresh-button
+[background ref]: Templates#background
+[request_permissions ref]: Widget-Module#request_permissionspermissions-timeoutnone
+[AttributeFunction ref]: Elements#attribute-functions
+[reset_refresh_buttons_if_needed ref]: Templates#reset_refresh_buttons_if_neededwidget-views
+[java android ref]: Java-Interface#android
+[__del__ ref]: Widgets#unloading
+[post ref]: Widgets#post
+[Widget.by_name ref]: Widget-Module#creating-widget-instances
+[templates ref]: Templates
+[java method ref]: Java-Interface#fields-and-methods

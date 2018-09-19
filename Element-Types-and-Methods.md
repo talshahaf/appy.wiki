@@ -1,4 +1,3 @@
-# Element Types and Methods
 ## General
 [id(int)][basic attributes ref]
 [type(str)][basic attributes ref]
@@ -146,9 +145,9 @@ textViewCompoundDrawablesRelativeColorFilter(int, int, [PorterDuff.Mode][PorterD
 [textview compound drawables relative link]: https://developer.android.com/reference/android/widget/RemoteViews#setTextViewCompoundDrawablesRelative(int,%20int,%20int,%20int,%20int)
 [textview text size link]: https://developer.android.com/reference/android/widget/RemoteViews#setTextViewTextSize(int,%20int,%20float)
 
-[basic attributes ref]: elements#basic-attributes
-[style ref]: elements#style
-[alignment ref]: elements#alignment
-[layout attributes ref]: elements#position-and-size
-[inverted layout attributes ref]: elements#inverted-attributes
-[tint ref]: elements#tint-and-background
+[basic attributes ref]: Elements#basic-attributes
+[style ref]: Elements#style
+[alignment ref]: Elements#alignment
+[layout attributes ref]: Elements#position-and-size
+[inverted layout attributes ref]: Elements#inverted-attributes
+[tint ref]: Elements#tint-and-background

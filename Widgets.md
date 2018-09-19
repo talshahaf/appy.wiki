@@ -1,4 +1,3 @@
-# Widgets
 ## register_widget
 ### `register_widget(name, create, update=None, config=None)`
 Declare a new widget. Once this is called, the widget will appear in the widget menu.
@@ -98,22 +97,22 @@ For non-appy related stuff, such as unregistering a broadcast receiver, a global
 > -----------------------------------------------------------------------------
 
 
-[callback ref]: elements.md#callbacks
-[Widget.invalidate ref]: widget_module.md#events
+[callback ref]: Elements#callbacks
+[Widget.invalidate ref]: Widget-Module#events
 [note image]: note.png
-[state ref]: state_config.md#state
-[configuration ref]: state_config.md#configurations
-[element ref]: elements.md
-[tag ref]: elements.md#basic-attributes
-[interface ref]: java.md#interfaces
-[Widget.post ref]: widget_module.md#events
+[state ref]: State-and-Configuration#state
+[configuration ref]: State-and-Configuration#configurations
+[element ref]: Elements
+[tag ref]: Elements#basic-attributes
+[interface ref]: Java-Interface#interfaces
+[Widget.post ref]: Widget-Module#events
 [timer ref]: #timers
 [post ref]: #post
 [threading ref]: #threading
-[user present example ref]: examples.md#user-present
-[set_interval ref]: widget_module.md#timers
-[set_timeout ref]: widget_module.md#timers
-[set_absolute_timer ref]: widget_module.md#timers
-[file tab ref]: app.md#files-tab
-[crash tab ref]: app.md#crashes-tab
-[configuration tab ref]: app.md#configurations-tab
+[user present example ref]: Examples#user-present
+[set_interval ref]: Widget-Module#timers
+[set_timeout ref]: Widget-Module#timers
+[set_absolute_timer ref]: Widget-Module#timers
+[file tab ref]: App#files-tab
+[crash tab ref]: App#crashes-tab
+[configuration tab ref]: App#configurations-tab

@@ -1,4 +1,3 @@
-# Templates
 The `template` module provides commonly used widget components.
 
 ## Refresh Button
@@ -74,18 +73,18 @@ Same as [`updating_text`][updating_text ref] except:
 > -----------------------------------------------------------------------------
 
 
-[timer ref]: widgets#timers
-[update callback ref]: widgets#update
-[weather example ref]: examples#weather
-[reloading ref]: widgets#update
-[RelativeLayout ref]: methods#relativelayout-extends-view
+[timer ref]: Widgets#timers
+[update callback ref]: Widgets#update
+[weather example ref]: Examples#weather
+[reloading ref]: Widgets#update
+[RelativeLayout ref]: Element-Types-and-Methods#relativelayout-extends-view
 [note image]: note.png
-[register_widget ref]: widgets#register_widget
+[register_widget ref]: Widgets#register_widget
 [refresh_button ref]: #refresh-button
 [background ref]: #background
 [reset_refresh_buttons_if_needed ref]: #reset_refresh_buttons_if_neededwidget-views
-[elist ref]: widget_module#elist-class
+[elist ref]: Widget-Module#elist-class
 [updating_text ref]: #updating-text
-[collection children ref]: elements#collection-attributes
-[crypto example ref]: examples#crypto
-[bit payoff example ref]: examples#bit-payoff
+[collection children ref]: Elements#collection-attributes
+[crypto example ref]: Examples#crypto
+[bit payoff example ref]: Examples#bit-payoff

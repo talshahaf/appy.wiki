@@ -1,4 +1,3 @@
-# The Widget Module
 The appy.widget contains all widget related functions and methods
 
 ## Widget class
@@ -140,20 +139,20 @@ If `str`, find elements using `find_name(self, name)`.
 Iterate over all elements and their children.
 
 
-[user present example ref]: examples#user-present
-[interface ref]: java#interfaces
-[configuration ref]: state_config#configurations
-[layout attributes ref]: elements#position-and-size
-[state ref]: state_config#state
-[timer ref]: widgets#timers
-[post ref]: widgets#post
-[callback ref]: elements#callbacks
-[register_widget ref]: widgets#register_widget
-[state scope ref]: state_config#state
-[token ref]: state_config#state-tokens
-[click ref]: elements#basic-attributes
-[itemclick ref]: elements#collection-attributes
-[java android ref]: java#android
+[user present example ref]: Examples#user-present
+[interface ref]: Java-Interface#interfaces
+[configuration ref]: State-and-Configuration#configurations
+[layout attributes ref]: Elements#position-and-size
+[state ref]: State-and-Configuration#state
+[timer ref]: Widgets#timers
+[post ref]: Widgets#post
+[callback ref]: Elements#callbacks
+[register_widget ref]: Widgets#register_widget
+[state scope ref]: State-and-Configuration#state
+[token ref]: State-and-Configuration#state-tokens
+[click ref]: Elements#basic-attributes
+[itemclick ref]: Elements#collection-attributes
+[java android ref]: Java-Interface#android
 [note image]: note.png
-[basic attributes ref]: elements#basic-attributes
+[basic attributes ref]: Elements#basic-attributes
 [widget static methods ref]: #creating-widget-instances

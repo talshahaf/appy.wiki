@@ -1,4 +1,3 @@
-# Elements
 Every widget is composed of elements.
 
 ## Available Elements
@@ -374,33 +373,33 @@ Use [RelativeLayout][RelativeLayout ref] with background to create shape element
     image.alpha = 50
 ```
     
-[elist ref]: widget_module#elist-class
-[elist find_id ref]: widget_module#elist-class
-[elist find_name ref]: widget_module#elist-class
-[elist getitem ref]: widget_module#elist-class
+[elist ref]: Widget-Module#elist-class
+[elist find_id ref]: Widget-Module#elist-class
+[elist find_name ref]: Widget-Module#elist-class
+[elist getitem ref]: Widget-Module#elist-class
 [callback ref]: #callbacks
 [note image]: note.png
-[call_general_function ref]: widget_module#call_general_functionfunc-kwargs-
-[widget class ref]: widget_module#widget-class
+[call_general_function ref]: Widget-Module#call_general_functionfunc-kwargs-
+[widget class ref]: Widget-Module#widget-class
 [layout attributes 1 example image]: layout_attributes1.png
 [inverted attributes right marked image]: inverted_right_marked.png
 [inverted attributes wrong image]: inverted_wrong.png
 [layout attributes 2 example image]: layout_attributes2.png
 [all styles image]: styles.png
-[state ref]: state_config#state
+[state ref]: State-and-Configuration#state
 [bootstrap ref]: https://getbootstrap.com/docs/4.0/components/buttons/
-[download_resource ref]: widget_module#download_resourceurl
-[Widget.color ref]: widget_module#color-r0-g0-b0-a255
+[download_resource ref]: Widget-Module#download_resourceurl
+[Widget.color ref]: Widget-Module#color-r0-g0-b0-a255
 [drawableParameters source ref]: https://android.googlesource.com/platform/frameworks/base/+/da996f390e17e16f2dfa60e972e7ebc4f868f37e/core/java/android/widget/RemoteViews.java#807
-[ImageView ref]: methods#imageview-extends-view
-[ImageButton ref]: methods#imagebutton-extends-imageview
-[TextView ref]: methods#textview-extends-view
-[Button ref]: methods#button-extends-textview
-[Chronometer ref]: methods#chronometer-extends-textview
-[RelativeLayout ref]: methods#relativelayout-extends-view
-[GridView ref]: methods#gridview-extends-view
-[AdapterViewFlipper ref]: methods#adapterviewflipper-extends-view
-[StackView ref]: methods#stackview-extends-view
-[ListView ref]: methods#listview-extends-view
+[ImageView ref]: Element-Types-and-Methods#imageview-extends-view
+[ImageButton ref]: Element-Types-and-Methods#imagebutton-extends-imageview
+[TextView ref]: Element-Types-and-Methods#textview-extends-view
+[Button ref]: Element-Types-and-Methods#button-extends-textview
+[Chronometer ref]: Element-Types-and-Methods#chronometer-extends-textview
+[RelativeLayout ref]: Element-Types-and-Methods#relativelayout-extends-view
+[GridView ref]: Element-Types-and-Methods#gridview-extends-view
+[AdapterViewFlipper ref]: Element-Types-and-Methods#adapterviewflipper-extends-view
+[StackView ref]: Element-Types-and-Methods#stackview-extends-view
+[ListView ref]: Element-Types-and-Methods#listview-extends-view
 [layout attributes ref]: #position-and-size
-[methods ref]: methods.md
+[methods ref]: Element-Types-and-Methods

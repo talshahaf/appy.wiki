@@ -1,4 +1,3 @@
-# App
 ## Control tab
 #### Indicator
 &nbsp;&nbsp;![success][success indicator]&nbsp;&nbsp;&nbsp;The python framework is up and running.
@@ -47,10 +46,10 @@ The second panel displays process crashes using the [faulthandler python module]
 [success indicator]: success_indicator.png
 [loading indicator]: loading_indicator.gif
 [error indicator]: error_indicator.png
-[state ref]: state_config#state
-[timer ref]: widgets#timers
-[wipe_state ref]: widget_module#wipe_state
-[restart ref]: widget_module#restart
-[configuration ref]: state_config#configurations
+[state ref]: State-and-Configuration#state
+[timer ref]: Widgets#timers
+[wipe_state ref]: Widget-Module#wipe_state
+[restart ref]: Widget-Module#restart
+[configuration ref]: State-and-Configuration#configurations
 [faulthandler ref]: https://docs.python.org/3/library/faulthandler.html
-[correction ref]: setup#correcting-widget-size
+[correction ref]: Getting-Started#correcting-widget-size

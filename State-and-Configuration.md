@@ -1,4 +1,3 @@
-# State and Configuration
 ## State
 In order to maintain a persistent state use the [widget.state][widget.state ref].
 
@@ -158,15 +157,15 @@ register_widget('config_example', create, config=dict(text='hello world'))
 > -----------------------------------------------------------------------------
 
 
-[widget.state ref]: widget_module.md#state
-[widget.local ref]: widget_module.md#state
-[widget.nonlocal ref]: widget_module.md#state
-[widget.global ref]: widget_module.md#state
+[widget.state ref]: Widget-Module#state
+[widget.local ref]: Widget-Module#state
+[widget.nonlocal ref]: Widget-Module#state
+[widget.global ref]: Widget-Module#state
 [note image]: note.png
-[widget.local_token ref]: widget_module.md#state
-[widget.nonlocal_token ref]: widget_module.md#state
-[widget.global_token ref]: widget_module.md#state
-[register_widget ref]: widgets.md#register_widget
-[widget.config ref]: widget_module.md#configurations
-[configuration tab ref]: app.md#configurations-tab
-[bit payoff example ref]: examples.md#bit-payoff
+[widget.local_token ref]: Widget-Module#state
+[widget.nonlocal_token ref]: Widget-Module#state
+[widget.global_token ref]: Widget-Module#state
+[register_widget ref]: Widgets#register_widget
+[widget.config ref]: Widget-Module#configurations
+[configuration tab ref]: App#configurations-tab
+[bit payoff example ref]: Examples#bit-payoff

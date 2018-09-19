@@ -1,4 +1,3 @@
-# Java Interface
 The appy.java module allows full interaction with the android java frameworks.
 the only limitation is the inability to create a new class. However, you can implement an interface.
 
@@ -359,6 +358,6 @@ See [user present example][user present example ref]
 [Null ref]: #null
 [a.b.B class ref]: #java-class-abb
 [note image]: note.png
-[__del__ ref]: widgets#unloading
-[widgets.java_context ref]: widget_module#java_context
-[user present example ref]: examples#user-present
+[__del__ ref]: Widgets#unloading
+[widgets.java_context ref]: Widget-Module#java_context
+[user present example ref]: Examples#user-present

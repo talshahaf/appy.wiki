@@ -1,4 +1,3 @@
-# Getting started
 ## Installation
 1. Install apk and run.
 2. Wait for the initialization to complete (See [initialization indicator][indicator ref]) or follow the initialization process in [Logcat][logcat tab ref].
@@ -19,8 +18,8 @@ Unfortunately, on some devices widget providers report wrong widget dimensions (
 Change the correction factors manually.
 
 
-[indicator ref]: app#indicator
-[logcat tab ref]: app#logcat-tab
-[correction example ref]: examples#correction
-[files tab ref]: app#files-tab
-[settings tab ref]: app#settings-tab
+[indicator ref]: App#indicator
+[logcat tab ref]: App#logcat-tab
+[correction example ref]: Examples#correction
+[files tab ref]: App#files-tab
+[settings tab ref]: App#settings-tab
