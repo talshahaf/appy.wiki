@@ -1,0 +1,119 @@
+# Widgets
+## register_widget
+### `register_widget(name, create, update=None, config=None)`
+Declare a new widget. Once this is called, the widget will appear in the widget menu.
+#### `create`
+[Callback][callback ref] `(widget)` when the widget is chosen, expected to return a list of elements to be displayed.
+
+#### `update`
+[Callback][callback ref] `(widget, views)` when the widget is updating, which occurs when:
+* The widget is resized.
+* The widget is reloading after an error (reload button was clicked).
+* Process restart.
+* [`Widget.invalidate()`][Widget.invalidate ref] is called.
+
+#### `config`
+`dict(str : jsonable object)` of configurations for the widget `(name : default value)`.
+Configurations declared here are customizable through the [configurations tab][configuration tab ref], allowing each user to change the behaviour of the widget without editing code.
+
+> -----------------------------------------------------------------------------
+> ### ![][note image] Note
+> Reloading a python file will not call any callbacks and reloading the widget instance (after an error) will only call update.
+> Therefore, changes made in `create` for example, will require creating a new widget instance.
+>
+> -----------------------------------------------------------------------------
+
+## Persistency
+Because Android services can be killed and restarted anytime, everything must be saved to disk and therefore be serializable.
+This includes [state][state ref], [callbacks][callback ref], [configurations][configuration ref] and [elements][element ref] (and all of their attributes, such as [tag][tag ref]).
+Serialization is done using `pickle`. Specifically, there is no serialization of lambda-functions. See [callbacks][callback ref].
+
+## Threading
+All widget callbacks are called from worker threads and only one widget instance's callback will run at any given moment.
+However, [java interfaces][interface ref] can be called from any thread, (depends on the caller).
+For thread communication between interfaces and the widget's ui, use [`Widget.post()`][Widget.post ref] or [`Widget.invalidate()`][Widget.invalidate ref].
+See [user present example][user present example ref].
+
+## Post
+[`Widget.post()`][Widget.post ref] is used to schedule a call to a callback, which will be called after the current callback has exited.
+This is useful in some cases, because ui updates occur only when callbacks exit.
+For example, when making a button that changes it's visibility and requesting a url.
+This is because the url operation blocks, and updating the ui requires returning from the callback:
+
+```py
+...
+
+def operation(widget, views):
+    # any operation that blocks the widget instance's thread.
+    time.sleep(10)
+    # operation is done, make the button visible again
+    views['btn'].visibility = java.clazz.android.view.View().VISIBLE
+    # UI is updated after exiting post callback
+    
+def click(widget, views):
+    # will be called after click callback is exited, allowing the button to become invisible
+    widget.post(operation)
+    views['btn'].visibility = java.clazz.android.view.View().INVISIBLE
+    # UI is updated after exiting click callback
+    
+...
+```
+
+Alternatively, `post` can also be used to [communicate between threads][threading ref].
+
+## Timers
+Timers are set using [`set_interval`][set_interval ref], [`set_timeout`][set_timeout ref] and [`set_absolute_timer`][set_absolute_timer ref].
+
+> -----------------------------------------------------------------------------
+> ### ![][note image] Note
+> Timers are cancelled automatically when the associated widget instance is deleted.
+> Active timers will not be cancelled after python file reloading. This might cause unexpected behaviour.
+>
+> -----------------------------------------------------------------------------
+
+## Widget
+
+### Errors
+When an exception is raised, the widget instance will display an error widget which allows reloading (calling update).
+The last exception from each widget type can be viewed in the [File tab][file tab ref].
+> -----------------------------------------------------------------------------
+> ### ![][note image] Note
+> Not all exceptions can be associated to a specific widget and therefore will not be displayed there.
+> The logcat tab should be used in those cases.
+>
+> -----------------------------------------------------------------------------
+
+Appy process crashes can be viewed in the [crash tab][crash tab ref].
+
+### Unloading
+When a python file is unloaded, all Appy related ([state][state ref], [timers][timer ref], [posts][post ref]) are cleaned up.
+For non-appy related stuff, such as unregistering a broadcast receiver, a global `__del__` function can be defined. (See [user present example][user present example ref])
+
+> -----------------------------------------------------------------------------
+> ### ![][note image] Note
+> `__del__` should not be used to cleanup python objects
+> `__del__` should not block
+> `__del__` should not raise exceptions
+>
+> -----------------------------------------------------------------------------
+
+
+[callback ref]: elements.md#callbacks
+[Widget.invalidate ref]: widget_module.md#events
+[note image]: note.png
+[state ref]: state_config.md#state
+[configuration ref]: state_config.md#configurations
+[element ref]: elements.md
+[tag ref]: elements.md#basic-attributes
+[interface ref]: java.md#interfaces
+[Widget.post ref]: widget_module.md#events
+[timer ref]: #timers
+[post ref]: #post
+[threading ref]: #threading
+[user present example ref]: examples.md#user-present
+[set_interval ref]: widget_module.md#timers
+[set_timeout ref]: widget_module.md#timers
+[set_absolute_timer ref]: widget_module.md#timers
+[file tab ref]: app.md#files-tab
+[crash tab ref]: app.md#crashes-tab
+[configuration tab ref]: app.md#configurations-tab

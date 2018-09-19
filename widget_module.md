@@ -1,0 +1,159 @@
+# The Widget Module
+The appy.widget contains all widget related functions and methods
+
+## Widget class
+Every callback gets a `widget` object which contains methods for managing the widget instance.
+A `widget` object can also be created in non-callback context by using the static [`by_id`][widget static methods ref] and [`by_name`][widget static methods ref] methods. (see [user present example][user present example ref])
+This is used for example, in [`interface`][interface ref] callbacks such as a BroadcastReceiver.
+
+### Configurations
+Access [configuration dict][configuration ref] using the `config` attribute.
+
+### Layout attributes
+Similar to [element layout attributes][layout attributes ref], representing the entire widget.
+All attributes except width, height, iwidth and iheight are 0.
+All element attributes are available.
+
+### State
+Access this widget instance's [`state`][state ref].
+Additionally, these helper methods are available:
+* `locals(self, *attrs)` - Declare `attrs` as [local scope][state scope ref] state variables.
+* `nonlocals(self, *attrs)` - Declare `attrs` as [nonlocal scope][state scope ref] state variables.
+* `globals(self, *attrs)` - Declare `attrs` as [global scope][state scope ref] state variables.
+* `local_token(self, token)` - Set up local scope token [token][token ref].
+* `nonlocal_token(self, token)` - Set up non-local scope token [token][token ref].
+* `global_token(self, token)` - Set up global scope token [token][token ref].
+* `clean_local(self)` - Clean local state (widget instance).
+* `clean_nonlocal(self)` - Clean non-local state (widget type).
+* `clean_global(self)` - Clean global state.
+
+### Timers
+See [timers][timers ref].
+* `set_absolute_timer(self, seconds, f, **captures)` - Set a timer to an absolute time to be called once. Returns timer id.
+* `set_timeout(self, seconds, f, **captures)` - Set a timer to a relative time to be called once. Returns timer id.
+* `set_interval(self, seconds, f, **captures)` - Set a timer to an interval to be called multiple times. Returns timer id.
+* `cancel_timer(self, timer_id)` - Cancel timer by timer id.
+* `cancel_all_timers(self)` - Cancel all timers of this widget instance.
+
+### Events
+* `invalidate(self)` - Generate update event. [Update callback][register_widget ref] will be called after exiting the current callback, similar to [`post`][post ref].
+* `set_loading(self)` - Set widget ui to loading until next ui change.
+* `post(self, f, **captures)` - Call a [callback][callback ref] after exiting the current callback (similar to android's `handler.post`). See [`post`][post ref]
+* `invoke_click(self, element)` - Generate [`click`][click ref] event on element.
+* `invoke_item_click(self, element, position)` - Generate [`itemclick`][itemclick ref] event on collection element.
+
+### Misc
+* `size(self)` - Get the actual current widget instance size in pixels. Returns a tuple: `(width, height)`
+* `widget_id` - `int` representing the current widget instance. Can be used to create a Widget instance.
+
+### Creating widget instances
+* `by_id(widget_id)` - Static method to create a Widget instance from `widget_id`
+* `by_name(name)` - Static method to get the Widget instances for all existing instances of the widget type (Same name is given to [`register_widget`][register_widget ref]). Returns a `list`.
+
+## Additional functions
+#### `download_resource(url)`
+Downloads a resource from url.
+Returns the local path to the resource.
+This function blocks.
+Use the `file_uri` function when passing the url to element's `uri*` attributes.
+
+```py
+from appy import widgets
+from appy.widgets import ImageView, register_widget
+
+def create(widget):
+    image = ImageView()
+    image.imageURI = widgets.file_uri(widgets.download_resource('https://upload.wikimedia.org/wikipedia/en/a/a9/Example.jpg'))
+    return [image]
+
+register_widget('image widget', create)
+```
+
+#### `file_uri(path)`
+Converts a file path to a file uri that can be passed to element's `uri*` attributes.
+Not all paths can be converted.
+
+#### `request_permissions(*permissions, timeout=None)`
+Display permission request popup.
+Returns a tuple: `(list of approved permissions, list of denied permissions)`.
+This function blocks until the user reacts to all requests, but no more than `timeout` seconds (if given).
+Currently, the available permissions to request are:
+* [`READ_EXTERNAL_STORAGE`](https://developer.android.com/reference/android/Manifest.permission#READ_EXTERNAL_STORAGE)
+* [`WRITE_EXTERNAL_STORAGE`](https://developer.android.com/reference/android/Manifest.permission#WRITE_EXTERNAL_STORAGE)
+* [`ACCESS_COARSE_LOCATION`](https://developer.android.com/reference/android/Manifest.permission#ACCESS_COARSE_LOCATION)
+
+More permissions might be added in the future.
+
+#### `has_permissions(*permissions)`
+Check whether `permissions` are approved.
+Returns a tuple: `(list of approved permissions, list of denied permissions)`.
+
+#### `color(r=0, g=0, b=0, a=255)`
+Create a 32bit color: 0xAARRGGBB.
+
+#### `restart()`
+Restart the entire process.
+
+#### `register_widget(name, create, update=None, config=None)`
+Registers a widget named `name`.
+See [register_widget][register_widget ref]
+
+#### `java_context()`
+Get an [android Context object][java android ref] (Appy service), to be used in various android methods.
+
+### `call_general_function(func, **kwargs)`
+Call `func` with `**kwargs`. `func` can be a tuple: `(callable, dict)` and the dict will be passed to the callable as well.
+See [callbacks][callback ref].
+This is used to allow for captures, while keeping `func` serializable.
+> -----------------------------------------------------------------------------
+> ### ![][note image] Note
+> All callback callers use this.
+>
+> -----------------------------------------------------------------------------
+
+> -----------------------------------------------------------------------------
+> ### ![][note image] Note
+> Only arguments and captures declared by the callable will be passed.
+> If the callable accepts **kwargs, all arguments and captures will be passed.
+>
+> -----------------------------------------------------------------------------
+
+#### `wipe_state()`
+Clear all [state][state ref].
+
+## elist class
+List of elements.
+A list with additional element finding functions:
+
+#### `find_id(self, id)`
+Find element by it's unique [`id`][basic attributes ref].
+
+#### `find_name(self, name)`
+Find elements by their [`name` attribute][basic attributes ref].
+Returns a list of results.
+
+#### `__getitem__(self, index_or_name)`
+If `int`, get element (or an `elist`) by index.
+If `str`, find elements using `find_name(self, name)`.
+
+#### `all(self)`
+Iterate over all elements and their children.
+
+
+[user present example ref]: examples#user-present
+[interface ref]: java#interfaces
+[configuration ref]: state_config#configurations
+[layout attributes ref]: elements#position-and-size
+[state ref]: state_config#state
+[timer ref]: widgets#timers
+[post ref]: widgets#post
+[callback ref]: elements#callbacks
+[register_widget ref]: widgets#register_widget
+[state scope ref]: state_config#state
+[token ref]: state_config#state-tokens
+[click ref]: elements#basic-attributes
+[itemclick ref]: elements#collection-attributes
+[java android ref]: java#android
+[note image]: note.png
+[basic attributes ref]: elements#basic-attributes
+[widget static methods ref]: #creating-widget-instances

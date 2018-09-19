@@ -359,6 +359,6 @@ See [user present example][user present example ref]
 [Null ref]: #null
 [a.b.B class ref]: #java-class-a-b-b
 [note image]: note.png
-[__del__ ref]: widgets.md#unloading
-[widgets.java_context ref]: widget_module.md#java_context-
-[user present example ref]: examples.md#user-present
+[__del__ ref]: widgets#unloading
+[widgets.java_context ref]: widget_module#java_context-
+[user present example ref]: examples#user-present
