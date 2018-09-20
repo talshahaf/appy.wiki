@@ -1,14 +1,14 @@
 # Overview
 #### [[Home]]
-#### [[Getting-Started]]
+#### [[Getting Started]]
 #### [[Examples]]
 &nbsp;
 # Everything else
 #### [[App]]
-#### [[Java-Interface]]
+#### [[Java Interface]]
 #### [[Widgets]]
 #### [[Elements]]
-#### [[Element-Types-and-Methods]]
-#### [[State-and-Configuration]]
-#### [[Widget-Module]]
+#### [[Element Types and Methods]]
+#### [[State and Configuration]]
+#### [[Widget Module]]
 #### [[Templates]]
