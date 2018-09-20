@@ -1,10 +1,12 @@
 ## Correction  
+[Code][correction code ref]  
 Helper for adjusting dimensions (See [correction][correction ref]).  
 * Calling [java methods][java method ref].  
 * Using [callback captures][callback ref].  
 * Using [layout attributes][layout attributes ref] and [inverted attributes][inverted attributes ref].  
 
 ## Crypto  
+[Code][crypto code ref]  
 A widget that monitors crypto currencies.  
 * Using a [collection][collection attributes ref] ([`ListView`][ListView ref]).  
 * Using [templates][templates ref] ([`updating_list`][updating_list ref]).  
@@ -13,20 +15,24 @@ A widget that monitors crypto currencies.
 * Using [configurations][configuration ref].  
 
 ## Bit Payoff  
+[Code][bit payoff code ref]  
 * Using [templates][templates ref] ([`updating_text`][updating_text ref]).  
 
 ## RSS  
+[Code][rss code ref]  
 A simple RSS viewer.  
 * Using a [collection][collection attributes ref] ([`AdapterViewFlipper`][AdapterViewFlipper ref]).  
 * Using [templates][templates ref] ([`refresh_button`][refresh_button ref] and [`background`][background ref]).  
 * Displaying an image from url (See [`download_resource`][download_resource ref]).  
 
 ## Weather  
+[Code][weather code ref]  
 * Using [`request_permissions`][request_permissions ref].  
 * Using [`AttributeFunction`][AttributeFunction ref].  
 * Using [`reset_refresh_buttons_if_needed`][reset_refresh_buttons_if_needed ref].  
 
 ## User Present  
+[Code][user present code ref]  
 Counting user present intents.  
 * Registering a [BroadcastReceiver][java android ref].  
 * Using [`__del__`][__del__ ref].  
@@ -58,3 +64,9 @@ Counting user present intents.
 [Widget.by_name ref]: Widget-Module#creating-widget-instances  
 [templates ref]: Templates  
 [java method ref]: Java-Interface#fields-and-methods  
+[correction code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/correction.py
+[crypto code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/crypto.py
+[bit payoff code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/bitpayoff.py
+[rss code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/rss.py
+[weather code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/weather.py
+[user present code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/userpresent.py
