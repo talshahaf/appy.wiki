@@ -323,19 +323,19 @@ new.java.lang.Thread(MyRunnable()).start()
 ## Android  
 Many android methods require a valid Context instance. the [`widgets.java_context`][widgets.java_context ref] method will retrieve the appy Service (which is a valid android `Context`).  
 
-Since extending a class is not supported, registering a broadcast receiver is done using `com.appy.BroadcastInterfaceBridge` which extends `BroadcastReceiver` and calls a supplied `com.appy.BroadcastInterface` which can be implemented:  
+Since extending a class is not supported, registering a broadcast receiver is done using `appy.BroadcastInterfaceBridge` which extends `BroadcastReceiver` and calls a supplied `appy.BroadcastInterface` which can be implemented:  
 ```py  
 import time  
 from appy.java import implements, override, clazz, new  
 from appy.widgets import java_context  
 
-class Receiver(implements(clazz.com.appy.BroadcastInterface())):     
+class Receiver(implements(clazz.appy.BroadcastInterface())):     
     @java.override  
     def onReceive(*args, **kwargs):  
         print('got intent!')  
          
 intentFilter = java.new.android.content.IntentFilter(java.clazz.android.content.Intent().ACTION_USER_PRESENT)  
-bridge = new.com.appy.BroadcastInterfaceBridge(Receiver())  
+bridge = new.appy.BroadcastInterfaceBridge(Receiver())  
 java_context().registerReceiver(bridge, intentFilter)  
 
 def __del__():  

@@ -359,8 +359,8 @@ Use [RelativeLayout][RelativeLayout ref] with background to create shape element
 ```py  
     image = ImageView()  
     # refresh icon in a rounded rect background  
-    image.imageResource = java.clazz.com.appy.R.drawable().ic_action_refresh  
-    image.backgroundResource = java.clazz.com.appy.R.drawable().rounded_rect  
+    image.imageResource = java.clazz.appy.R.drawable().ic_action_refresh  
+    image.backgroundResource = java.clazz.appy.R.drawable().rounded_rect  
   
     # since tint uses a color filter, a tint color with alpha is not the same as setting the alpha.  
     image.tint = Widget.color(r=255, a=128)  
