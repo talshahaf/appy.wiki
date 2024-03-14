@@ -87,6 +87,15 @@ More permissions might be added in the future.
 Check whether `permissions` are approved.  
 Returns a tuple: `(list of approved permissions, list of denied permissions)`.  
 
+#### `request_config_change(config, timeout=None)`  
+Display a config change popup for the supplied config key  
+This function blocks until the user is done, but no more than `timeout` seconds (if given).  
+
+#### `start_config_activity()`  
+Go to the configuration screen of this widget.  
+This lets the user quickly configure the behaviour of the widget.  
+This function does not block.  
+
 #### `color(r=0, g=0, b=0, a=255)`  
 Create a 32bit color: 0xAARRGGBB.  
 

@@ -118,7 +118,36 @@ print(B.getA()) # prints 13
 print(b.getB()) # prints 23  
 # instances can call static methods  
 print(b.getA()) # prints 13  
+
+# you can also call dir on java objects to retrieve their fields and methods  
+print(dir(b)) # prints ['a', 'b', 'getA', 'getB', 'setB']  
 ```  
+
+> -----------------------------------------------------------------------------  
+> ### ![][note image] Note  
+>  
+> Java allows a class to have fields and methods with the same name. Python does not.  
+> In such case you'll need to explicitly specify which do you want using the middle dot character `·` (U+00B7):  
+> ```java  
+> package a.b;  
+> public class C { 
+>     public int b = 20;  
+>       
+>     // This is bad practice, but allowed.  
+>     public int b() {  
+>         return 10;  
+>     }  
+> }
+> ```  
+> ```py  
+> from appy.java import new, clazz  
+> C = clazz.a.b.C() 
+> 
+> print(C.b) # ambiguous, will raise an exception  
+> print(C.b·field) # prints 20  
+> print(C.b·method()) # prints 10  
+> ```  
+> -----------------------------------------------------------------------------  
 
 ## Value conversions  
 #### Python to Java  

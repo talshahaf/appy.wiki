@@ -108,6 +108,12 @@
 ## [StackView](https://developer.android.com/reference/android/widget/StackView) extends [View](#view)  
 [displayedChild(int)](https://developer.android.com/reference/android/widget/AdapterViewAnimator#setDisplayedChild%28int%29)  
 
+## [CheckBox](https://developer.android.com/reference/android/widget/CheckBox) extends [TextView](#textview-extends-view)  
+[checked(bool)](https://developer.android.com/reference/android/widget/CompoundButton#setChecked%28boolean%29)  
+
+## [Switch](https://developer.android.com/reference/android/widget/Switch) extends [TextView](#textview-extends-view)  
+[checked(bool)](https://developer.android.com/reference/android/widget/CompoundButton#setChecked%28boolean%29)  
+
 ## [Chronometer](https://developer.android.com/reference/android/widget/Chronometer) extends [TextView](#textview-extends-view)  
 [base(long)](https://developer.android.com/reference/android/widget/Chronometer#setBase%28long%29)  
 [format(str)](https://developer.android.com/reference/android/widget/Chronometer#setFormat%28java.lang.String%29)  
