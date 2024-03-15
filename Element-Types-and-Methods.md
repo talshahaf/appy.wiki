@@ -118,6 +118,7 @@
 [base(long)](https://developer.android.com/reference/android/widget/Chronometer#setBase%28long%29)  
 [format(str)](https://developer.android.com/reference/android/widget/Chronometer#setFormat%28java.lang.String%29)  
 [started(bool)](https://developer.android.com/reference/android/widget/Chronometer#setStarted%28boolean%29)  
+[countDown(bool)](https://developer.android.com/reference/android/widget/Chronometer#setCountDown%28boolean%29)  
 
 ## [ListView](https://developer.android.com/reference/android/widget/ListView) extends [View](#view)  
 [displayedChild(int)](https://developer.android.com/reference/android/widget/AdapterViewAnimator#setDisplayedChild%28int%29)  
