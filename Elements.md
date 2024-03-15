@@ -6,6 +6,8 @@ Available non-collection elements are:
 * [ImageButton][ImageButton ref]  
 * [TextView][TextView ref]  
 * [Button][Button ref]  
+* [CheckBox][CheckBox ref]  
+* [Switch][Switch ref]  
 * [Chronometer][Chronometer ref]  
 * [RelativeLayout][RelativeLayout ref]  
 
@@ -395,6 +397,8 @@ Use [RelativeLayout][RelativeLayout ref] with background to create shape element
 [ImageButton ref]: Element-Types-and-Methods#imagebutton-extends-imageview  
 [TextView ref]: Element-Types-and-Methods#textview-extends-view  
 [Button ref]: Element-Types-and-Methods#button-extends-textview  
+[CheckBox ref]: Element-Types-and-Methods#checkbox-extends-textview  
+[Switch ref]: Element-Types-and-Methods#switch-extends-textview  
 [Chronometer ref]: Element-Types-and-Methods#chronometer-extends-textview  
 [RelativeLayout ref]: Element-Types-and-Methods#relativelayout-extends-view  
 [GridView ref]: Element-Types-and-Methods#gridview-extends-view  

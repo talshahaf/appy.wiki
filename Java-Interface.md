@@ -127,7 +127,7 @@ print(dir(b)) # prints ['a', 'b', 'getA', 'getB', 'setB']
 > ### ![][note image] Note  
 >  
 > Java allows a class to have fields and methods with the same name. Python does not.  
-> In such case you'll need to explicitly specify which do you want using the middle dot character `·` (U+00B7):  
+> In such a case you'll need to explicitly specify `field` or `method` using the middle dot character `·` (U+00B7):  
 > ```java  
 > package a.b;  
 > public class C { 
