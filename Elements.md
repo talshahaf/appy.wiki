@@ -9,6 +9,7 @@ Available non-collection elements are:
 * [CheckBox][CheckBox ref]  
 * [Switch][Switch ref]  
 * [Chronometer][Chronometer ref]  
+* [TextClock][TextClock ref]  
 * [RelativeLayout][RelativeLayout ref]  
 
 Collections are elements which displays their children in various ways.  
@@ -335,7 +336,8 @@ Available styles:
 ![available styles][all styles image]  
 
 ### Alignment  
-The `alignment` attribute affects only `TextView`, available alignments are:  
+The `alignment` attribute affects only `TextView` `Chronometer` and `TextClock` and controls the text alignment.
+Available alignments are:  
 * `top`, `top_left`, `top_center`, `top_right`, `top_start`, `top_end`  
 * `left`, `start`, `right`, `end`  
 * `center`, `center_horizontal`, `center_vertical`, `center_left`, `center_start`, `center_right`, `center_end`  
@@ -400,6 +402,7 @@ Use [RelativeLayout][RelativeLayout ref] with background to create shape element
 [CheckBox ref]: Element-Types-and-Methods#checkbox-extends-textview  
 [Switch ref]: Element-Types-and-Methods#switch-extends-textview  
 [Chronometer ref]: Element-Types-and-Methods#chronometer-extends-textview  
+[TextClock ref]: Element-Types-and-Methods#textclock-extends-textview  
 [RelativeLayout ref]: Element-Types-and-Methods#relativelayout-extends-view  
 [GridView ref]: Element-Types-and-Methods#gridview-extends-view  
 [AdapterViewFlipper ref]: Element-Types-and-Methods#adapterviewflipper-extends-view  
