@@ -336,8 +336,8 @@ Available styles:
 ![available styles][all styles image]  
 
 ### Alignment  
-The `alignment` attribute affects only `TextView` `Chronometer` and `TextClock` and controls the text alignment.
-Available alignments are:  
+The `alignment` attribute controls the text alignment.  
+It affects only `TextView`, `Chronometer` and `TextClock`. Available alignments are:  
 * `top`, `top_left`, `top_center`, `top_right`, `top_start`, `top_end`  
 * `left`, `start`, `right`, `end`  
 * `center`, `center_horizontal`, `center_vertical`, `center_left`, `center_start`, `center_right`, `center_end`  
