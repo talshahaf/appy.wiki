@@ -30,6 +30,35 @@ A simple RSS viewer.
 * Using [`request_permissions`][request_permissions ref].  
 * Using [`AttributeFunction`][AttributeFunction ref].  
 * Using [`reset_refresh_buttons_if_needed`][reset_refresh_buttons_if_needed ref].  
+* Using [`on_config`][on_config ref].  
+
+## Countdown  
+[Code][countdown code ref]  
+Counting down to some timepoint.  
+* Using [`Chronometer`][chronometer ref]  
+* Using [`on_config`][on_config ref].  
+
+## Tasklist  
+[Code][tasklisk code ref]  
+* Using [`request_config_change`][request_config_change ref].  
+* Using [`post`][post ref].  
+
+## Pilling  
+[Code][pilling code ref]  
+A widget that uses the PIL python library to display an image.  
+* Using [`PIL`][pil ref]  
+* Using [`widgets.file_uri`][file_uri ref]  
+
+## Pong  
+[Code][pong code ref]  
+An example widget for communicating with html and notifications.  
+* Registering a [BroadcastReceiver][java android ref].  
+* Using [`request_permissions`][request_permissions ref].  
+* Calling [java methods][java method ref].  
+* Using [`widgets.file_uri`][file_uri ref].  
+* Using [`Widget.by_id`][Widget.by_id ref].  
+* Using [`__del__`][__del__ ref].  
+* Using [`post`][post ref].  
 
 ## User Present  
 [Code][user present code ref]  
@@ -53,20 +82,30 @@ Counting user present intents.
 [configuration ref]: State-and-Configuration#configurations  
 [updating_text ref]: Templates#updating-text  
 [AdapterViewFlipper ref]: Element-Types-and-Methods#adapterviewflipper-extends-view  
+[Chronometer ref]: Element-Types-and-Methods#chronometer-extends-textview  
 [refresh_button ref]: Templates#refresh-button  
 [background ref]: Templates#background  
 [request_permissions ref]: Widget-Module#request_permissionspermissions-timeoutnone  
+[request_config_change ref]: Widget-Module#request_config_changeconfig-timeoutnone  
 [AttributeFunction ref]: Elements#attribute-functions  
 [reset_refresh_buttons_if_needed ref]: Templates#reset_refresh_buttons_if_neededwidget-views  
 [java android ref]: Java-Interface#android  
 [__del__ ref]: Widgets#unloading  
 [post ref]: Widgets#post  
 [Widget.by_name ref]: Widget-Module#creating-widget-instances  
+[Widget.by_id ref]: Widget-Module#creating-widget-instances  
 [templates ref]: Templates  
 [java method ref]: Java-Interface#fields-and-methods  
+[on_config ref]: Widgets#on_config  
+[file_uri ref]: Widget-Module#file_uri  
+[pil ref]: https://pillow.readthedocs.io/en/stable/
 [correction code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/correction.py
 [crypto code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/crypto.py
 [bit payoff code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/bitpayoff.py
 [rss code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/rss.py
 [weather code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/weather.py
+[countdown code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/countdown.py
+[tasklist code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/tasklist.py
+[pilling code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/pilling.py
+[pong code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/pong.py
 [user present code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/userpresent.py

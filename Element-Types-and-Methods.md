@@ -120,6 +120,11 @@
 [started(bool)](https://developer.android.com/reference/android/widget/Chronometer#setStarted%28boolean%29)  
 [countDown(bool)](https://developer.android.com/reference/android/widget/Chronometer#setCountDown%28boolean%29)  
 
+## [TextClock](https://developer.android.com/reference/android/widget/TextClock) extends [TextView](#textview-extends-view)  
+[format12Hour(str or None)](https://developer.android.com/reference/android/widget/TextClock#setFormat12Hour%28java.lang.CharSequence%29)  
+[format24Hour(str or None)](https://developer.android.com/reference/android/widget/TextClock#setFormat24Hour%28java.lang.CharSequence%29)  
+[timeZone(str)](https://developer.android.com/reference/android/widget/TextClock#setTimeZone%28java.lang.String%29)  
+
 ## [ListView](https://developer.android.com/reference/android/widget/ListView) extends [View](#view)  
 [displayedChild(int)](https://developer.android.com/reference/android/widget/AdapterViewAnimator#setDisplayedChild%28int%29)  
 
