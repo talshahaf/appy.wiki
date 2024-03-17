@@ -39,7 +39,7 @@ Counting down to some timepoint.
 * Using [`on_config`][on_config ref].  
 
 ## Tasklist  
-[Code][tasklisk code ref]  
+[Code][tasklist code ref]  
 * Using [`request_config_change`][request_config_change ref].  
 * Using [`post`][post ref].  
 
@@ -97,7 +97,7 @@ Counting user present intents.
 [templates ref]: Templates  
 [java method ref]: Java-Interface#fields-and-methods  
 [on_config ref]: Widgets#on_config  
-[file_uri ref]: Widget-Module#file_uri  
+[file_uri ref]: Widget-Module#file_uripath  
 [pil ref]: https://pillow.readthedocs.io/en/stable/
 [correction code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/correction.py
 [crypto code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/crypto.py
