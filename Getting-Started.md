@@ -1,6 +1,7 @@
 ## Installation  
 1. Install apk and run.  
 2. Wait for the initialization to complete (See [initialization indicator][indicator ref]) or follow the initialization process in [Logcat][logcat tab ref].  
+<!-- This is unused since android 12  
 3. Correct widget size.  
 
 ## Correcting widget size  
@@ -15,7 +16,7 @@ Unfortunately, on some devices widget providers report wrong widget dimensions (
 5. Apply the correction using the bottom right button.  
 
 ### Using [settings][settings tab ref] (manual)  
-Change the correction factors manually.  
+Change the correction factors manually.  -->
 
 
 [indicator ref]: App#indicator  

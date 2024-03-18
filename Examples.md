@@ -1,10 +1,10 @@
-## Correction  
+<!--## Correction  
 [Code][correction code ref]  
 Helper for adjusting dimensions (See [correction][correction ref]).  
 * Calling [java methods][java method ref].  
 * Using [callback captures][callback ref].  
 * Using [layout attributes][layout attributes ref] and [inverted attributes][inverted attributes ref].  
-
+-->
 ## Crypto  
 [Code][crypto code ref]  
 A widget that monitors crypto currencies.  
