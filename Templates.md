@@ -18,19 +18,6 @@ This is meant to be called in the widget's [update callback][update callback ref
 >  
 > -----------------------------------------------------------------------------  
 
-## Background  
-#### `background(widget, name=None, color=None, drawable=None)`  
-Creates a background element ([RelativeLayout][RelativeLayout ref])  
-Available `drawable` values are: `'rounded_rect'` (default), `'rect'`, and `'oval'`.  
-The default color is (0, 0, 0, 100) (semitransparent black).  
-
-> -----------------------------------------------------------------------------  
-> ### ![][note image] Note  
-> The order in the element lists determines the z-index of the element.  
-> Therefore, background should be the first element in the list.  
->  
-> -----------------------------------------------------------------------------  
-
 ## Keyboard  
 #### `keyboard(widget, layout=None)`  
 Creates a keyboard (list of buttons) (EditText is not allowed in android widgets).  

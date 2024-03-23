@@ -99,6 +99,18 @@ This function does not block.
 #### `color(r=0, g=0, b=0, a=255)`  
 Create a 32bit color: 0xAARRGGBB.  
 
+#### `background(widget, name=None, color=None, drawable=None)`  
+Creates a background element ([RelativeLayout][RelativeLayout ref])  
+Available `drawable` values are: `'rounded_rect'` (default), `'rect'`, and `'oval'`.  
+The default color is (0, 0, 0, 100) (semitransparent black).  
+
+> -----------------------------------------------------------------------------  
+> ### ![][note image] Note  
+> The order in the element lists determines the z-index of the element.  
+> Therefore, background should be the first element in the list.  
+>  
+> -----------------------------------------------------------------------------  
+
 #### `restart()`  
 Restart the entire process.  
 

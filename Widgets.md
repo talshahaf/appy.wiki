@@ -1,5 +1,5 @@
 ## register_widget  
-### `register_widget(name, create, update=None, config=None, on_config=None)`  
+### `register_widget(name, create, update=None, config=None, on_config=None, debug=False)`  
 Declare a new widget. Once this is called, the widget will appear in the widget menu.  
 #### `create`  
 [Callback][callback ref] `(widget)` when the widget is chosen, expected to return a list of elements to be displayed.  
@@ -22,8 +22,12 @@ Configurations declared here are customizable through the [configurations tab][c
 > ### ![][note image] Note  
 > Reloading a python file will not call any callbacks and reloading the widget instance (after an error) will only call update.  
 > Therefore, changes made in `create` for example, will require creating a new widget instance.  
+> For easier development, the `debug` parameter addresses this issue.   
 >  
 > -----------------------------------------------------------------------------  
+
+#### `debug`  
+`True|False` when `True`, the widget is created with a little red dot on the top right corner, clicking it would cause the widget's `create` method to be called again.  
 
 ## Persistency  
 Because Android services can be killed and restarted anytime, everything must be saved to disk and therefore be serializable.  
