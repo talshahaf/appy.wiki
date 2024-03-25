@@ -80,12 +80,6 @@ Files in this directory are guaranteed to be accessible through `file_uri` by wi
 Display permission request popup.  
 Returns a tuple: `(list of approved permissions, list of denied permissions)`.  
 This function blocks until the user reacts to all requests, but no more than `timeout` seconds (if given).  
-Currently, the available permissions to request are:  
-* [`READ_EXTERNAL_STORAGE`](https://developer.android.com/reference/android/Manifest.permission#READ_EXTERNAL_STORAGE)  
-* [`WRITE_EXTERNAL_STORAGE`](https://developer.android.com/reference/android/Manifest.permission#WRITE_EXTERNAL_STORAGE)  
-* [`ACCESS_COARSE_LOCATION`](https://developer.android.com/reference/android/Manifest.permission#ACCESS_COARSE_LOCATION)  
-
-More permissions might be added in the future.  
 
 #### `has_permissions(*permissions)`  
 Check whether `permissions` are approved.  
