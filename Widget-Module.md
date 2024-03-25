@@ -72,6 +72,10 @@ register_widget('image widget', create)
 Converts a file path to a file uri that can be passed to element's `uri*` attributes.  
 Not all paths can be converted.  
 
+#### `cache_dir()`  
+Returns the preferred directory for saving and accessing files.  
+Files in this directory are guaranteed to be accessible through `file_uri` by widget elements or other apps.  
+
 #### `request_permissions(*permissions, timeout=None)`  
 Display permission request popup.  
 Returns a tuple: `(list of approved permissions, list of denied permissions)`.  

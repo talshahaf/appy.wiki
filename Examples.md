@@ -47,6 +47,7 @@ Counting down to some timepoint.
 [Code][pilling code ref]  
 A widget that uses the PIL python library to display an image.  
 * Using [`PIL`][pil ref]  
+* Using [`cache_dir`][cache_dir ref].  
 * Using [`widgets.file_uri`][file_uri ref]  
 
 ## Pong  
@@ -55,6 +56,7 @@ An example widget for communicating with html and notifications.
 * Registering a [BroadcastReceiver][java android ref].  
 * Using [`request_permissions`][request_permissions ref].  
 * Calling [java methods][java method ref].  
+* Using [`cache_dir`][cache_dir ref].  
 * Using [`widgets.file_uri`][file_uri ref].  
 * Using [`Widget.by_id`][Widget.by_id ref].  
 * Using [`__del__`][__del__ ref].  
@@ -78,6 +80,7 @@ Counting user present intents.
 [ListView ref]: Element-Types-and-Methods#listview-extends-view  
 [updating_list ref]: Templates#updating-list  
 [download_resource ref]: Widget-Module#download_resourceurl  
+[cache_dir ref]: Widget-Module#cache_dir  
 [state ref]: State-and-Configuration#state  
 [configuration ref]: State-and-Configuration#configurations  
 [updating_text ref]: Templates#updating-text  
