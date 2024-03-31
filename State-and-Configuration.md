@@ -133,7 +133,8 @@ def create(widget):
 ### Configurations  
 When calling [`register_widget`][register_widget ref], a widget can declare configurations.  
 Configurations make the widget customizable by users without requiring them to modify the code.  
-Configurations values are read only and can only be changed in the [configurations tab][configuration tab ref] (json format).  
+Configurations values are read only and can only be changed in the [configurations tab][configuration tab ref].  
+Configuration values can be edited in json format or in raw form (by using the `_nojson` suffix).  
 Use [`widget.config`][widget.config ref] to read configuration values.  
 See [bit payoff example][bit payoff example ref].  
 
