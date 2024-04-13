@@ -18,6 +18,13 @@ A widget that monitors crypto currencies.
 [Code][bit payoff code ref]  
 * Using [templates][templates ref] ([`updating_text`][updating_text ref]).  
 
+## Widget Develop  
+[Code][widget develop code ref]  
+A widget that downloads widgets from configured urls, for fast development cycles without using `adb`.  
+* Using [timers][timer ref].  
+* Using [configurations][configuration ref].  
+* Using [`on_config`][on_config ref].  
+
 ## RSS  
 [Code][rss code ref]  
 A simple RSS viewer.  
@@ -90,6 +97,7 @@ Counting user present intents.
 [cache_dir ref]: Widget-Module#cache_dir  
 [state ref]: State-and-Configuration#state  
 [configuration ref]: State-and-Configuration#configurations  
+[timer ref]: Widgets#timers  
 [updating_text ref]: Templates#updating-text  
 [AdapterViewFlipper ref]: Element-Types-and-Methods#adapterviewflipper-extends-view  
 [Chronometer ref]: Element-Types-and-Methods#chronometer-extends-textview  
@@ -113,6 +121,7 @@ Counting user present intents.
 [correction code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/correction.py
 [crypto code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/crypto.py
 [bit payoff code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/bitpayoff.py
+[widget develop code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/widget_develop.py
 [rss code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/rss.py
 [weather code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/weather.py
 [countdown code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/countdown.py

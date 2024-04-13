@@ -6,7 +6,7 @@ A `widget` object can also be created in non-callback context by using the stati
 This is used for example, in [`interface`][interface ref] callbacks such as a BroadcastReceiver.  
 
 ### Configurations  
-Access [configuration dict][configuration ref] using the `config` attribute.  
+Access [configuration dict][configuration ref] using the `config` or `raw_config` attributes.  
 
 ### Layout attributes  
 Similar to [element layout attributes][layout attributes ref], representing the entire widget.  

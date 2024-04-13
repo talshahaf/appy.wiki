@@ -38,6 +38,9 @@ Use the goto button to navigate to the examples folder and load python files fro
 View and edit widgets [configurations][configuration ref].  
 Configurations are encoded as json strings and are converted to python dicts.  
 
+## State tab  
+View all [state][state ref] scopes. Useful for debugging.  
+
 ## Crashes tab  
 The first panel displays unhandled java exceptions which caused the whole process to crash.  
 The second panel displays process crashes using the [faulthandler python module][faulthandler ref].  
