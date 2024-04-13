@@ -14,7 +14,7 @@ Cancel all existing [timers][timer ref]. This might interfere with the normal be
 Clears all [state][state ref] scopes (local, nonlocal, global). Same as calling [`wipe_state`][wipe_state ref]  
 
 #### Reset Examples  
-Extracts the [examples][examples ref] scripts to the examples dir (again). This is useful if new examples were added.  
+Extracts all [examples][examples ref] scripts to the examples dir (again). This is useful if new examples were added.  
 
 #### Restart  
 Restart the appy process. Same as calling [`restart`][restart ref]  
