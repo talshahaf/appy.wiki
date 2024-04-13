@@ -76,6 +76,10 @@ Not all paths can be converted.
 Returns the preferred directory for saving and accessing files.  
 Files in this directory are guaranteed to be accessible through `file_uri` by widget elements or other apps.  
 
+#### `preferred_script_dir()`  
+Returns the preferred directory for saving python files.  
+This directory should be accessible by file managers.  
+
 #### `request_permissions(*permissions, timeout=None)`  
 Display permission request popup.  
 Returns a tuple: `(list of approved permissions, list of denied permissions)`.  
@@ -93,6 +97,12 @@ This function blocks until the user is done, but no more than `timeout` seconds 
 Go to the configuration screen of this widget.  
 This lets the user quickly configure the behaviour of the widget.  
 This function does not block.  
+
+#### `show_dialog(title, text, buttons=('Yes', 'No'), edittext=None, icon_res=None, timeout=None)`  
+Show a dialog to the user, optionally with an editable text box.  
+If `edittext` is `None`, this function returns the button index that the user clicked on or `-1` if the dialog was cancelled.  
+Otherwise, `edittext` is the initial value of the editable text box and the tuple `(button_index, text)` is returned.  
+This function block until the user reacts to the dialog, but no more than `timeout` seconds (if given).  
 
 #### `color(r=0, g=0, b=0, a=255)`  
 Create a 32bit color: 0xAARRGGBB.  

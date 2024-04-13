@@ -50,6 +50,13 @@ A widget that uses the PIL python library to display an image.
 * Using [`cache_dir`][cache_dir ref].  
 * Using [`widgets.file_uri`][file_uri ref]  
 
+## Plotting  
+[Code][plotting code ref]  
+A widget that uses matplotlib and numpy to display graphs.  
+* Using [`matplotlib`][matplotlib ref]  
+* Using [`cache_dir`][cache_dir ref].  
+* Using [`widgets.file_uri`][file_uri ref]  
+
 ## Pong  
 [Code][pong code ref]  
 An example widget for communicating with html and notifications.  
@@ -102,6 +109,7 @@ Counting user present intents.
 [on_config ref]: Widgets#on_config  
 [file_uri ref]: Widget-Module#file_uripath  
 [pil ref]: https://pillow.readthedocs.io/en/stable/
+[matplotlib ref]: https://matplotlib.org/stable/users/index
 [correction code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/correction.py
 [crypto code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/crypto.py
 [bit payoff code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/bitpayoff.py
@@ -110,5 +118,6 @@ Counting user present intents.
 [countdown code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/countdown.py
 [tasklist code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/tasklist.py
 [pilling code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/pilling.py
+[plotting code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/plotting.py
 [pong code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/pong.py
 [user present code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/userpresent.py
