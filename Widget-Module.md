@@ -78,7 +78,7 @@ Files in this directory are guaranteed to be accessible through `file_uri` by wi
 
 #### `preferred_script_dir()`  
 Returns the preferred directory for saving python files.  
-This directory should be accessible by file managers.  
+This directory should be accessible to file managers.  
 
 #### `request_permissions(*permissions, timeout=None)`  
 Display permission request popup.  
