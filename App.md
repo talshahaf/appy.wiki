@@ -13,6 +13,9 @@ Cancel all existing [timers][timer ref]. This might interfere with the normal be
 #### Clear State  
 Clears all [state][state ref] scopes (local, nonlocal, global). Same as calling [`wipe_state`][wipe_state ref]  
 
+#### Reset Examples  
+Extracts the [examples][examples ref] scripts to the examples dir (again). This is useful if new examples were added.  
+
 #### Restart  
 Restart the appy process. Same as calling [`restart`][restart ref]  
 
@@ -49,6 +52,7 @@ The second panel displays process crashes using the [faulthandler python module]
 [state ref]: State-and-Configuration#state  
 [timer ref]: Widgets#timers  
 [wipe_state ref]: Widget-Module#wipe_state  
+[examples ref]: Examples  
 [restart ref]: Widget-Module#restart  
 [configuration ref]: State-and-Configuration#configurations  
 [faulthandler ref]: https://docs.python.org/3/library/faulthandler.html  
