@@ -44,6 +44,13 @@ See [timers][timer ref].
 ### Misc  
 * `size(self)` - Get the actual current widget instance size in pixels. Returns a tuple: `(width, height)`  
 * `widget_id` - `int` representing the current widget instance. Can be used to create a Widget instance.  
+* `R` and `androidR` - The `R` and `android.R` classes in android containing resources such as drawables.  
+> -----------------------------------------------------------------------------  
+> ### ![][note image] Note  
+> It is advised to use this method instead of accessing the java classes directly with `java.clazz.appy.R.drawable()` or `java.clazz.android.R.drawable().`  
+> Since in android resources are simply integers that might change when updating to a new app version.  
+>  
+> -----------------------------------------------------------------------------  
 
 ### Creating widget instances  
 * `by_id(widget_id)` - Static method to create a Widget instance from `widget_id`  
