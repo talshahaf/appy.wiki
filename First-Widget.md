@@ -1,6 +1,6 @@
 This tutorial walks you through creating a simple counting widget from scratch.  
   
-```py  
+```diff  
 + from appy import widgets  
 + from appy import register_widget  
 ```  
@@ -13,7 +13,7 @@ We create new widgets using [`register_widget`][register_widget ref], which shou
 We also add the keyword argument `debug=True` to [iterate quicker][register_widget debug ref].  
               
     
-```py  
+```diff  
 from appy import widgets  
 from appy import register_widget  
   
@@ -26,7 +26,7 @@ from appy import register_widget
     
 Next, we'll add a [`TextView`][TextView ref] which would display our count and a [`Button`][Button ref] to increment it.  
   
-```py  
+```diff  
 from appy import widgets  
 from appy import register_widget  
   
@@ -50,7 +50,7 @@ More about layout and positioning [here][layout ref].
   
 We also set the text, text size, color and [button style][button style ref].  
   
-```py  
+```diff  
 from appy import widgets  
 from appy import register_widget  
   
@@ -78,7 +78,7 @@ register_widget('counter', create, debug=True)
 The next thing we're going to add is the [`click`][click ref] callback which is called with the `views` argument.  
 Through `views`, we can access our TextView by name and change its text.  
   
-```py  
+```diff  
 from appy import widgets  
 from appy import register_widget  
   
@@ -109,7 +109,7 @@ register_widget('counter', create, debug=True)
   
 Finally, we'll add the actual counting logic using [state][state ref] to remember our count.  
   
-```py  
+```diff  
 from appy import widgets  
 from appy import register_widget  
   
@@ -171,11 +171,14 @@ def create(widget):
   
     return [text, btn]  
     
-+ register_widget('counter', create)  
+register_widget('counter', create)  
   
 ```  
   
-Save that to a file and put that on your device via usb, adb, [widget_develop.py][widget_develop example ref], browser download or any other way you like.  
+Save that to a file and put it on your device somehow.  
+usb transfer, adb push, browser download would all work provided Appy has access to the file.  
+You can also use [widget_develop.py][widget_develop example ref] for continuous development.  
+
 > -----------------------------------------------------------------------------  
 > ### ![][note image] Note  
 > It would be best to put it on Android/media/com.appy.app/ dir to ensure Appy has access to the file.  
