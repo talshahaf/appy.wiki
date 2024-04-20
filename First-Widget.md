@@ -9,6 +9,7 @@ We create new widgets using [`register_widget`][register_widget ref], which shou
 `register_widget` has two required arguments:  
 * `name`: `str`. must be unique among imported widgets.  
 * `create`: `callable`. called when the widget is created with the `widget` argument. This function should return a list of views that the widget is composed of.  
+
 We also add the keyword argument `debug=True` to [iterate quicker][register_widget debug ref].  
               
     
