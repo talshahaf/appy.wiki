@@ -62,11 +62,8 @@ All collection elements have these attributes:
 
 The `itemclick` callback can return True to indicate the event has been handled. Otherwise, a `click` event will be generated for the specific element clicked.  
 
-> -----------------------------------------------------------------------------  
-> ### ![][note image] Note  
+> [!TIP]  
 > `itemclick` can usually be replaced with click with captures (tuple).  
->  
-> -----------------------------------------------------------------------------  
 
 ```py  
 from appy.widgets import register_widget, TextView, ListView  
@@ -101,8 +98,7 @@ def create(widget):
 register_widget('collections2', create)  
 ```  
 
-> -----------------------------------------------------------------------------  
-> ### ![][note image] Note  
+> [!NOTE]  
 > Collection `children` attribute is a list of lists, to allow for multiple elements per child.  
 > Therefore, one dimensional lists are automatically adapted, and accessing a child by index will return an [`elist`][elist ref]:  
 > ```py  
@@ -112,15 +108,10 @@ register_widget('collections2', create)
 > # using the name attribute we set in the example above  
 > txt = child['txt']  
 > ```  
->  
-> -----------------------------------------------------------------------------  
 
-> -----------------------------------------------------------------------------  
-> ### ![][note image] Note  
+> [!IMPORTANT]  
 > All attributes are saved only upon successful return from the current callback (without raising an exception).  
 > If you want to save data immediately, use [`state`][state ref].  
->  
-> -----------------------------------------------------------------------------  
 
 ## Callbacks  
 All callbacks are called using [`call_general_function`][call_general_function ref] which accepts a callable object or a tuple (pair).  
@@ -221,8 +212,7 @@ btn2.top = btn1.ibottom + 30
 
 ![inverted attributes][inverted attributes right marked image]  
 
-> -----------------------------------------------------------------------------  
-> ### ![][note image] Note  
+> [!IMPORTANT]  
 > Inverted attributes should be used only when referencing opposite attributes (left-right, top-bottom),  
 > i.e.  
 >  ```py  
@@ -231,8 +221,6 @@ btn2.top = btn1.ibottom + 30
 >   btn2.bottom = btn1.bottom  
 >  ```  
 > are probably 'what you meant to do'.  
->  
-> -----------------------------------------------------------------------------  
 
 `vcenter` and `hcenter` are defined from the top and left sides respectively:  
 ```py  
@@ -283,8 +271,7 @@ def create(widget):
 register_widget('attribute functions example', create)  
 ```  
 
-> -----------------------------------------------------------------------------  
-> ### ![][note image] Note  
+> [!TIP]  
 > Attribute functions cannot be added to or multiplied by other values:  
 > ```py  
 >  # this will not work  
@@ -292,8 +279,6 @@ register_widget('attribute functions example', create)
 >  # do this instead  
 >  image.width = AttributeFunctions.min(400 + 15, widget.width / 2 + 15)  
 > ```  
->  
-> -----------------------------------------------------------------------------  
 
 ### Style  
 Styling of `Button` and `ImageButton` is available using the `style` attribute.  
@@ -382,7 +367,6 @@ Use [RelativeLayout][RelativeLayout ref] with background to create shape element
 [elist find_name ref]: Widget-Module#elist-class  
 [elist getitem ref]: Widget-Module#elist-class  
 [callback ref]: #callbacks  
-[note image]: note.svg  
 [call_general_function ref]: Widget-Module#call_general_functionfunc-kwargs-  
 [widget class ref]: Widget-Module#widget-class  
 [layout attributes 1 example image]: layout_attributes1.png  

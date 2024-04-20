@@ -38,11 +38,8 @@ def create(widget):
 ```  
 
 Additionaly, `get` and `setdefault` methods are available.  
-> -----------------------------------------------------------------------------  
-> ### ![][note image] Note  
+> [!WARNING]  
 > `setdefault` is considered a write operation and therefore shadowing does not occur.  
->  
-> -----------------------------------------------------------------------------  
 
 ```py  
 ...  
@@ -79,11 +76,8 @@ def update(widget, views):
 ...  
 ```  
 
-> -----------------------------------------------------------------------------  
-> ### ![][note image] Note  
+> [!NOTE]  
 > State is persistent and therefore must be picklable.  
->  
-> -----------------------------------------------------------------------------  
 
 ### State Tokens  
 Since state is persistent, debugging or changing code can result in undefined behaviour when mixing new code with an old state.  
@@ -151,19 +145,15 @@ register_widget('config_example', create, config=dict(text='hello world'))
 ...  
 ```  
 
-> -----------------------------------------------------------------------------  
-> ### ![][note image] Note  
+> [!WARNING]  
 > There is no type safety for configurations.  
 > Either trust the user to configure the widget correctly or validate the configuration values upon use.  
->  
-> -----------------------------------------------------------------------------  
 
 
 [widget.state ref]: Widget-Module#state  
 [widget.local ref]: Widget-Module#state  
 [widget.nonlocal ref]: Widget-Module#state  
 [widget.global ref]: Widget-Module#state  
-[note image]: note.svg  
 [widget.local_token ref]: Widget-Module#state  
 [widget.nonlocal_token ref]: Widget-Module#state  
 [widget.global_token ref]: Widget-Module#state  

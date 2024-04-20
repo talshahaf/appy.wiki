@@ -45,12 +45,10 @@ See [timers][timer ref].
 * `size(self)` - Get the actual current widget instance size in pixels. Returns a tuple: `(width, height)`  
 * `widget_id` - `int` representing the current widget instance. Can be used to create a Widget instance.  
 * `R` and `androidR` - The `R` and `android.R` classes in android containing resources such as drawables.  
-> -----------------------------------------------------------------------------  
-> ### ![][note image] Note  
+
+> [!TIP]  
 > It is advised to use this method instead of accessing the java classes directly with `java.clazz.appy.R.drawable()` or `java.clazz.android.R.drawable().`  
 > Since in android resources are simply integers that might change when updating to a new app version.  
->  
-> -----------------------------------------------------------------------------  
 
 ### Creating widget instances  
 * `by_id(widget_id)` - Static method to create a Widget instance from `widget_id`  
@@ -119,12 +117,9 @@ Creates a background element ([RelativeLayout][RelativeLayout ref])
 Available `drawable` values are: `'rounded_rect'` (default), `'rect'`, and `'oval'`.  
 The default color is (0, 0, 0, 100) (semitransparent black).  
 
-> -----------------------------------------------------------------------------  
-> ### ![][note image] Note  
+> [!NOTE]  
 > The order in the element lists determines the z-index of the element.  
 > Therefore, background should be the first element in the list.  
->  
-> -----------------------------------------------------------------------------  
 
 #### `restart()`  
 Restart the entire process.  
@@ -140,18 +135,13 @@ Get an [android Context object][java android ref] (Appy service), to be used in 
 Call `func` with `**kwargs`. `func` can be a tuple: `(callable, dict)` and the dict will be passed to the callable as well.  
 See [callbacks][callback ref].  
 This is used to allow for captures, while keeping `func` serializable.  
-> -----------------------------------------------------------------------------  
-> ### ![][note image] Note  
-> All callback callers use this.  
->  
-> -----------------------------------------------------------------------------  
 
-> -----------------------------------------------------------------------------  
-> ### ![][note image] Note  
+> [!TIP]  
+> All callback callers use this.  
+
+> [!NOTE]  
 > Only arguments and captures declared by the callable will be passed.  
 > If the callable accepts **kwargs, all arguments and captures will be passed.  
->  
-> -----------------------------------------------------------------------------  
 
 #### `wipe_state()`  
 Clear all [state][state ref].  
@@ -189,6 +179,5 @@ Iterate over all elements and their children.
 [click ref]: Elements#basic-attributes  
 [itemclick ref]: Elements#collection-attributes  
 [java android ref]: Java-Interface#android  
-[note image]: note.svg  
 [basic attributes ref]: Elements#basic-attributes  
 [widget static methods ref]: #creating-widget-instances  

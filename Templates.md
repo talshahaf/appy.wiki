@@ -12,11 +12,8 @@ Makes all refresh buttons with errors visible.
 This is meant to be called in the widget's [update callback][update callback ref] to recover after a widget refresh errors.  
 `reset_refresh_buttons_if_needed` can be used as *the* [update callback][update callback ref] (See [weather example][weather example ref]).  
 
-> -----------------------------------------------------------------------------  
-> ### ![][note image] Note  
+> [!IMPORTANT]  
 > If an error occurs during the update operation, the refresh button will not become visible after [reloading][reloading ref] unless `reset_refresh_buttons_if_needed` is called.  
->  
-> -----------------------------------------------------------------------------  
 
 ## Keyboard  
 #### `keyboard(widget, layout=None)`  
@@ -53,11 +50,8 @@ Same as [`updating_text`][updating_text ref] except:
 * `on_refresh` is expected to return a list (or `None` for failure)  
 * `adapter` will be called on each element in those list (`initial_values` or `on_refresh` return value) with an [`elist`][elist ref] containing a single textview (See [collection children][collection children ref]). `adapter` can modify that list.  
 
-> -----------------------------------------------------------------------------  
-> ### ![][note image] Note  
+> [!NOTE]  
 > `updating_text` and `updating_list` automatically handle [`reset_refresh_buttons_if_needed`][reset_refresh_buttons_if_needed ref].  
->  
-> -----------------------------------------------------------------------------  
 
 
 [timer ref]: Widgets#timers  
@@ -65,7 +59,6 @@ Same as [`updating_text`][updating_text ref] except:
 [weather example ref]: Examples#weather  
 [reloading ref]: Widgets#update  
 [RelativeLayout ref]: Element-Types-and-Methods#relativelayout-extends-view  
-[note image]: note.svg  
 [register_widget ref]: Widgets#register_widget  
 [refresh_button ref]: #refresh-button  
 [background ref]: #background  

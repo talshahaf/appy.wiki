@@ -18,13 +18,10 @@ Configurations declared here are customizable through the [configurations tab][c
 #### `on_config`  
 [Callback][callback ref] `(widget, views, key)` when the widget configuration is changed. `key` is the changed configuration name.  
 
-> -----------------------------------------------------------------------------  
-> ### ![][note image] Note  
+> [!IMPORTANT]  
 > Reloading a python file will not call any callbacks and reloading the widget instance (after an error) will only call update.  
 > Therefore, changes made in `create` for example, will require creating a new widget instance.  
 > For easier development, the `debug` parameter addresses this issue.   
->  
-> -----------------------------------------------------------------------------  
 
 #### `debug`  
 `True|False` when `True`, the widget is created with a little red dot on the top right corner, clicking it would cause the widget's `create` method to be called again.  
@@ -70,24 +67,19 @@ Alternatively, `post` can also be used to [communicate between threads][threadin
 ## Timers  
 Timers are set using [`set_interval`][set_interval ref], [`set_timeout`][set_timeout ref] and [`set_absolute_timer`][set_absolute_timer ref].  
 
-> -----------------------------------------------------------------------------  
-> ### ![][note image] Note  
+> [!WARNING]  
 > Timers are cancelled automatically when the associated widget instance is deleted.  
 > Active timers will not be cancelled after python file reloading. This might cause unexpected behaviour.  
->  
-> -----------------------------------------------------------------------------  
 
 ## Widget  
 
 ### Errors  
 When an exception is raised, the widget instance will display an error widget which allows reloading (calling update).  
 The last exception from each widget type can be viewed in the [File tab][file tab ref].  
-> -----------------------------------------------------------------------------  
-> ### ![][note image] Note  
+
+> [!IMPORTANT]  
 > Not all exceptions can be associated to a specific widget and therefore will not be displayed there.  
 > The logcat tab should be used in those cases.  
->  
-> -----------------------------------------------------------------------------  
 
 Appy process crashes can be viewed in the [crash tab][crash tab ref].  
 
@@ -95,18 +87,14 @@ Appy process crashes can be viewed in the [crash tab][crash tab ref].
 When a python file is unloaded, all Appy related ([state][state ref], [timers][timer ref], [posts][post ref]) are cleaned up.  
 For non-appy related stuff, such as unregistering a broadcast receiver, a global `__del__` function can be defined. (See [user present example][user present example ref])  
 
-> -----------------------------------------------------------------------------  
-> ### ![][note image] Note  
+> [!CAUTION]  
 > `__del__` should not be used to cleanup python objects  
 > `__del__` should not block  
 > `__del__` should not raise exceptions  
->  
-> -----------------------------------------------------------------------------  
 
 
 [callback ref]: Elements#callbacks  
 [Widget.invalidate ref]: Widget-Module#events  
-[note image]: note.svg  
 [state ref]: State-and-Configuration#state  
 [configuration ref]: State-and-Configuration#configurations  
 [element ref]: Elements  

@@ -30,9 +30,8 @@ from appy.java import clazz
 
 clazz.android.util.Log().i('tag', 'main is running')  
 ```  
-> -----------------------------------------------------------------------------  
-> ### ![][note image] Note  
->  
+
+> [!IMPORTANT]  
 > To avoid ambiguities when using [`clazz`][clazz ref], `()` must be supplied after the fully qualified class name.  
 > The problem arises when a java class has both a static member and a static nested class with the same name:  
 > ```java  
@@ -50,7 +49,6 @@ clazz.android.util.Log().i('tag', 'main is running')
 > # this will return the value of the static int member Inner in A  
 > clazz.a.b.A().Inner  
 > ```  
-> -----------------------------------------------------------------------------  
 
 The [`clazz`][clazz ref] operator returns an instance of `Class`  
 the [`new`][new ref] operator returns an instance of the newly constructed object  
@@ -123,9 +121,7 @@ print(b.getA()) # prints 13
 print(dir(b)) # prints ['a', 'b', 'getA', 'getB', 'setB']  
 ```  
 
-> -----------------------------------------------------------------------------  
-> ### ![][note image] Note  
->  
+> [!IMPORTANT]  
 > Java allows a class to have fields and methods with the same name. Python does not.  
 > In such a case you'll need to explicitly specify `field` or `method` using the middle dot character `·` (U+00B7):  
 > ```java  
@@ -147,7 +143,6 @@ print(dir(b)) # prints ['a', 'b', 'getA', 'getB', 'setB']
 > print(C.b·field) # prints 20  
 > print(C.b·method()) # prints 10  
 > ```  
-> -----------------------------------------------------------------------------  
 
 ## Value conversions  
 #### Python to Java  
@@ -172,9 +167,7 @@ B = ~b
 b2 = B()  
 ```  
 
-> -----------------------------------------------------------------------------  
-> ### ![][note image] Note  
->  
+> [!CAUTION]  
 > Because of auto unpacking, calling a java method returning an `Object` might eventually return a python `int` and the expression `~1` will actually do bitwise inversion.  
 > This can be solved with `isinstance`:  
 > ```py  
@@ -185,7 +178,6 @@ b2 = B()
 > else:  
 >     print(type(obj))  
 > ```  
-> -----------------------------------------------------------------------------  
 
 ## Method Overloading and Explicit Casting  
 Java allows for multiple methods to have the same name as long as they different number of arguments or different argument types.  
@@ -286,11 +278,8 @@ print(list(arr)) # prints [1, 5, 3, 5, 6]
 arr[1:4:2] = [2, 3, 4] # error, sizes do not match  
 ```  
 
-> -----------------------------------------------------------------------------  
-> ### ![][note image] Note  
+> [!NOTE]  
 > Because java arrays are fixed size, there are some limitations when setting elements with slice.  
->  
-> -----------------------------------------------------------------------------  
 
 ## Null  
 None passed to java will be converted to Null.  
@@ -343,11 +332,9 @@ class MyRunnable(implements(clazz.java.lang.Runnable())):
           
 new.java.lang.Thread(MyRunnable()).start()  
 ```  
-> -----------------------------------------------------------------------------  
-> ### ![][note image] Note  
+
+> [!NOTE]  
 > All methods implementing the interface's methods must be decorated with `@override`.  
->  
-> -----------------------------------------------------------------------------  
 
 ## Android  
 Many android methods require a valid Context instance. the [`widgets.java_context`][widgets.java_context ref] method will retrieve the appy Service (which is a valid android `Context`).  
@@ -373,20 +360,16 @@ def __del__():
 ```  
 
 See [user present example][user present example ref]  
-> -----------------------------------------------------------------------------  
-> ### ![][note image] Note on [`__del__`][__del__ ref]  
+> [!NOTE] on [`__del__`][__del__ ref]  
 > When a python file gets unloaded (from the files screen), a module can define [`__del__`][__del__ ref] which will be called when the module gets unloaded  
 > This should be used only for java clean-ups, such as unregistering broadcast receivers  
->  
-> > **There is no guarantee that [`__del__`][__del__ ref] will be called (only when the user explicitly deletes the python file)**  
->  
-> -----------------------------------------------------------------------------  
+> [!CAUTION]
+> **There is no guarantee that [`__del__`][__del__ ref] will be called (only when the user explicitly deletes the python file)**  
 
 [clazz ref]: #new-and-clazz  
 [new ref]: #new-and-clazz  
 [Null ref]: #null  
 [a.b.B class ref]: #java-class-abb  
-[note image]: note.svg  
 [__del__ ref]: Widgets#unloading  
 [widgets.java_context ref]: Widget-Module#java_context  
 [user present example ref]: Examples#user-present  
