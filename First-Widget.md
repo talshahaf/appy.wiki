@@ -7,11 +7,9 @@ This tutorial walks you through creating a simple counting widget from scratch.
   
 We create new widgets using [`register_widget`][register_widget ref], which should be called at the end of the script file, in global scope.  
 `register_widget` has two required arguments:  
-    `name`: `str`. must be unique among imported widgets.  
-    `create`: `callable`. called when the widget is created with the `widget` argument.  
-              This function should return a list of views that the widget is composed of.  
-  
-    We also add the keyword argument `debug=True` to [iterate quicker][register_widget debug ref].  
+* `name`: `str`. must be unique among imported widgets.  
+* `create`: `callable`. called when the widget is created with the `widget` argument. This function should return a list of views that the widget is composed of.  
+We also add the keyword argument `debug=True` to [iterate quicker][register_widget debug ref].  
               
     
 ```py  
@@ -44,8 +42,8 @@ Naming our elements is optional, but will help us later when we'll want to chang
   
 Now, we want to have the text and the button in the center, with the text on top.  
 So we set both text.bottom and btn.top to the vertical center with some padding.  
-Note that top is measured from the top, so adding a positive constant would make it go *down*.  
-Similarly, bottom is measured from the bottom, so adding a positive constant would make it go *up*.  
+Note that top is measured from the top, so adding a positive constant would make it go **down**.  
+Similarly, bottom is measured from the bottom, so adding a positive constant would make it go **up**.  
   
 More about layout and positioning [here][layout ref].  
   
@@ -176,8 +174,12 @@ def create(widget):
   
 ```  
   
-Save that to a file and put that on your device via usb, `adb`, [widget_develop.py][widget_develop example ref], browser download or any other way you like.  
-* It would be best to put it on Android/media/com.appy.app/ dir to ensure Appy has access to the file.  
+Save that to a file and put that on your device via usb, adb, [widget_develop.py][widget_develop example ref], browser download or any other way you like.  
+> -----------------------------------------------------------------------------  
+> ### ![][note image] Note  
+> It would be best to put it on Android/media/com.appy.app/ dir to ensure Appy has access to the file.  
+>  
+> -----------------------------------------------------------------------------  
   
 Go to [Files tab][files tab ref] on the app, select the file, create a new appy widget on your homescreen and select `counter`.  
   
@@ -193,5 +195,6 @@ Next up, look at the [examples][examples ref] page for more advanced usage.
 [click ref]: Elements#basic-attributes
 [state ref]: State-and-Configuration#state
 [widget_develop example ref]: Examples#widget-develop
+[note image]: note.svg  
 [files tab ref]: App#files-tab
 [examples ref]: Examples
