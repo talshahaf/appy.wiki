@@ -41,7 +41,9 @@ Counting down to some timepoint.
 ## Tasklist  
 [Code][tasklist code ref]  
 * Using [`request_config_change`][request_config_change ref].  
-* Using [`post`][post ref].  
+* Using [`on_config`][on_config ref].  
+* Using [`Widget.by_name`][Widget.by_name ref].  
+* Using [nonlocal state][state ref].  
 
 ## Pilling  
 [Code][pilling code ref]  
