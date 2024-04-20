@@ -189,6 +189,6 @@ Iterate over all elements and their children.
 [click ref]: Elements#basic-attributes  
 [itemclick ref]: Elements#collection-attributes  
 [java android ref]: Java-Interface#android  
-[note image]: note.png  
+[note image]: note.svg  
 [basic attributes ref]: Elements#basic-attributes  
 [widget static methods ref]: #creating-widget-instances  

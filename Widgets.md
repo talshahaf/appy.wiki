@@ -106,7 +106,7 @@ For non-appy related stuff, such as unregistering a broadcast receiver, a global
 
 [callback ref]: Elements#callbacks  
 [Widget.invalidate ref]: Widget-Module#events  
-[note image]: note.png  
+[note image]: note.svg  
 [state ref]: State-and-Configuration#state  
 [configuration ref]: State-and-Configuration#configurations  
 [element ref]: Elements  

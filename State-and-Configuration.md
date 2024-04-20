@@ -163,7 +163,7 @@ register_widget('config_example', create, config=dict(text='hello world'))
 [widget.local ref]: Widget-Module#state  
 [widget.nonlocal ref]: Widget-Module#state  
 [widget.global ref]: Widget-Module#state  
-[note image]: note.png  
+[note image]: note.svg  
 [widget.local_token ref]: Widget-Module#state  
 [widget.nonlocal_token ref]: Widget-Module#state  
 [widget.global_token ref]: Widget-Module#state  

@@ -382,7 +382,7 @@ Use [RelativeLayout][RelativeLayout ref] with background to create shape element
 [elist find_name ref]: Widget-Module#elist-class  
 [elist getitem ref]: Widget-Module#elist-class  
 [callback ref]: #callbacks  
-[note image]: note.png  
+[note image]: note.svg  
 [call_general_function ref]: Widget-Module#call_general_functionfunc-kwargs-  
 [widget class ref]: Widget-Module#widget-class  
 [layout attributes 1 example image]: layout_attributes1.png  

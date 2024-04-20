@@ -65,7 +65,7 @@ Same as [`updating_text`][updating_text ref] except:
 [weather example ref]: Examples#weather  
 [reloading ref]: Widgets#update  
 [RelativeLayout ref]: Element-Types-and-Methods#relativelayout-extends-view  
-[note image]: note.png  
+[note image]: note.svg  
 [register_widget ref]: Widgets#register_widget  
 [refresh_button ref]: #refresh-button  
 [background ref]: #background  
