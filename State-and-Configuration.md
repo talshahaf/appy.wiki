@@ -2,12 +2,12 @@
 In order to maintain a persistent state use the [widget.state][widget.state ref].  
 
 There are 3 state scopes:  
-* local - accessible to this widget instance only.  
-* nonlocal - accessible to all instances of the same widget type.  
-* global - accessible to all.  
+* locals - accessible to this widget instance only.  
+* nonlocals - accessible to all instances of the same widget type.  
+* globals - accessible to all.  
 
-Similar to python (nonlocal and global keywords), local is the default scope when writing, and shadowing occurs when reading (searching local, then nonlocal and finally global).  
-By using [`widget.local(*vars)`][widget.local ref], [`widget.nonlocal(*vars)`][widget.nonlocal ref] and [`widget.global(*vars)`][widget.global ref], it's possible to select the scope of specific variables:  
+Similar to python (nonlocal and global keywords), local is the default scope when writing, and shadowing occurs when reading (searching locals, then nonlocals and finally globals).  
+By using [`widget.locals(*vars)`][widget.locals ref], [`widget.nonlocals(*vars)`][widget.nonlocals ref] and [`widget.globals(*vars)`][widget.globals ref], it's possible to select the scope of specific variables:  
 ```py  
 ...  
 
@@ -15,22 +15,22 @@ def create(widget):
     # sets 'x' var in local scope  
     widget.state.x = 0  
   
-    widget.nonlocal('x')  
+    widget.nonlocals('x')  
     # sets 'x' var in nonlocal scope  
     widget.state.x = 1  
   
-    widget.global('x')  
+    widget.globals('x')  
     #sets 'x' var in global scope  
     widget.state.x = 2  
   
     # 'x' is still global  
     print(widget.state.x) # prints 2  
   
-    widget.nonlocal('x')  
+    widget.nonlocals('x')  
     # 'x' is now nonlocal  
     print(widget.state.x) # prints 1  
   
-    widget.local('x')  
+    widget.locals('x')  
     # 'x' is now local  
     print(widget.state.x) # prints 0  
 
@@ -45,7 +45,7 @@ Additionaly, `get` and `setdefault` methods are available.
 ...  
 
 def create(widget):  
-    widget.nonlocal('x')  
+    widget.nonlocals('x')  
     widget.state.x = 1  
   
 def update(widget, views):  
@@ -58,16 +58,16 @@ def update(widget, views):
     # sets local x to 2 although x is already available in nonlocal scope  
     widget.setdefault('x', 2)  
   
-    # x remains 2 because x exists in the same scope (local)  
+    # x remains 2 because x exists in the same scope (locals)  
     widget.setdefault('x', 3)  
   
     # local x (2) shadows nonlocal x (1)  
     print(widget.state.get('x')) # prints 2  
   
     # nonlocal x will be used from now on  
-    widget.nonlocal('x')  
+    widget.nonlocals('x')  
   
-    # x remains 1 because x exists in the same scope (nonlocal)  
+    # x remains 1 because x exists in the same scope (nonlocals)  
     widget.setdefault('x', 4)  
   
     # nonlocal x is used  
@@ -96,7 +96,7 @@ CODE_VERSION = '1.0'
 def create(widget):  
     widget.nonlocal_token(CODE_VERSION)  
 
-    widget.nonlocal('x')  
+    widget.nonlocals('x')  
     widget.state.setdefault('x', 'x is a string in version 1')  
 
 ...  
@@ -117,7 +117,7 @@ def create(widget):
     # otherwise, state will remain intact.  
     widget.nonlocal_token(CODE_VERSION)  
 
-    widget.nonlocal('x')  
+    widget.nonlocals('x')  
     # without the token, x will remain a string  
     widget.state.setdefault('x', 13)  
 
@@ -151,9 +151,9 @@ register_widget('config_example', create, config=dict(text='hello world'))
 
 
 [widget.state ref]: Widget-Module#state  
-[widget.local ref]: Widget-Module#state  
-[widget.nonlocal ref]: Widget-Module#state  
-[widget.global ref]: Widget-Module#state  
+[widget.locals ref]: Widget-Module#state  
+[widget.nonlocals ref]: Widget-Module#state  
+[widget.globals ref]: Widget-Module#state  
 [widget.local_token ref]: Widget-Module#state  
 [widget.nonlocal_token ref]: Widget-Module#state  
 [widget.global_token ref]: Widget-Module#state  
