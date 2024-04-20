@@ -196,6 +196,6 @@ Next up, look at the [examples][examples ref] page for more advanced usage.
 [click ref]: Elements#basic-attributes
 [state ref]: State-and-Configuration#state
 [widget_develop example ref]: Examples#widget-develop
-[note image]: note_.svg  
+[note image]: note__.svg  
 [files tab ref]: App#files-tab
 [examples ref]: Examples
