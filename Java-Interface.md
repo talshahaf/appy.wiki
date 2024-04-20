@@ -360,9 +360,10 @@ def __del__():
 ```  
 
 See [user present example][user present example ref]  
-> [!NOTE] on [`__del__`][__del__ ref]  
+> [!NOTE]  
 > When a python file gets unloaded (from the files screen), a module can define [`__del__`][__del__ ref] which will be called when the module gets unloaded  
 > This should be used only for java clean-ups, such as unregistering broadcast receivers  
+
 > [!CAUTION]
 > **There is no guarantee that [`__del__`][__del__ ref] will be called (only when the user explicitly deletes the python file)**  
 
