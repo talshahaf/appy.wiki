@@ -179,6 +179,10 @@ Save that to a file and put it on your device somehow.
 usb transfer, adb push, browser download would all work provided Appy has access to the file.  
 You can also use [widget_develop.py][widget_develop example ref] for continuous development.  
 
+> [!NOTE]  
+> test
+
+
 > -----------------------------------------------------------------------------  
 > ### ![][note image] Note  
 > It would be best to put it on Android/media/com.appy.app/ dir to ensure Appy has access to the file.  
