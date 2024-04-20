@@ -1,10 +1,3 @@
-<!--## Correction  
-[Code][correction code ref]  
-Helper for adjusting dimensions (See [correction][correction ref]).  
-* Calling [java methods][java method ref].  
-* Using [callback captures][callback ref].  
-* Using [layout attributes][layout attributes ref] and [inverted attributes][inverted attributes ref].  
--->
 ## Crypto  
 [Code][crypto code ref]  
 A widget that monitors crypto currencies.  
@@ -86,7 +79,6 @@ Counting user present intents.
 * Using [nonlocal state][state ref].  
 
 
-[correction ref]: Getting-Started#correcting-widget-size  
 [callback ref]: Elements#callbacks  
 [layout attributes ref]: Elements#position-and-size  
 [inverted layout attributes ref]: Elements#inverted-attributes  
@@ -118,7 +110,6 @@ Counting user present intents.
 [file_uri ref]: Widget-Module#file_uripath  
 [pil ref]: https://pillow.readthedocs.io/en/stable/
 [matplotlib ref]: https://matplotlib.org/stable/users/index
-[correction code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/correction.py
 [crypto code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/crypto.py
 [bit payoff code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/bitpayoff.py
 [widget develop code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/widget_develop.py

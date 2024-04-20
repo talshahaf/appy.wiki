@@ -46,7 +46,7 @@ The first panel displays unhandled java exceptions which caused the whole proces
 The second panel displays process crashes using the [faulthandler python module][faulthandler ref].  
 
 ## Settings tab:  
-* Width and height corrections. Used to correct wrong widget measurements reported by the widget provider (See [correction][correction ref])  
+* Width and height corrections. Used to correct wrong widget measurements reported by the widget provider.  
 
 
 [success indicator]: success_indicator.png  
@@ -59,4 +59,3 @@ The second panel displays process crashes using the [faulthandler python module]
 [restart ref]: Widget-Module#restart  
 [configuration ref]: State-and-Configuration#configurations  
 [faulthandler ref]: https://docs.python.org/3/library/faulthandler.html  
-[correction ref]: Getting-Started#correcting-widget-size  
