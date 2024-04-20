@@ -53,7 +53,7 @@ The second panel displays process crashes using the [faulthandler python module]
 [loading indicator]: loading_indicator.gif  
 [error indicator]: error_indicator.png  
 [state ref]: State-and-Configuration#state  
-[timer ref]: Widgets#timers  
+[timer ref]: Widget-Control#timers  
 [wipe_state ref]: Widget-Module#wipe_state  
 [examples ref]: Examples  
 [restart ref]: Widget-Module#restart  

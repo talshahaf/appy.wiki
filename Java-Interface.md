@@ -371,6 +371,6 @@ See [user present example][user present example ref]
 [new ref]: #new-and-clazz  
 [Null ref]: #null  
 [a.b.B class ref]: #java-class-abb  
-[__del__ ref]: Widgets#unloading  
+[__del__ ref]: Widget-Control#unloading  
 [widgets.java_context ref]: Widget-Module#java_context  
 [user present example ref]: Examples#user-present  

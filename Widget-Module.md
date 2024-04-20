@@ -170,10 +170,10 @@ Iterate over all elements and their children.
 [configuration ref]: State-and-Configuration#configurations  
 [layout attributes ref]: Elements#position-and-size  
 [state ref]: State-and-Configuration#state  
-[timer ref]: Widgets#timers  
-[post ref]: Widgets#post  
+[timer ref]: Widget-Control#timers  
+[post ref]: Widget-Control#post  
 [callback ref]: Elements#callbacks  
-[register_widget ref]: Widgets#register_widget  
+[register_widget ref]: Widget-Control#register_widget  
 [state scope ref]: State-and-Configuration#state  
 [token ref]: State-and-Configuration#state-tokens  
 [click ref]: Elements#basic-attributes  

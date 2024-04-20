@@ -54,12 +54,12 @@ Same as [`updating_text`][updating_text ref] except:
 > `updating_text` and `updating_list` automatically handle [`reset_refresh_buttons_if_needed`][reset_refresh_buttons_if_needed ref].  
 
 
-[timer ref]: Widgets#timers  
-[update callback ref]: Widgets#update  
+[timer ref]: Widget-Control#timers  
+[update callback ref]: Widget-Control#update  
 [weather example ref]: Examples#weather  
-[reloading ref]: Widgets#update  
+[reloading ref]: Widget-Control#update  
 [RelativeLayout ref]: Element-Types-and-Methods#relativelayout-extends-view  
-[register_widget ref]: Widgets#register_widget  
+[register_widget ref]: Widget-Control#register_widget  
 [refresh_button ref]: #refresh-button  
 [background ref]: #background  
 [reset_refresh_buttons_if_needed ref]: #reset_refresh_buttons_if_neededwidget-views  

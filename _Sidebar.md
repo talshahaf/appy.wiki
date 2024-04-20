@@ -7,7 +7,7 @@
 # Everything else
 ### [[App]]
 ### [[Java Interface]]
-### [[Widgets]]
+### [[Widget Control]]
 ### [[Elements]]
 ### [[Element Types and Methods]]
 ### [[State and Configuration]]

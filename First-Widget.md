@@ -187,8 +187,8 @@ Go to [Files tab][files tab ref] on the app, select the file, create a new appy 
 Next up, look at the [examples][examples ref] page for more advanced usage.  
 
 
-[register_widget ref]: Widgets#register_widget
-[register_widget debug ref]: Widgets#debug
+[register_widget ref]: Widget-Control#register_widget
+[register_widget debug ref]: Widget-Control#debug
 [TextView ref]: Element-Types-and-Methods#textview-extends-view
 [Button ref]: Element-Types-and-Methods#button-extends-textview
 [layout ref]: Elements#position-and-size

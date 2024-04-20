@@ -89,7 +89,7 @@ Counting user present intents.
 [cache_dir ref]: Widget-Module#cache_dir  
 [state ref]: State-and-Configuration#state  
 [configuration ref]: State-and-Configuration#configurations  
-[timer ref]: Widgets#timers  
+[timer ref]: Widget-Control#timers  
 [updating_text ref]: Templates#updating-text  
 [AdapterViewFlipper ref]: Element-Types-and-Methods#adapterviewflipper-extends-view  
 [Chronometer ref]: Element-Types-and-Methods#chronometer-extends-textview  
@@ -100,13 +100,13 @@ Counting user present intents.
 [AttributeFunction ref]: Elements#attribute-functions  
 [reset_refresh_buttons_if_needed ref]: Templates#reset_refresh_buttons_if_neededwidget-views  
 [java android ref]: Java-Interface#android  
-[__del__ ref]: Widgets#unloading  
-[post ref]: Widgets#post  
+[__del__ ref]: Widget-Control#unloading  
+[post ref]: Widget-Control#post  
 [Widget.by_name ref]: Widget-Module#creating-widget-instances  
 [Widget.by_id ref]: Widget-Module#creating-widget-instances  
 [templates ref]: Templates  
 [java method ref]: Java-Interface#fields-and-methods  
-[on_config ref]: Widgets#on_config  
+[on_config ref]: Widget-Control#on_config  
 [file_uri ref]: Widget-Module#file_uripath  
 [pil ref]: https://pillow.readthedocs.io/en/stable/
 [matplotlib ref]: https://matplotlib.org/stable/users/index
