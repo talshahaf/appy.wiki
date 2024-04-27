@@ -16,6 +16,9 @@ Clears all [state][state ref] scopes (local, nonlocal, global). Same as calling 
 #### Reset Examples  
 Extracts all [examples][examples ref] scripts to the examples dir (again). This is useful if new examples were added.  
 
+#### Dump Stacktrace  
+Dumps the current stacktrace of all threads (java and python). Can be viewed in [Crashes tab][#crashes-tab].  
+
 #### Restart  
 Restart the appy process. Same as calling [`restart`][restart ref]  
 
@@ -42,8 +45,7 @@ Configurations are encoded as json strings and are converted to python dicts.
 View all [state][state ref] scopes. Useful for debugging.  
 
 ## Crashes tab  
-The first panel displays unhandled java exceptions which caused the whole process to crash.  
-The second panel displays process crashes using the [faulthandler python module][faulthandler ref].  
+View all crashes and stacktraces. You can also export them to a zip file.  
 
 ## Settings tab:  
 * Width and height corrections. Used to correct wrong widget measurements reported by the widget provider.  
