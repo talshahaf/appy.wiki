@@ -17,7 +17,7 @@ Clears all [state][state ref] scopes (local, nonlocal, global). Same as calling 
 Extracts all [examples][examples ref] scripts to the examples dir (again). This is useful if new examples were added.  
 
 #### Dump Stacktrace  
-Dumps the current stacktrace of all threads (java and python). Can be viewed in [Crashes tab][#crashes-tab].  
+Dumps the current stacktrace of all threads (java and python). Can be viewed in [Crashes tab](#crashes-tab).  
 
 #### Restart  
 Restart the appy process. Same as calling [`restart`][restart ref]  
