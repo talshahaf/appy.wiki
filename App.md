@@ -49,6 +49,9 @@ View all crashes and stacktraces. You can also export them to a zip file.
 
 ## Settings tab:  
 * Width and height corrections. Used to correct wrong widget measurements reported by the widget provider.  
+* Auto reload python files.  
+* Preferred script directory. Click to copy to clipboard.  
+* Appy python version.  
 
 
 [success indicator]: success_indicator.png  
