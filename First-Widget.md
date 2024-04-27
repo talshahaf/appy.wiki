@@ -180,7 +180,7 @@ usb transfer, adb push, browser download would all work provided Appy has access
 You can also use [widget_develop.py][widget_develop example ref] for continuous development.  
 
 > [!TIP]  
-> It would be best to put it on Android/media/com.appy.app/ dir to ensure Appy has access to the file.  
+> It would be best to put it on Android/media/com.appy.widgets/ dir to ensure Appy has access to the file.  
   
 Go to [Files tab][files tab ref] on the app, select the file, create a new appy widget on your homescreen and select `counter`.  
   
