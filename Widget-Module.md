@@ -109,6 +109,9 @@ If `edittext` is `None`, this function returns the button index that the user cl
 Otherwise, `edittext` is the initial value of the editable text box and the tuple `(button_index, text)` is returned.  
 This function block until the user reacts to the dialog, but no more than `timeout` seconds (if given).  
 
+#### `toast(text, long=False)`  
+Shows a [Toast][Toast ref] message.  
+
 #### `color(r=0, g=0, b=0, a=255)`  
 Create a 32bit color: 0xAARRGGBB.  
 
@@ -181,3 +184,5 @@ Iterate over all elements and their children.
 [java android ref]: Java-Interface#android  
 [basic attributes ref]: Elements#basic-attributes  
 [widget static methods ref]: #creating-widget-instances  
+[Toast ref]: https://developer.android.com/guide/topics/ui/notifiers/toasts  
+[RelativeLayout ref]: Element-Types-and-Methods#relativelayout-extends-view  

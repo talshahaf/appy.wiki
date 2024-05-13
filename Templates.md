@@ -58,7 +58,6 @@ Same as [`updating_text`][updating_text ref] except:
 [update callback ref]: Widget-Control#update  
 [weather example ref]: Examples#weather  
 [reloading ref]: Widget-Control#update  
-[RelativeLayout ref]: Element-Types-and-Methods#relativelayout-extends-view  
 [register_widget ref]: Widget-Control#register_widget  
 [refresh_button ref]: #refresh-button  
 [background ref]: #background  
