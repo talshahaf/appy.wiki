@@ -114,7 +114,7 @@ This function block until the user reacts to the dialog, but no more than `timeo
 #### `toast(text, long=False)`  
 Shows a [Toast][Toast ref] message.  
 
-#### `color(r=0, g=0, b=0, a=255)`  
+#### `color(r=0, g=0, b=0, a=255)` or `color(name, a=255)`  
 Create a 32bit color: 0xAARRGGBB.  
 
 #### `background(widget, name=None, color=None, drawable=None)`  

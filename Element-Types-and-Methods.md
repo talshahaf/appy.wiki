@@ -113,6 +113,14 @@
 
 ## [Switch](https://developer.android.com/reference/android/widget/Switch) extends [TextView](#textview-extends-view)  
 [checked(bool)](https://developer.android.com/reference/android/widget/CompoundButton#setChecked%28boolean%29)  
+[showText](https://developer.android.com/reference/android/widget/Switch#setShowText%28boolean%29)  
+[splitTrack](https://developer.android.com/reference/android/widget/Switch#setSplitTrack%28boolean%29)  
+[switchPadding](https://developer.android.com/reference/android/widget/Switch#setSwitchPadding%28int%29)  
+[textOn](https://developer.android.com/reference/android/widget/Switch#setTextOn%28java.lang.CharSequence%29)  
+[textOff](https://developer.android.com/reference/android/widget/Switch#setTextOff%28java.lang.CharSequence%29)  
+[thumbTextPadding](https://developer.android.com/reference/android/widget/Switch#setThumbTextPadding%28int%29)  
+[trackIcon](https://developer.android.com/reference/android/widget/Switch#setTrackIcon%28android.graphics.drawable.Icon%29)  
+[trackResource](https://developer.android.com/reference/android/widget/Switch#setTrackResource%28int%29)  
 
 ## [Chronometer](https://developer.android.com/reference/android/widget/Chronometer) extends [TextView](#textview-extends-view)  
 [base(long)](https://developer.android.com/reference/android/widget/Chronometer#setBase%28long%29)  
