@@ -1,5 +1,5 @@
 ## register_widget  
-### `register_widget(name, create, update=None, config=None, on_config=None, debug=False)`  
+### `register_widget(name, create, update=None, config=None, on_config=None, on_share=None, debug=False)`  
 Declare a new widget. Once this is called, the widget will appear in the widget menu.  
 #### `create`  
 [Callback][callback ref] `(widget)` when the widget is chosen, expected to return a list of elements to be displayed.  
@@ -17,6 +17,11 @@ Configurations declared here are customizable through the [configurations tab][c
 
 #### `on_config`  
 [Callback][callback ref] `(widget, views, key)` when the widget configuration is changed. `key` is the changed configuration name.  
+
+#### `on_share`  
+[Callback][callback ref] `(widget, views, mimetype, text, data)` when data is shared with the widget.  
+Android allows sharing of `text` and/or multiple files (`data` as dict(file_uri : file_data)).  
+`mimetype` should hint at the data format but is fully decided by the sharer and might not be correct.  
 
 > [!IMPORTANT]  
 > Reloading a python file will not call any callbacks and reloading the widget instance (after an error) will only call update.  

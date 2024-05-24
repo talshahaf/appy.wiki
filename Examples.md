@@ -9,6 +9,7 @@ A widget that monitors crypto currencies.
 
 ## Bit Payoff  
 [Code][bit payoff code ref]  
+Displays the profit from Bitcoin purchased in a currency of choice.  
 * Using [templates][templates ref] ([`updating_text`][updating_text ref]).  
 
 ## Widget Develop  
@@ -27,6 +28,7 @@ A simple RSS viewer.
 
 ## Weather  
 [Code][weather code ref]  
+Nobody ever mentions the weather.  
 * Using [`request_permissions`][request_permissions ref].  
 * Using [`AttributeFunction`][AttributeFunction ref].  
 * Using [`reset_refresh_buttons_if_needed`][reset_refresh_buttons_if_needed ref].  
@@ -35,29 +37,36 @@ A simple RSS viewer.
 ## Countdown  
 [Code][countdown code ref]  
 Counting down to some timepoint.  
-* Using [`Chronometer`][chronometer ref]  
+* Using [`Chronometer`][chronometer ref].  
 * Using [`on_config`][on_config ref].  
 
 ## Tasklist  
 [Code][tasklist code ref]  
+A simple task list widget.  
 * Using [`request_config_change`][request_config_change ref].  
 * Using [`on_config`][on_config ref].  
 * Using [`Widget.by_name`][Widget.by_name ref].  
 * Using [nonlocal state][state ref].  
 
+## Sharer  
+[Code][sharer code ref]  
+An example of displaying an image shared from another app.  
+* Using [`on_share`][on_share ref].  
+* Using [`widgets.file_uri`][file_uri ref].  
+
 ## Pilling  
 [Code][pilling code ref]  
 A widget that uses the PIL python library to display an image.  
-* Using [`PIL`][pil ref]  
+* Using [`PIL`][pil ref].  
 * Using [`cache_dir`][cache_dir ref].  
-* Using [`widgets.file_uri`][file_uri ref]  
+* Using [`widgets.file_uri`][file_uri ref].  
 
 ## Plotting  
 [Code][plotting code ref]  
 A widget that uses matplotlib and numpy to display graphs.  
-* Using [`matplotlib`][matplotlib ref]  
+* Using [`matplotlib`][matplotlib ref].  
 * Using [`cache_dir`][cache_dir ref].  
-* Using [`widgets.file_uri`][file_uri ref]  
+* Using [`widgets.file_uri`][file_uri ref].  
 
 ## Pong  
 [Code][pong code ref]  
@@ -119,6 +128,7 @@ Counting user present intents.
 [weather code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/weather.py
 [countdown code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/countdown.py
 [tasklist code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/tasklist.py
+[sharer code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/sharer.py
 [pilling code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/pilling.py
 [plotting code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/plotting.py
 [pong code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/pong.py
