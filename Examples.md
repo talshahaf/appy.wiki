@@ -118,6 +118,7 @@ Counting user present intents.
 [templates ref]: Templates  
 [java method ref]: Java-Interface#fields-and-methods  
 [on_config ref]: Widget-Control#on_config  
+[on_share ref]: Widget-Control#on_share  
 [file_uri ref]: Widget-Module#file_uripath  
 [pil ref]: https://pillow.readthedocs.io/en/stable/
 [matplotlib ref]: https://matplotlib.org/stable/users/index
