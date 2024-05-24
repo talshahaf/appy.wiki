@@ -20,7 +20,7 @@ Configurations declared here are customizable through the [configurations tab][c
 
 #### `on_share`  
 [Callback][callback ref] `(widget, views, mimetype, text, data)` when data is shared with the widget.  
-Android allows sharing of `text` and/or multiple files (`data` as dict(file_uri : file_data)).  
+Android allows sharing of `text` and/or multiple files (`data` as `dict(file_uri : file_data)`).  
 `mimetype` should hint at the data format but is fully decided by the sharer and might not be correct.  
 
 > [!IMPORTANT]  
