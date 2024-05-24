@@ -48,8 +48,8 @@ A simple task list widget.
 * Using [`Widget.by_name`][Widget.by_name ref].  
 * Using [nonlocal state][state ref].  
 
-## Sharer  
-[Code][sharer code ref]  
+## Sharing  
+[Code][sharing code ref]  
 An example of displaying an image shared from another app.  
 * Using [`on_share`][on_share ref].  
 * Using [`widgets.file_uri`][file_uri ref].  
@@ -128,7 +128,7 @@ Counting user present intents.
 [weather code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/weather.py
 [countdown code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/countdown.py
 [tasklist code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/tasklist.py
-[sharer code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/sharer.py
+[sharing code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/sharing.py
 [pilling code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/pilling.py
 [plotting code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/plotting.py
 [pong code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/pong.py
