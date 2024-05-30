@@ -5,7 +5,7 @@
 &nbsp;&nbsp;![error][error indicator]&nbsp;&nbsp;&nbsp;An error occurred during initialization, details are probably in Logcat.  
   
 #### Clear Widgets  
-Revert all widgets to the initial widget manager. [State][state ref] is unaffected.  
+Reset selected widgets (or all) to the initial widget manager. [State][state ref] is unaffected.  
 
 #### Clear Timers  
 Cancel all existing [timers][timer ref]. This might interfere with the normal behaviour of widgets.  

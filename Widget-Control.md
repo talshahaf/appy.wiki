@@ -1,5 +1,5 @@
 ## register_widget  
-### `register_widget(name, create, update=None, config=None, on_config=None, on_share=None, debug=False)`  
+### `register_widget(name, create, update=None, config=None, config_description=None, on_config=None, on_share=None, debug=False)`  
 Declare a new widget. Once this is called, the widget will appear in the widget menu.  
 #### `create`  
 [Callback][callback ref] `(widget)` when the widget is chosen, expected to return a list of elements to be displayed.  
@@ -14,6 +14,10 @@ Declare a new widget. Once this is called, the widget will appear in the widget 
 #### `config`  
 `dict(str : jsonable object)` of configurations for the widget `(name : default value)`.  
 Configurations declared here are customizable through the [configurations tab][configuration tab ref], allowing each user to change the behaviour of the widget without editing code.  
+
+#### `config_description`  
+`dict(str : str)` of descriptions. These will be displayed on the [configurations tab][configuration tab ref].  
+Keys must match existing config names.  
 
 #### `on_config`  
 [Callback][callback ref] `(widget, views, key)` when the widget configuration is changed. `key` is the changed configuration name.  
