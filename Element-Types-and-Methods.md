@@ -30,7 +30,7 @@
 [tint(int)][tint ref]  
 [backgroundTint(int)][tint ref]  
   
-## [View](https://developer.android.com/reference/android/view/View) extends [View](#view)  
+## [View](https://developer.android.com/reference/android/view/View)  
 [scrollIndicators(int)](https://developer.android.com/reference/android/view/View#setScrollIndicators%28int%29)  
 [stateDescription(str)](https://developer.android.com/reference/android/view/View#setStateDescription%28java.lang.CharSequence%29)  
 [contentDescription(str)](https://developer.android.com/reference/android/view/View#setContentDescription%28java.lang.CharSequence%29)  
