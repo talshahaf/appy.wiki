@@ -10,6 +10,8 @@ Available non-collection elements are:
 * [Switch][Switch ref]  
 * [Chronometer][Chronometer ref]  
 * [TextClock][TextClock ref]  
+* [ProgressBar][ProgressBar ref]  
+* [AnalogClock][AnalogClock ref]  
 * [RelativeLayout][RelativeLayout ref]  
 
 Collections are elements which displays their children in various ways.  
@@ -329,12 +331,8 @@ It affects only `TextView`, `Chronometer` and `TextClock`. Available alignments 
 * `bottom`, `bottom_left`, `bottom_center`, `bottom_right`, `bottom_start`, `bottom_end`  
 
 ### Tint and background  
-Tinting relies on the undocumented [RemoteViews.drawableParameters][drawableParameters source ref].  
-This method can be called directly using the `drawableParameters` attribute, or using these helper attributes:  
 * tint(int) - 0xAARRGGBB (you can use [Widget.color][Widget.color ref])  
 * backgroundTint(int) - 0xAARRGGBB (you can use [widget.color][widget.color ref])  
-* alpha(int) - 0-255  
-* backgroundAlpha(int) - 0-255  
 
 Background can be any [saved image][download_resource ref] or resource.  
 For convenience, the following shapes are available:  
@@ -378,7 +376,6 @@ Use [RelativeLayout][RelativeLayout ref] with background to create shape element
 [bootstrap ref]: https://getbootstrap.com/docs/4.0/components/buttons/  
 [download_resource ref]: Widget-Module#download_resourceurl  
 [Widget.color ref]: Widget-Module#color-r0-g0-b0-a255  
-[drawableParameters source ref]: https://android.googlesource.com/platform/frameworks/base/+/da996f390e17e16f2dfa60e972e7ebc4f868f37e/core/java/android/widget/RemoteViews.java#807  
 [ImageView ref]: Element-Types-and-Methods#imageview-extends-view  
 [ImageButton ref]: Element-Types-and-Methods#imagebutton-extends-imageview  
 [TextView ref]: Element-Types-and-Methods#textview-extends-view  
@@ -387,6 +384,8 @@ Use [RelativeLayout][RelativeLayout ref] with background to create shape element
 [Switch ref]: Element-Types-and-Methods#switch-extends-textview  
 [Chronometer ref]: Element-Types-and-Methods#chronometer-extends-textview  
 [TextClock ref]: Element-Types-and-Methods#textclock-extends-textview  
+[ProgressBar ref]: Element-Types-and-Methods#progressbar-extends-view  
+[AnalogClock ref]: Element-Types-and-Methods#analogclock-extends-view  
 [RelativeLayout ref]: Element-Types-and-Methods#relativelayout-extends-view  
 [GridView ref]: Element-Types-and-Methods#gridview-extends-view  
 [AdapterViewFlipper ref]: Element-Types-and-Methods#adapterviewflipper-extends-view  
