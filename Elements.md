@@ -312,7 +312,7 @@ Where `{name}` can be:
 * `dark`  
 
 Available styles:  
-[![](all styles image)](all styles image)  
+[![](styles.png)](styles.png)  
 
 ### Alignment  
 The `alignment` attribute controls the text alignment.  
@@ -363,7 +363,6 @@ Use [RelativeLayout][RelativeLayout ref] with background to create shape element
 [inverted attributes right marked image]: inverted_right_marked.png  
 [inverted attributes wrong image]: inverted_wrong.png  
 [layout attributes 2 example image]: layout_attributes2.png  
-[all styles image]: styles.png  
 [state ref]: State-and-Configuration#state  
 [bootstrap ref]: https://getbootstrap.com/docs/4.0/components/buttons/  
 [download_resource ref]: Widget-Module#download_resourceurl  
