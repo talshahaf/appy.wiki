@@ -312,7 +312,7 @@ Where `{name}` can be:
 * `dark`  
 
 Available styles:  
-[![available styles](all styles image)](all styles image)  
+[![](all styles image)](all styles image)  
 
 ### Alignment  
 The `alignment` attribute controls the text alignment.  
