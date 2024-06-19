@@ -292,10 +292,6 @@ Available button styles are:
 * `outline_{name}_sml`  
 * `{name}_lg`  
 * `outline_{name}_lg`  
-* `{name}_pad`  
-* `outline_{name}_pad`  
-* `{name}_nopad`  
-* `outline_{name}_nopad`  
 
 
 * `{name}_oval`  
@@ -304,10 +300,6 @@ Available button styles are:
 * `outline_{name}_oval_sml`  
 * `{name}_oval_lg`  
 * `outline_{name}_oval_lg`  
-* `{name}_oval_pad`  
-* `outline_{name}_oval_pad`  
-* `{name}_oval_nopad`  
-* `outline_{name}_oval_nopad`  
   
 Where `{name}` can be:  
 * `primary`  
