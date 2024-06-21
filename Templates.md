@@ -1,19 +1,35 @@
 The `template` module provides commonly used widget components.  
 
 ## Refresh Button  
-#### `refresh_button(on_click, name=None, initial_refresh=True, widget=None, timeout=None, interval=None)`  
+#### `RefreshButton(on_click, name=None, initial_refresh=True, widget=None, timeout=None, interval=None)`  
 A button element that handles updating information.  
 When clicked, it fires an operation and becomes invisible until the operation is done.  
 Also supports scheduling future updates using a [timeout timer][timer ref] or an [interval timer][timer ref].  
 If `initial_refresh`, update will also occur when the button is created. `widget` argument must be supplied if `initial_refresh` is on.  
 
-#### reset_refresh_buttons_if_needed(widget, views)  
+#### refresh_button_update_func(widget, views)  
 Makes all refresh buttons with errors visible.  
 This is meant to be called in the widget's [update callback][update callback ref] to recover after a widget refresh errors.  
-`reset_refresh_buttons_if_needed` can be used as *the* [update callback][update callback ref] (See [weather example][weather example ref]).  
+`refresh_button_update_func` can be used as *the* [update callback][update callback ref] (See [weather example][weather example ref]).  
 
 > [!IMPORTANT]  
-> If an error occurs during the update operation, the refresh button will not become visible after [reloading][reloading ref] unless `reset_refresh_buttons_if_needed` is called.  
+> If an error occurs during the update operation, the refresh button will not become visible after [reloading][reloading ref] unless `refresh_button_update_func` is called.  
+
+## Editable  
+#### `Editable(title='', hint='', options=None, dialog_format_hook=None, result_format_hook=None, **kwargs)`  
+A [TextView][textview ref] element that opens a dialog on click that enables editing its text.  
+`title` and `hint` are the same as in [`show_dialog`][show_dialog ref].  
+If `options` is set to `list[str]`, the dialog only allows choosing from these options.  
+`dialog_format_hook` and `result_format_hook` are called before and after the dialog is launched, respectively,  
+and allow for conversion between the editable text in the dialog and the actual text displayed. For example, adding a '%' sign at the end or the text and stripping it when editing.  
+`**kwargs` can be any keyword arguments that can be passed to [TextView][textview ref].  
+
+## AutoSwitch and AutoCheckBox  
+#### `AutoSwitch(widget, state_name, checked_hook=None, initial_state=False, **kwargs)`  
+#### `AutoCheckBox(widget, state_name, checked_hook=None, initial_state=False, **kwargs)`  
+Provides a wrapper to [Switch][switch ref] or [CheckBox][checkbox ref] that updates a [state][state ref] variable automatically when checked.  
+`checked_hook` will be called when the element is checked or unchecked but before the state variable is updated to allow a [scope][scopes ref] change.  
+`**kwargs` can be any keyword arguments that can be passed to [Switch][switch ref] or [CheckBox][checkbox ref], respectively.  
 
 ## Keyboard  
 #### `keyboard(widget, layout=None)`  
@@ -67,3 +83,9 @@ Same as [`updating_text`][updating_text ref] except:
 [collection children ref]: Elements#collection-attributes  
 [crypto example ref]: Examples#crypto  
 [bit payoff example ref]: Examples#bit-payoff  
+[textview ref]: Element-Types-and-Methods#textview-extends-view  
+[show_dialog ref]: Widget-Module#show_dialog  
+[switch ref]: Element-Types-and-Methods#switch-extends-textview  
+[checkbox ref]: Element-Types-and-Methods#checkbox-extends-textview  
+[state ref]: State-and-Configuration#state  
+[scopes ref]: State-and-Configuration#state  

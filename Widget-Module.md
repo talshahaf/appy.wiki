@@ -103,9 +103,10 @@ Go to the configuration screen of this widget.
 This lets the user quickly configure the behaviour of the widget.  
 This function does not block.  
 
-#### `show_dialog(title, text, buttons=('Yes', 'No'), edittexts: tuple[DialogEditText, ...] | DialogEditText = tuple(), icon_res=None, timeout=None)`  
-Show a dialog to the user, optionally with an editable text boxes.  
-`editexts`: a single `DialogEditText(initial_text='', hint='')` object or a tuple of it.  
+#### `show_dialog(title, text, buttons=('Yes', 'No'), edittexts: tuple[DialogEditText, ...] | DialogEditText = tuple(), icon_res=None, timeout=None)` {#show_dialog}  
+Show a dialog to the user, optionally with editable text boxes or option selectors.  
+`edittexts`: a single `DialogEditText(initial_text='', hint='', options=None)` object or a tuple of it.  
+If `options` is not `None`, the corresponding text box will not be editable and the user will be able to choose between the given options.  
 This function returns either `button_index` or `(button_index, texts...)`  
 `button_index` is the button index that the user clicked on or `-1` if the dialog was cancelled.  
 `texts` are the values of the editable text boxes.  
