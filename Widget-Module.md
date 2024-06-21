@@ -103,8 +103,8 @@ Go to the configuration screen of this widget.
 This lets the user quickly configure the behaviour of the widget.  
 This function does not block.  
 
+<h4 id="show_dialog"></h4>  
 #### `show_dialog(title, text, buttons=('Yes', 'No'), edittexts: tuple[DialogEditText, ...] | DialogEditText = tuple(), icon_res=None, timeout=None)`  
-<h4 id="show_dialog"></h4>
 Show a dialog to the user, optionally with editable text boxes or option selectors.  
 `edittexts`: a single `DialogEditText(initial_text='', hint='', options=None)` object or a tuple of it.  
 If `options` is not `None`, the corresponding text box will not be editable and the user will be able to choose between the given options.  
