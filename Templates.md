@@ -20,7 +20,7 @@ This is meant to be called in the widget's [update callback][update callback ref
 A [TextView][textview ref] element that opens a dialog on click that enables editing its text.  
 `title` and `hint` are the same as in [`show_dialog`][show_dialog ref].  
 If `options` is set to `list[str]`, the dialog only allows choosing from these options.  
-`dialog_format_hook` and `result_format_hook` are called before and after the dialog is launched, respectively,  
+`dialog_format_hook(text, widget)` and `result_format_hook(text, widget)` are called before and after the dialog is launched, respectively,  
 and allow for conversion between the editable text in the dialog and the actual text displayed. For example, adding a '%' sign at the end or the text and stripping it when editing.  
 `**kwargs` can be any keyword arguments that can be passed to [TextView][textview ref].  
 
