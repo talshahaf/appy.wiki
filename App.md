@@ -48,6 +48,7 @@ View all [state][state ref] scopes. Useful for debugging.
 View all crashes and stacktraces. You can also export them to a zip file.  
 
 ## Settings tab:  
+* Size factor. Used to correct wrong sized widgets, can be configured globaly or for specific widgets.  
 * Width and height corrections. Used to correct wrong widget measurements reported by the widget provider.  
 * Auto reload python files.  
 * Preferred script directory. Click to copy to clipboard.  
