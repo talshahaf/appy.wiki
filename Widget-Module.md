@@ -28,11 +28,15 @@ Additionally, these helper methods are available:
 
 ### Timers  
 See [timers][timer ref].  
-* `set_absolute_timer(self, seconds, f, **captures)` - Set a timer to an absolute time to be called once. Returns timer id.  
-* `set_timeout(self, seconds, f, **captures)` - Set a timer to a relative time to be called once. Returns timer id.  
+* `set_absolute_timer(self, seconds, f, **captures)` - Set a timer to an exact absolute time to be called once. Returns timer id.  
+* `set_timeout(self, seconds, f, **captures)` - Set a timer to an exact relative time to be called once. Returns timer id.  
 * `set_interval(self, seconds, f, **captures)` - Set a timer to an interval to be called multiple times. Returns timer id.  
 * `cancel_timer(self, timer_id)` - Cancel timer by timer id.  
 * `cancel_all_timers(self)` - Cancel all timers of this widget instance.  
+
+> [!NOTE]  
+> `set_interval` for long intervals (>~1 hour) uses inexact timers (as opposed to `set_absolute_timer` and `set_timeout`).  
+> If an exact repeating timer is needed, use `set_timeout` and reschedule it manually each time.  
 
 ### Events  
 * `invalidate(self)` - Generate update event. [Update callback][register_widget ref] will be called after exiting the current callback, similar to [`post`][post ref].  
