@@ -81,6 +81,14 @@ register_widget('image widget', create)
 Converts a file path to a file uri that can be passed to element's `uri*` attributes.  
 Not all paths can be converted.  
 
+#### `drawable_resource_to_bytes(resource_id, background_color=None, canvas_size_factor=None)`  
+Converts an android drawable resource into a PNG and returns it as `bytes`.  
+`canvas_size_factor` is an optional scaling of the canvas around the drawable.  
+`1` does nothing, `2` makes a canvas twice the size of the drawable and places it at its center.  
+
+> [!TIP]  
+> It is recommended to use a value of `2` and supply a `background_color` as well when generating an icon for an [app][app ref].  
+
 #### `cache_dir()`  
 Returns the preferred directory for saving and accessing files.  
 Files in this directory are guaranteed to be accessible through `file_uri` by widget elements or other apps.  
@@ -195,3 +203,4 @@ Iterate over all elements and their children.
 [widget static methods ref]: #creating-widget-instances  
 [Toast ref]: https://developer.android.com/guide/topics/ui/notifiers/toasts  
 [RelativeLayout ref]: Element-Types-and-Methods#relativelayout-extends-view  
+[app ref] Apps  

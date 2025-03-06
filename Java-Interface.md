@@ -133,7 +133,7 @@ print(dir(b)) # prints ['a', 'b', 'getA', 'getB', 'setB']
 >     public int b() {  
 >         return 10;  
 >     }  
-> }
+> }  
 > ```  
 > ```py  
 > from appy.java import new, clazz  
@@ -281,6 +281,32 @@ arr[1:4:2] = [2, 3, 4] # error, sizes do not match
 > [!NOTE]  
 > Because java arrays are fixed size, there are some limitations when setting elements with slice.  
 
+### Special Arrays  
+An array of `jbyte`, `jchar`, `java.lang.Byte` and `java.lang.Character` can be initialized with length 1 `str` or `bytes` elements as well:  
+```py  
+from appy.java import jbyte, jchar  
+
+byte_array = jbyte[()](b'\x00\x01\x02\x03\x04\x05') # same as jbyte[()]([jbyte(i) for i in range(6)])  
+char_array = jchar[()]('12345') # same as jchar[()]([c for c in '12345'])  
+```  
+
+These arrays also have the method `value()` that converts them into a suitable python object if possible (when they do not contain any `Null`s):  
+```py  
+from appy.java import new, jbyte, jchar, Null  
+
+byte_array = jbyte[()](b'12345')  
+char_array = jbyte[()]('12345')  
+print(byte_array.value()) # prints b'12345'  
+print(char_array.value()) # prints 12345  
+
+Character_array = new.java.lang.Character[()]('12345')  
+Byte_array = new.java.lang.Byte[()](jbyte(i) if i % 2 == 0 else Null for i in range(6))  
+print(Character_array.value()) # prints 12345  
+Character_array[2] = Null  
+print(Character_array.value()) # throws TypeError because of Null entries  
+print(Byte_array.value()) # throws TypeError because of Null entries  
+```  
+
 ## Null  
 None passed to java will be converted to Null.  
 However, in java a method can return null or nothing at all (void), while in python there is no difference between a function returning None (null) and a function not returning a value.  
@@ -364,7 +390,7 @@ See [user present example][user present example ref]
 > When a python file gets unloaded (from the files screen), a module can define [`__del__`][__del__ ref] which will be called when the module gets unloaded  
 > This should be used only for java clean-ups, such as unregistering broadcast receivers  
 
-> [!CAUTION]
+> [!CAUTION]  
 > **There is no guarantee that [`__del__`][__del__ ref] will be called (only when the user explicitly deletes the python file)**  
 
 [clazz ref]: #new-and-clazz  

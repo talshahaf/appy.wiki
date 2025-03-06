@@ -1,5 +1,5 @@
 ## register_widget  
-### `register_widget(name, create, update=None, config=None, config_description=None, on_config=None, on_share=None, debug=False)`  
+### `register_widget(name, create, update=None, config=None, config_description=None, on_config=None, on_share=None, on_app=None, debug=False)`  
 Declare a new widget. Once this is called, the widget will appear in the widget menu.  
 #### `create`  
 [Callback][callback ref] `(widget)` when the widget is chosen, expected to return a list of elements to be displayed.  
@@ -27,10 +27,19 @@ Keys must match existing config names.
 Android allows sharing of `text` and/or multiple files (`data` as `dict(file_uri : file_data)`).  
 `mimetype` should hint at the data format but is fully decided by the sharer and might not be correct.  
 
+#### `on_app`  
+[Callback][callback ref] `(widget)` when a widget is created as an [app][app ref].  
+This callback can optionally return the app title and the app icons to use:  
+`title` should be `str`.  
+`icons` should be a single `bytes` or a `PIL.Image` object, or a `dict` with keys as selectors specifing when to use which icon.  
+Currently supported selectors are either `menu` for the app grid icon and `shortcut` for homescreen shortcuts.  
+
+The returned value can be either: `None`, `title`, `icon/icons`, a pair: `(title, icon/icons)` or `dict(title=title, icon(s)=icon(s))`.  
+
 > [!IMPORTANT]  
 > Reloading a python file will not call any callbacks and reloading the widget instance (after an error) will only call update.  
-> Therefore, changes made in `create` for example, will require creating a new widget instance.  
-> For easier development, the `debug` parameter addresses this issue.   
+> Therefore, changes made in `create` for example, will require creating a new widget instance or recreating the widget using [Manage Widgets][manage widgets ref].  
+> For easier development, the `debug` parameter addresses this issue.  
 
 #### `debug`  
 `True|False` when `True`, the widget is created with a little red dot on the top right corner, clicking it would cause the widget's `create` method to be called again.  
@@ -120,3 +129,5 @@ For non-appy related stuff, such as unregistering a broadcast receiver, a global
 [file tab ref]: App#files-tab  
 [crash tab ref]: App#crashes-tab  
 [configuration tab ref]: App#configurations-tab  
+[manage widgets ref]: App#manage-widgets  
+[app ref]: Apps  

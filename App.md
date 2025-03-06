@@ -4,8 +4,9 @@
 ![loading][loading indicator]&nbsp;&nbsp;The python framework is initializing, details in Logcat.  
 &nbsp;&nbsp;![error][error indicator]&nbsp;&nbsp;&nbsp;An error occurred during initialization, details are probably in Logcat.  
   
-#### Clear Widgets  
-Reset selected widgets (or all) to the initial widget manager. [State][state ref] is unaffected.  
+#### Manage Widgets  
+[Recreate][create ref] or clear widgets.  
+
 
 #### Clear Timers  
 Cancel all existing [timers][timer ref]. This might interfere with the normal behaviour of widgets.  
@@ -65,3 +66,4 @@ View all crashes and stacktraces. You can also export them to a zip file.
 [restart ref]: Widget-Module#restart  
 [configuration ref]: State-and-Configuration#configurations  
 [faulthandler ref]: https://docs.python.org/3/library/faulthandler.html  
+[create ref]:  Widget-Control#create  
