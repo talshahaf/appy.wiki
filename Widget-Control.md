@@ -28,7 +28,7 @@ Android allows sharing of `text` and/or multiple files (`data` as `dict(file_uri
 `mimetype` should hint at the data format but is fully decided by the sharer and might not be correct.  
 
 #### `on_app`  
-[Callback][callback ref] `(widget)` when a widget is created as an [app][app ref].  
+[Callback][callback ref] `(widget)` when a widget is created as an [app][apps ref].  
 This callback can optionally return the app title and the app icons to use:  
 `title` should be `str`.  
 `icons` should be a single `bytes` or a `PIL.Image` object, or a `dict` with keys as selectors specifing when to use which icon.  
@@ -130,4 +130,4 @@ For non-appy related stuff, such as unregistering a broadcast receiver, a global
 [crash tab ref]: App#crashes-tab  
 [configuration tab ref]: App#configurations-tab  
 [manage widgets ref]: App#manage-widgets  
-[app ref]: Apps  
+[apps ref]: Apps  

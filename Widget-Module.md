@@ -87,7 +87,7 @@ Converts an android drawable resource into a PNG and returns it as `bytes`.
 `1` does nothing, `2` makes a canvas twice the size of the drawable and places it at its center.  
 
 > [!TIP]  
-> It is recommended to use a value of `2` and supply a `background_color` as well when generating an icon for an [app][app ref].  
+> It is recommended to use a value of `2` and supply a `background_color` as well when generating an icon for an [app][apps ref].  
 
 #### `cache_dir()`  
 Returns the preferred directory for saving and accessing files.  
@@ -203,4 +203,4 @@ Iterate over all elements and their children.
 [widget static methods ref]: #creating-widget-instances  
 [Toast ref]: https://developer.android.com/guide/topics/ui/notifiers/toasts  
 [RelativeLayout ref]: Element-Types-and-Methods#relativelayout-extends-view  
-[app ref] Apps  
+[apps ref]: Apps  
