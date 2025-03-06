@@ -62,13 +62,13 @@ def create(widget):
     text.textSize = 40  
     text.textColor = widgets.color(r=255, g=255, b=255)  
    
-    text.bottom = widget.vcenter + 5
+    text.bottom = widget.vcenter + 5  
     text.hcenter = widget.hcenter  
    
     btn.text = '+'  
     btn.style = 'outline_primary_lg'  
     btn.hcenter = widget.hcenter  
-    btn.top = widget.vcenter + 5
+    btn.top = widget.vcenter + 5  
     return [text, btn]  
     
 register_widget('counter', create, debug=True)  
@@ -94,13 +94,13 @@ def create(widget):
     text.textSize = 40  
     text.textColor = widgets.color(r=255, g=255, b=255)  
     
-    text.bottom = widget.vcenter + 5
+    text.bottom = widget.vcenter + 5  
     text.hcenter = widget.hcenter  
     
     btn.text = '+'  
     btn.style = 'outline_primary_lg'  
     btn.hcenter = widget.hcenter  
-    btn.top = widget.vcenter + 5
+    btn.top = widget.vcenter + 5  
     return [text, btn]  
     
 register_widget('counter', create, debug=True)  
@@ -114,11 +114,11 @@ from appy import widgets
 from appy import register_widget  
   
 def click(widget, views):  
-    widget.state.counter += 1
+    widget.state.counter += 1  
     views['counter_text'].text = str(widget.state.counter)  
   
 def create(widget):  
-    widget.state.counter = 0
+    widget.state.counter = 0  
     
     text = widgets.TextView(name='counter_text')  
     text.text = str(widget.state.counter)  
@@ -128,13 +128,13 @@ def create(widget):
     btn = widgets.Button(name='counter_btn')  
     btn.click = click  
     
-    text.bottom = widget.vcenter + 5
+    text.bottom = widget.vcenter + 5  
     text.hcenter = widget.hcenter  
     
     btn.text = '+'  
     btn.style = 'outline_primary_lg'  
     btn.hcenter = widget.hcenter  
-    btn.top = widget.vcenter + 5
+    btn.top = widget.vcenter + 5  
     return [text, btn]  
     
 register_widget('counter', create, debug=True)  
@@ -143,18 +143,18 @@ register_widget('counter', create, debug=True)
   
 We can also collapse all element attribute setting to the constructor if we like. (We can also remove `name` from button as we didn't end up using that)  
 Now that we're done, we can drop `debug=True`.  
-Here is the full code:
+Here is the full code:  
   
 ```py  
 from appy import widgets  
 from appy import register_widget  
   
 def click(widget, views):  
-    widget.state.counter += 1
+    widget.state.counter += 1  
     views['counter_text'].text = str(widget.state.counter)  
   
 def create(widget):  
-    widget.state.counter = 0
+    widget.state.counter = 0  
     
     text = widgets.TextView(name='counter_text',  
                             text=str(widget.state.counter),  
@@ -187,14 +187,14 @@ Go to [Files tab][files tab ref] on the app, select the file, create a new appy 
 Next up, look at the [examples][examples ref] page for more advanced usage.  
 
 
-[register_widget ref]: Widget-Control#register_widget
-[register_widget debug ref]: Widget-Control#debug
-[TextView ref]: Element-Types-and-Methods#textview-extends-view
-[Button ref]: Element-Types-and-Methods#button-extends-textview
-[layout ref]: Elements#position-and-size
-[button style ref]: Elements#style
-[click ref]: Elements#basic-attributes
-[state ref]: State-and-Configuration#state
-[widget_develop example ref]: Examples#widget-develop
-[files tab ref]: App#files-tab
-[examples ref]: Examples
+[register_widget ref]: Widget-Control#register_widget  
+[register_widget debug ref]: Widget-Control#debug  
+[TextView ref]: Element-Types-and-Methods#textview-extends-view  
+[Button ref]: Element-Types-and-Methods#button-extends-textview  
+[layout ref]: Elements#position-and-size  
+[button style ref]: Elements#style  
+[click ref]: Elements#basic-attributes  
+[state ref]: State-and-Configuration#state  
+[widget_develop example ref]: Examples#widget-develop  
+[files tab ref]: Main-App#files-tab  
+[examples ref]: Examples  

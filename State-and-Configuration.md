@@ -159,5 +159,5 @@ register_widget('config_example', create, config=dict(text='hello world'))
 [widget.global_token ref]: Widget-Module#state  
 [register_widget ref]: Widget-Control#register_widget  
 [widget.config ref]: Widget-Module#configurations  
-[configuration tab ref]: App#configurations-tab  
+[configuration tab ref]: Main-App#configurations-tab  
 [bit payoff example ref]: Examples#bit-payoff  

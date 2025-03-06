@@ -126,8 +126,8 @@ For non-appy related stuff, such as unregistering a broadcast receiver, a global
 [set_interval ref]: Widget-Module#timers  
 [set_timeout ref]: Widget-Module#timers  
 [set_absolute_timer ref]: Widget-Module#timers  
-[file tab ref]: App#files-tab  
-[crash tab ref]: App#crashes-tab  
-[configuration tab ref]: App#configurations-tab  
-[manage widgets ref]: App#manage-widgets  
+[file tab ref]: Main-App#files-tab  
+[crash tab ref]: Main-App#crashes-tab  
+[configuration tab ref]: Main-App#configurations-tab  
+[manage widgets ref]: Main-App#manage-widgets  
 [apps ref]: Apps  

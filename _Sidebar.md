@@ -5,11 +5,12 @@
 ### [[Examples]]
 &nbsp;
 # Everything else
-### [[App]]
+### [[Main App]]
 ### [[Java Interface]]
 ### [[Widget Control]]
 ### [[Elements]]
 ### [[Element Types and Methods]]
 ### [[State and Configuration]]
 ### [[Widget Module]]
+### [[Apps]]
 ### [[Templates]]

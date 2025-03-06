@@ -3,9 +3,9 @@
 
 Next up: [First-Widget](First-Widget)  
 
-[releases ref]: https://github.com/talshahaf/appy/releases
-[google play ref]: https://play.google.com/store/apps/details?id=com.appy.widget
-[indicator ref]: App#indicator  
-[logcat tab ref]: App#logcat-tab  
-[files tab ref]: App#files-tab  
-[settings tab ref]: App#settings-tab  
+[releases ref]: https://github.com/talshahaf/appy/releases  
+[google play ref]: https://play.google.com/store/apps/details?id=com.appy.widget  
+[indicator ref]: Main-App#indicator  
+[logcat tab ref]: Main-App#logcat-tab  
+[files tab ref]: Main-App#files-tab  
+[settings tab ref]: Main-App#settings-tab  
