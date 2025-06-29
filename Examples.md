@@ -15,7 +15,7 @@ Displays the profit from Bitcoin purchased in a currency of choice.
 ## Widget Develop  
 [Code][widget develop code ref]  
 A widget that downloads widgets from configured urls, for fast development cycles without using `adb`.  
-* Using [timers][timer ref].  
+* Using [`set_interval`][timer ref].  
 * Using [configurations][configuration ref].  
 * Using [`on_config`][on_config ref].  
 
@@ -47,6 +47,12 @@ A simple task list widget.
 * Using [`on_config`][on_config ref].  
 * Using [`Widget.by_name`][Widget.by_name ref].  
 * Using [nonlocal state][state ref].  
+
+## Recurrent  
+[Code][recurrent code ref]  
+Recurrent task tracker.  
+* Using [`set_absolute_timer`][timer ref].  
+* Using [`show_dialog`][show_dialog ref].  
 
 ## Sharing  
 [Code][sharing code ref]  
@@ -120,6 +126,7 @@ Counting user present intents.
 [on_config ref]: Widget-Control#on_config  
 [on_share ref]: Widget-Control#on_share  
 [file_uri ref]: Widget-Module#file_uripath  
+[show_dialog ref]: Widget-Module#show_dialogtitle-text-buttonsyes-no-edittexts-tupledialogedittext---dialogedittext--tuple-icon_resnone-timeoutnone  
 [pil ref]: https://pillow.readthedocs.io/en/stable/
 [matplotlib ref]: https://matplotlib.org/stable/users/index
 [crypto code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/crypto.py
@@ -129,6 +136,7 @@ Counting user present intents.
 [weather code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/weather.py
 [countdown code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/countdown.py
 [tasklist code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/tasklist.py
+[recurrent code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/recurrent.py
 [sharing code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/sharing.py
 [pilling code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/pilling.py
 [plotting code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/plotting.py

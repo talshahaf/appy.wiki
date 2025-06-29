@@ -23,13 +23,6 @@ Dumps the current stacktrace of all threads (java and python). Can be viewed in 
 #### Restart  
 Restart the appy process. Same as calling [`restart`][restart ref]  
 
-## Logcat tab  
-Displays the android logcat.  
-
-## Pip tab  
-Run shell commands (specifically pip).  
-Use the stop button to kill the child process.  
-
 ## Files tab  
 Manage python files.  
 Each python file can be reloaded (re-reading the file) or unloaded.  
@@ -41,6 +34,16 @@ Use the goto button to navigate to the examples folder and load python files fro
 ## Configurations tab  
 View and edit widgets [configurations][configuration ref].  
 Configurations are encoded as json strings and are converted to python dicts.  
+
+## Apps tab
+View and manager [widget apps][apps ref]
+
+## Logcat tab  
+Displays the android logcat.  
+
+## Pip tab  
+Run shell commands (specifically pip).  
+Use the stop button to kill the child process.  
 
 ## State tab  
 View all [state][state ref] scopes. Useful for debugging.  
@@ -67,3 +70,4 @@ View all crashes and stacktraces. You can also export them to a zip file.
 [configuration ref]: State-and-Configuration#configurations  
 [faulthandler ref]: https://docs.python.org/3/library/faulthandler.html  
 [create ref]:  Widget-Control#create  
+[apps ref]: Apps  

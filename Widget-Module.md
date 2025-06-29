@@ -28,7 +28,7 @@ Additionally, these helper methods are available:
 
 ### Timers  
 See [timers][timer ref].  
-* `set_absolute_timer(self, seconds, f, **captures)` - Set a timer to an exact absolute time to be called once. Returns timer id.  
+* `set_absolute_timer(self, timepoint, f, **captures)` - Set a timer to an exact absolute datetime to be called once. Returns timer id.  
 * `set_timeout(self, seconds, f, **captures)` - Set a timer to an exact relative time to be called once. Returns timer id.  
 * `set_interval(self, seconds, f, **captures)` - Set a timer to an interval to be called multiple times. Returns timer id.  
 * `cancel_timer(self, timer_id)` - Cancel timer by timer id.  
@@ -151,7 +151,7 @@ See [register_widget][register_widget ref]
 #### `java_context()`  
 Get an [android Context object][java android ref] (Appy service), to be used in various android methods.  
 
-### `call_general_function(func, **kwargs)`  
+#### `call_general_function(func, **kwargs)`  
 Call `func` with `**kwargs`. `func` can be a tuple: `(callable, dict)` and the dict will be passed to the callable as well.  
 See [callbacks][callback ref].  
 This is used to allow for captures, while keeping `func` serializable.  
@@ -191,6 +191,7 @@ Iterate over all elements and their children.
 [layout attributes ref]: Elements#position-and-size  
 [state ref]: State-and-Configuration#state  
 [timer ref]: Widget-Control#timers  
+[timetime ref]: https://docs.python.org/3/library/time.html#time.time  
 [post ref]: Widget-Control#post  
 [callback ref]: Elements#callbacks  
 [register_widget ref]: Widget-Control#register_widget  

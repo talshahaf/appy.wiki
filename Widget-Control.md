@@ -2,7 +2,8 @@
 ### `register_widget(name, create, update=None, config=None, config_description=None, on_config=None, on_share=None, on_app=None, debug=False)`  
 Declare a new widget. Once this is called, the widget will appear in the widget menu.  
 #### `create`  
-[Callback][callback ref] `(widget)` when the widget is chosen, expected to return a list of elements to be displayed.  
+[Callback][callback ref] `(widget, is_app)` when the widget is chosen, expected to return a list of elements to be displayed.  
+`is_app` is an optional argument indicating whether this widget is created as an [app][apps ref].  
 
 #### `update`  
 [Callback][callback ref] `(widget, views)` when the widget is updating, which occurs when:  
