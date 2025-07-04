@@ -144,7 +144,7 @@ The default color is (0, 0, 0, 100) (semitransparent black).
 #### `simple_notification(title, content, channel_name, channel_description, icon=None, click=None, notification_id=None, build_hook=None)`  
 Creates an android notification with an optional [callback][callback ref] when clicked.  
 If two notifications with the same `notification_id` are created, the second one replaces the first.  
-If `notification_id` is None, a random one is generated.  
+If `notification_id` is None, a random one is generated. Otherwise it is expected to be a non-zero integer.  
 If `build_hook` is not None, it is called with the [Notification.Builder][NotificationBuilder ref] java object to allow for further customization.  
 Returns the `notification_id`.  
 
