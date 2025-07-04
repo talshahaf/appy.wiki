@@ -141,6 +141,23 @@ The default color is (0, 0, 0, 100) (semitransparent black).
 > The order in the element lists determines the z-index of the element.  
 > Therefore, background should be the first element in the list.  
 
+#### `simple_notification(title, content, channel_name, channel_description, icon=None, click=None, notification_id=None, build_hook=None)`  
+Creates an android notification with an optional callback when clicked.  
+If two notifications with the same `notification_id` are created, the second one replaces the first.  
+If `notification_id` is None, a random one is generated.  
+Returns the `notification_id`.  
+
+> [!TIP]  
+> If you want to keep updating a single notification, it's easier to use a constant `notification_id` than to save the last generated id and cancel it.  
+
+> [!NOTE]  
+> `notification_id`s are global. So to avoid id collisions with other widgets it is recommended to randomly generate one.  
+> Generating a random id at the start of the python file will both prevent collisions  
+> and stay constant during the run. (It will change only if the python file is reloaded).  
+
+#### `cancel_notification(notification_id)`  
+Cancels a notification if it exists. Does nothing if it doesn't.  
+
 #### `restart()`  
 Restart the entire process.  
 
