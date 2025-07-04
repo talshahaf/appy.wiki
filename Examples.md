@@ -53,6 +53,8 @@ A simple task list widget.
 Recurrent task tracker.  
 * Using [`set_absolute_timer`][timer ref].  
 * Using [`show_dialog`][show_dialog ref].  
+* Using [`simple_notification`][simple_notification ref].  
+* Using [`cancel_notification`][cancel_notification ref].  
 
 ## Sharing  
 [Code][sharing code ref]  
@@ -85,6 +87,8 @@ An example widget for communicating with html and notifications.
 * Using [`Widget.by_id`][Widget.by_id ref].  
 * Using [`__del__`][__del__ ref].  
 * Using [`post`][post ref].  
+* Using [`simple_notification`][simple_notification ref].  
+* Using [`cancel_notification`][cancel_notification ref].  
 
 ## User Present  
 [Code][user present code ref]  
@@ -127,6 +131,8 @@ Counting user present intents.
 [on_share ref]: Widget-Control#on_share  
 [file_uri ref]: Widget-Module#file_uripath  
 [show_dialog ref]: Widget-Module#show_dialogtitle-text-buttonsyes-no-edittexts-tupledialogedittext---dialogedittext--tuple-icon_resnone-timeoutnone  
+[simple_notification ref]: Widget-Module#simple_notificationtitle-content-channel_name-channel_description-iconnone-clicknone-notification_idnone-build_hooknone  
+[cancel_notification ref]: Widget-Module#cancel_notificationnotification_id  
 [pil ref]: https://pillow.readthedocs.io/en/stable/
 [matplotlib ref]: https://matplotlib.org/stable/users/index
 [crypto code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/crypto.py

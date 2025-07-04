@@ -145,6 +145,7 @@ The default color is (0, 0, 0, 100) (semitransparent black).
 Creates an android notification with an optional [callback][callback ref] when clicked.  
 If two notifications with the same `notification_id` are created, the second one replaces the first.  
 If `notification_id` is None, a random one is generated.  
+If `build_hook` is not None, it is called with the [Notification.Builder][NotificationBuilder ref] java object to allow for further customization.  
 Returns the `notification_id`.  
 
 > [!TIP]  
@@ -220,5 +221,6 @@ Iterate over all elements and their children.
 [basic attributes ref]: Elements#basic-attributes  
 [widget static methods ref]: #creating-widget-instances  
 [Toast ref]: https://developer.android.com/guide/topics/ui/notifiers/toasts  
+[NotificationBuilder ref]: https://developer.android.com/reference/android/app/Notification.Builder  
 [RelativeLayout ref]: Element-Types-and-Methods#relativelayout-extends-view  
 [apps ref]: Apps  
