@@ -142,7 +142,7 @@ The default color is (0, 0, 0, 100) (semitransparent black).
 > Therefore, background should be the first element in the list.  
 
 #### `simple_notification(title, content, channel_name, channel_description, icon=None, click=None, notification_id=None, build_hook=None)`  
-Creates an android notification with an optional callback when clicked.  
+Creates an android notification with an optional [callback][callback ref] when clicked.  
 If two notifications with the same `notification_id` are created, the second one replaces the first.  
 If `notification_id` is None, a random one is generated.  
 Returns the `notification_id`.  
