@@ -65,6 +65,7 @@ An example of displaying an image shared from another app.
 ## Pilling  
 [Code][pilling code ref]  
 A widget that uses the PIL python library to display an image.  
+* Using [`AttributeFunction`][AttributeFunction ref].  
 * Using [`PIL`][pil ref].  
 * Using [`cache_dir`][cache_dir ref].  
 * Using [`widgets.file_uri`][file_uri ref].  
@@ -73,6 +74,7 @@ A widget that uses the PIL python library to display an image.
 [Code][plotting code ref]  
 A widget that uses matplotlib and numpy to display graphs.  
 * Using [`matplotlib`][matplotlib ref].  
+* Using [`AttributeFunction`][AttributeFunction ref].  
 * Using [`cache_dir`][cache_dir ref].  
 * Using [`widgets.file_uri`][file_uri ref].  
 
