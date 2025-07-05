@@ -115,7 +115,7 @@ Counting user present intents.
 [AdapterViewFlipper ref]: Element-Types-and-Methods#adapterviewflipper-extends-view  
 [Chronometer ref]: Element-Types-and-Methods#chronometer-extends-textview  
 [refresh_button ref]: Templates#refresh-button  
-[background ref]: Templates#background  
+[background ref]: Widget-Module#backgroundnamenone-colornone-drawablenone  
 [request_permissions ref]: Widget-Module#request_permissionspermissions-timeoutnone  
 [request_config_change ref]: Widget-Module#request_config_changeconfig-timeoutnone  
 [AttributeFunction ref]: Elements#attribute-functions  

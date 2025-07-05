@@ -132,7 +132,7 @@ Shows a [Toast][Toast ref] message.
 #### `color(r=0, g=0, b=0, a=255)` or `color(name, a=255)`  
 Create a 32bit color: 0xAARRGGBB.  
 
-#### `background(widget, name=None, color=None, drawable=None)`  
+#### `background(name=None, color=None, drawable=None)`  
 Creates a background element ([RelativeLayout][RelativeLayout ref])  
 Available `drawable` values are: `'rounded_rect'` (default), `'rect'`, and `'oval'`.  
 The default color is (0, 0, 0, 100) (semitransparent black).  

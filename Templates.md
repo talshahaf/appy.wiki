@@ -76,7 +76,7 @@ Same as [`updating_text`][updating_text ref] except:
 [reloading ref]: Widget-Control#update  
 [register_widget ref]: Widget-Control#register_widget  
 [refresh_button ref]: #refresh-button  
-[background ref]: #background  
+[background ref]: Widget-Module#backgroundnamenone-colornone-drawablenone  
 [reset_refresh_buttons_if_needed ref]: #reset_refresh_buttons_if_neededwidget-views  
 [elist ref]: Widget-Module#elist-class  
 [updating_text ref]: #updating-text  
