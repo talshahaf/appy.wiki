@@ -23,7 +23,7 @@ A widget that downloads widgets from configured urls, for fast development cycle
 [Code][rss code ref]  
 A simple RSS viewer.  
 * Using a [collection][collection attributes ref] ([`AdapterViewFlipper`][AdapterViewFlipper ref]).  
-* Using [templates][templates ref] ([`refresh_button`][refresh_button ref] and [`background`][background ref]).  
+* Using [`refresh_button`][refresh_button ref].  
 * Displaying an image from url (See [`download_resource`][download_resource ref]).  
 
 ## Weather  

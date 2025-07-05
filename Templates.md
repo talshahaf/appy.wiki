@@ -46,25 +46,25 @@ Each element can either be a key (chr) or a dict specifying:
 A default lower-case qwerty layout.  
 
 ## Updating text  
-#### `updating_text(name, initial_value=None, on_refresh=None, background=None, adapter=None, initial_refresh=None, timeout=None, interval=None, last_update=None, config=None, create_hook=None, update_hook=None)`  
+#### `updating_text(name, initial_value=None, on_refresh=None, background=True, adapter=None, initial_refresh=None, timeout=None, interval=None, last_update=True, config=None, config_description=None, create_hook=None, update_hook=None, debug=None)`  
 An alternative to [`register_widget`][register_widget ref] for creating a single text with refresh button displaying information (See [bit payoff example][bit payoff example ref])  
-* `name`, `config` are passed directly to [`register_widget`][register_widget ref].  
-* `background` is passed to [`background()`][background ref] as the `color` parameter.  
+* `name`, `config`, `config_description` are passed directly to [`register_widget`][register_widget ref].  
+* `background` can be a `bool` or a `dict`, a `bool` means whether a background is added and a `dict` will be passed as parameters to [`background()`][background ref].  
 * `initial_refresh`, `timeout`, `interval` are passed to [`refresh_button`][refresh_button ref].  
 * `on_refresh` is the operation to perform when refresh is clicked. Return `None` to indicate failure. Any other return value will be passed to `adapter`.  
 * `adapter` is a function `(widget, textview_element, value)` used to transform the return value of `on_refresh` to the text displayed. If the operation failed, `adapter` will not be called. The `adapter` function can also change the text's style depending on the value (See [bit payoff example][bit payoff example ref]).  
 * `initial_value` - If supplied, `adapter` will be called with `initial_value` when creating the widget. This is useless if `initial_refresh` is enabled.  
-* `last_update` - If this is enabled (not False), an additional text element will be added displaying the last successful refresh datetime.  
+* `last_update` - If this is enabled, an additional text element will be added displaying the last successful refresh datetime.  
 * `create_hook` - Called after setting up the ui to allow for ui customization (See [crypto example][crypto example ref]).  
 * `update_hook` - Called after refreshing the text (on_refresh + adapter) to allow for ui customization.  
 
 ## Updating list  
-#### `updating_list(name, initial_values=None, on_refresh=None, background=None, adapter=None, initial_refresh=None, timeout=None, interval=None, last_update=None, config=None, create_hook=None, update_hook=None)`  
+#### `updating_list(name, initial_values=None, on_refresh=None, background=True, adapter=None, initial_refresh=None, timeout=None, interval=None, last_update=True, config=None, config_description=None, create_hook=None, update_hook=None, debug=None)`  
 An alternative to [`register_widget`][register_widget ref] for creating a refreshable list of values (See [crypto example][crypto example ref]).  
 Same as [`updating_text`][updating_text ref] except:  
 * `initial_values` (instead of `initial_value`) is a list of values.  
 * `on_refresh` is expected to return a list (or `None` for failure)  
-* `adapter` will be called on each element in those list (`initial_values` or `on_refresh` return value) with an [`elist`][elist ref] containing a single textview (See [collection children][collection children ref]). `adapter` can modify that list.  
+* `adapter` will be called on each element in that list (`initial_values` or `on_refresh` return value) with an [`elist`][elist ref] containing a single textview (See [collection children][collection children ref]). `adapter` can modify that list to customize list items.  
 
 > [!NOTE]  
 > `updating_text` and `updating_list` automatically handle [`reset_refresh_buttons_if_needed`][reset_refresh_buttons_if_needed ref].  
