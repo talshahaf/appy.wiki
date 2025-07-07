@@ -1,7 +1,5 @@
 # Overview
-### [[Home]]
-### [[Installation]]
-### [[First-Widget]]
+### [[Getting-Started]]
 ### [[Examples]]
 &nbsp;
 # Everything else
