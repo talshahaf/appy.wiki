@@ -1,5 +1,18 @@
-This tutorial walks you through creating a simple counting widget from scratch.  
-  
+## Overview
+
+With Appy you can create widgets in python. Giving you the power to make small utilities for you homescreen with ease.  
+
+## Installation  
+
+1. Install apk from [releases][releases ref].  
+2. Wait for the initialization to complete (See [initialization indicator][indicator ref]) or follow the initialization process in [Logcat][logcat tab ref].  
+3. Import some examples or make you own first widget!  
+
+## First Widget  
+
+In this tutorial we will create a simple counter widget.   
+
+First, we import.  
 ```py  
 from appy import widgets  
 from appy import register_widget  
@@ -11,17 +24,17 @@ We create new widgets using [`register_widget`][register_widget ref], which shou
 * `create`: `callable`. called when the widget is created with the `widget` argument. This function should return a list of views that the widget is composed of.  
 
 We also add the keyword argument `debug=True` to [iterate quicker][register_widget debug ref].  
-              
-    
-```py  
-from appy import widgets  
-from appy import register_widget  
-  
-def create(widget):  
-    return []  
-    
-register_widget('counter', create, debug=True)  
-  
+
+
+```py
+from appy import widgets
+from appy import register_widget
+
+def create(widget):
+    return []
+
+register_widget('counter', create, debug=True)
+
 ```  
     
 Next, we'll add a [`TextView`][TextView ref] which would display our count and a [`Button`][Button ref] to increment it.  
@@ -184,8 +197,7 @@ You can also use [widget_develop.py][widget_develop example ref] for continuous 
   
 Go to [Files tab][files tab ref] on the app, select the file, create a new appy widget on your homescreen and select `counter`.  
   
-Next up, look at the [examples][examples ref] page for more advanced usage.  
-
+Next, look at the [examples][examples ref] page for more advanced usage.  
 
 [register_widget ref]: Widget-Control#register_widget  
 [register_widget debug ref]: Widget-Control#debug  
@@ -198,3 +210,8 @@ Next up, look at the [examples][examples ref] page for more advanced usage.
 [widget_develop example ref]: Examples#widget-develop  
 [files tab ref]: Main-App#files-tab  
 [examples ref]: Examples  
+[releases ref]: https://github.com/talshahaf/appy/releases  
+[indicator ref]: Main-App#indicator  
+[logcat tab ref]: Main-App#logcat-tab  
+[files tab ref]: Main-App#files-tab  
+[settings tab ref]: Main-App#settings-tab  
