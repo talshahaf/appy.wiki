@@ -147,6 +147,7 @@ Available layout attributes are:
 * `right`  
 * `vcenter` (vertical)  
 * `hcenter` (horizontal)  
+* `center` (getting and setting as a pair: (horizontal, vertical))  
 
 The [`Widget`][widget class ref] class (`widget` callback parameter) also has layout attributes representing the entire widget.  
 
@@ -213,7 +214,7 @@ btn2.top = btn1.ibottom + 30
 ```  
 
 ![inverted attributes][inverted attributes right marked image]  
-
+#### ͏
 > [!IMPORTANT]  
 > Inverted attributes should be used only when referencing opposite attributes (left-right, top-bottom),  
 > i.e.  
@@ -272,7 +273,7 @@ def create(widget):
   
 register_widget('attribute functions example', create)  
 ```  
-
+#### ͏  
 > [!TIP]  
 > Attribute functions cannot be added to or multiplied by other values:  
 > ```py  

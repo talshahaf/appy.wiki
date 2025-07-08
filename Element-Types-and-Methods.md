@@ -16,6 +16,7 @@
 [bottom(int or unit str)][layout attributes ref]  
 [vcenter(int or unit str)][layout attributes ref]  
 [hcenter(int or unit str)][layout attributes ref]  
+[center(pair of (ints or unit str))][layout attributes ref]  
   
 [iwidth(int or unit str)][inverted layout attributes ref]  
 [iheight(int or unit str)][inverted layout attributes ref]  
@@ -25,6 +26,7 @@
 [ibottom(int or unit str)][inverted layout attributes ref]  
 [ivcenter(int or unit str)][inverted layout attributes ref]  
 [ihcenter(int or unit str)][inverted layout attributes ref]  
+[icenter(pair of (ints or unit str))][layout attributes ref]  
   
 ## Tint  
 [tint(int)][tint ref]  

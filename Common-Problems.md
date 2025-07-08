@@ -1,4 +1,4 @@
-Here's a list of common problems when using and developing with Appy:  
+Below is a list of common problems when using and developing with Appy:  
 
 ### Widget content is overlapping/too large  
 Widgets appear differently depending on your screen resolution and display setting.  
@@ -27,6 +27,12 @@ Make sure to recreate the widget when changing the [`create`][create ref] callba
 Same as above, new code might find itself with an old [state][state ref].  
 Make sure to account for that, use [state tokens][state tokens ref], or manually view and fix the state in the [state tab][state tab ref].  
 
+### Other caveats  
+- [state writeback][state writeback ref].  
+- Layout attributes (mainly [functions][layout functions warning ref] and not using [inverted][inverted attributes ref]).  
+- [`setdefault` not shadowing][setdefault warning ref].  
+- Not using [`R` and `androidR`][R androidR ref].  
+
 
 [files tab ref]: Main-App#files-tab
 [settings ref]: Main-App#settings-tab
@@ -38,3 +44,8 @@ Make sure to account for that, use [state tokens][state tokens ref], or manually
 [state ref]: State-and-Configuration#state
 [state tokens ref]: State-and-Configuration#state-tokens
 [state tab ref]: Main-App#state-tab
+[state writeback ref]: State-and-Configuration#%CD%8F-1
+[R androidR ref]: Widget-Module#%CD%8F
+[setdefault warning ref]: State-and-Configuration#%CD%8F
+[inverted attributes ref]: Elements#%CD%8F
+[layout functions warning ref]: Elements#%CD%8F-1

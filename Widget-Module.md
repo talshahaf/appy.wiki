@@ -49,7 +49,7 @@ See [timers][timer ref].
 * `size(self)` - Get the actual current widget instance size in pixels. Returns a tuple: `(width, height)`  
 * `widget_id` - `int` representing the current widget instance. Can be used to create a Widget instance.  
 * `R` and `androidR` - The `R` and `android.R` classes in android containing resources such as drawables.  
-
+#### ͏
 > [!TIP]  
 > It is advised to use this method instead of accessing the java classes directly with `java.clazz.appy.R.drawable()` or `java.clazz.android.R.drawable().`  
 > Since in android resources are simply integers that might change when updating to a new app version.  
@@ -178,8 +178,8 @@ This is used to allow for captures, while keeping `func` serializable.
 > All callback callers use this.  
 
 > [!NOTE]  
-> Only arguments and captures declared by the callable will be passed.  
-> If the callable accepts **kwargs, all arguments and captures will be passed.  
+> Only arguments and captures declared by the callable will be passed to it.  
+> If the callable accepts **kwargs, all arguments and captures will be passed to it.  
 
 #### `wipe_state()`  
 Clear all [state][state ref].  

@@ -38,8 +38,14 @@ def create(widget):
 ```  
 
 Additionaly, `get` and `setdefault` methods are available.  
+#### ͏
 > [!WARNING]  
 > `setdefault` is considered a write operation and therefore shadowing does not occur.  
+#### ͏
+> [!WARNING]  
+> Write operations only flush to disk when they are at the top level (similar to `writeback=False` in the [shelve][shelve ref] module).  
+> Therefore, calling `widget.state.some_list.append(1)` alone will not flush this change properly.  
+> Make sure to add `widget.state.some_list = widget.state.some_list` or some other top-level write operation afterwards to avoid this.  
 
 ```py  
 ...  
@@ -161,3 +167,4 @@ register_widget('config_example', create, config=dict(text='hello world'))
 [widget.config ref]: Widget-Module#configurations  
 [configuration tab ref]: Main-App#configurations-tab  
 [bit payoff example ref]: Examples#bit-payoff  
+[shelve ref]: https://docs.python.org/3/library/shelve.html  
