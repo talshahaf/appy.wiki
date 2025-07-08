@@ -1,0 +1,40 @@
+Here's a list of common problems when using and developing with Appy:  
+
+### Widget content is overlapping/too large  
+Widgets appear differently depending on your screen resolution and display setting.  
+The easiest way to solve this is to either make the widget larger or configure a different size factor for that widget in the [settings][settings ref] tab.  
+
+### Tracing back exceptions  
+Tracing exceptions can be hard as the runtime context switches back from java to python multiple times.  
+You can view the last unhandled exception for a loaded file in the [files tab][files tab ref].  
+It's best to start from the bottom of the trace and work your way up.  
+
+Most common errors include:  
+- Setting a non existant [property][element properties ref] on an [element][elements ref] or passing a wrong type to that property.  
+- Passing a wrong type to a java method.  
+
+### Code updates and [`create`][create ref]  
+The [`create`][create ref] callback is only called once. So:  
+- Changes to its code might not be reflected.  
+- Other parts of the code that depend on the existence of elements might break.  
+
+Make sure to recreate the widget when changing the [`create`][create ref] callback by:  
+- Manually remove and add a new widget to your homescreen.  
+- Recreate widget on the [Manage widgets][manage widgets ref] menu.  
+- Click on the recreate button that's added when `debug=True` is passed to [register_widget][register_widget ref].  
+
+### [State][state ref] updates  
+Same as above, new code might find itself with an old state.  
+Make sure to account for that, use [state tokens][state tokens ref], or manually view and fix the state in the [state tab][state tab ref].  
+
+
+[files tab ref]: Main-App#files-tab
+[settings ref]: Main-App#settings-tab
+[elements ref]: Elements
+[element properties ref]: Element-Types-and-Methods
+[create ref]: Widget-Control#create
+[manage widgets ref]: Main-App#manage-widgets
+[register_widget ref]: Widget-Control#register_widget
+[state ref]: State-and-Configuration#state
+[state tokens ref]: State-and-Configuration#state-tokens
+[state tab ref]: Main-App#state-tab
