@@ -36,7 +36,7 @@ View and edit widgets [configurations][configuration ref].
 Configurations are encoded as json strings and are converted to python dicts.  
 
 ## Apps tab
-View and manager [widget apps][apps ref]
+View and manage [widget apps][apps ref].  
 
 ## Logcat tab  
 Displays the android logcat.  
