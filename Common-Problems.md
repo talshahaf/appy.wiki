@@ -13,7 +13,7 @@ Most common errors include:
 - Setting a non existant [property][element properties ref] on an [element][elements ref] or passing a wrong type to that property.  
 - Passing a wrong type to a java method.  
 
-### Code updates and [`create`][create ref]  
+### Code updates and `create`  
 The [`create`][create ref] callback is only called once. So:  
 - Changes to its code might not be reflected.  
 - Other parts of the code that depend on the existence of elements might break.  
@@ -23,8 +23,8 @@ Make sure to recreate the widget when changing the [`create`][create ref] callba
 - Recreate widget on the [Manage widgets][manage widgets ref] menu.  
 - Click on the recreate button that's added when `debug=True` is passed to [register_widget][register_widget ref].  
 
-### [State][state ref] updates  
-Same as above, new code might find itself with an old state.  
+### State updates  
+Same as above, new code might find itself with an old [state][state ref].  
 Make sure to account for that, use [state tokens][state tokens ref], or manually view and fix the state in the [state tab][state tab ref].  
 
 
