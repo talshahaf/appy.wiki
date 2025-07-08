@@ -6,7 +6,7 @@ With Appy you can create widgets in python. Giving you the power to make small u
 
 1. Install apk from [releases][releases ref].  
 2. Wait for the initialization to complete (See [initialization indicator][indicator ref]) or follow the initialization process in [Logcat][logcat tab ref].  
-3. Import some examples or make you own first widget!  
+3. Import some [examples ref] or follow the tutorial below to make your first widget!  
 
 ## First Widget  
 
