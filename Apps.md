@@ -24,7 +24,6 @@ Apps can also have homescreen shortcuts for easier access.
 Shortcuts are created in the Apps screen when the app is selected (Maximized).  
 The shortcut is created using the title and icon of the app (see above).  
 
-[Widget-Control#on_app]  
 [register_widget ref]: Widget-Control#register_widget  
 [create ref]: Widget-Control#create  
 [on_app ref]: Widget-Control#on_app  
