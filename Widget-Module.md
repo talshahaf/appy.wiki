@@ -99,6 +99,7 @@ This directory should be accessible to file managers.
 
 #### `request_permissions(*permissions, timeout=None)`  
 Display permission request popup.  
+Each permission should be a str of a field in the [Android Manifest.permission class][permissions ref], for example: `"ACCESS_FINE_LOCATION"`.  
 Returns a tuple: `(list of approved permissions, list of denied permissions)`.  
 This function blocks until the user reacts to all requests, but no more than `timeout` seconds (if given).  
 
@@ -224,3 +225,4 @@ Iterate over all elements and their children.
 [NotificationBuilder ref]: https://developer.android.com/reference/android/app/Notification.Builder  
 [RelativeLayout ref]: Element-Types-and-Methods#relativelayout-extends-view  
 [apps ref]: Apps  
+[permissions ref]: https://developer.android.com/reference/android/Manifest.permission  
