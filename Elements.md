@@ -137,7 +137,7 @@ register_widget('callbacks', (create, dict(a=1, b=2)), (update, dict(c=3, d=4)))
 
 ## Position and size  
 Each element's position and size are determined using it's layout attributes.  
-Each layout attribute is a linear combination of other layout attributes (any element's layout attribute).  
+Each layout attribute is some function of other layout attributes (any element's layout attribute).  
 Available layout attributes are:  
 * `width`  
 * `height`  
@@ -171,13 +171,15 @@ register_widget('layout attributes', create)
 
 ![layout attributes][layout attributes 1 example image]  
 
-Any linear combination of references are allowed:  
+Arbitrary attribute computation is allowed (see [attribute functions][attribute functions ref] below):  
 ```py  
 btn1 = Button(text='1')  
 btn2 = Button(text='2')  
-# arbitrary linear relations  
+btn3 = Button(text='3')  
+  
 btn1.top = widget.height / 5  
 btn2.top = 30 - btn1.height * 3 + widget.width / 4 + 15  
+btn3.top = (btn1.width + 5).if_(widget.width / btn2.width > 5).else_(btn1.width.ceil() + btn1.width % 16)
 ```  
 
 ### Inverted Attributes  
@@ -260,27 +262,50 @@ Supported units are:
 If no unit is provided, `px` is used.  
 
 ### Attribute functions  
-`min` and `max` functions can also be used in layout attributes:  
+Multiple attribute functions are available:  
+* `AttributeValue.min(attributes...)`  
+* `AttributeValue.max(attributes...)`  
+* `attr.floor()`  
+* `attr.ceil()`  
+* `true_value.if_(cond).else_(false_value)`  
+
 ```py  
-from appy.widgets import ImageView, register_widget, AttributeFunctions  
+from appy.widgets import ImageView, register_widget, AttributeValue  
 
 def create(widget):  
     image = ImageView()  
     # maintain aspect ratio  
     image.adjustViewBounds = True  
     # image width will be half the width of the widget but not wider than 400 pixels.  
-    image.width = AttributeFunctions.min(400, widget.width / 2)  
+    image.width = AttributeValue.min(400, widget.width / 2)  
   
 register_widget('attribute functions example', create)  
 ```  
-#### ͏  
+
+### Debugging attribute calculation  
+Attributes computation trees can get very complicated.  
+Adding `.debug_print(name)` to the attribute will cause it's calculated value to be printed to logcat during computation.  
+```py  
+...  
+  
+image.width = AttributeValue.min(400, widget.width / 2).debug_print('image width')  
+  
+...  
+```  
+Will print `Debug attribute (name: null, id: ..., attr: WIDTH): image width = 400.0` to logcat.  
+
+#### ͏
 > [!TIP]  
-> Attribute functions cannot be added to or multiplied by other values:  
+> `debug_print` only works on the top most level attribute:  
 > ```py  
->  # this will not work  
->  image.width = AttributeFunctions.min(400, widget.width / 2) + 15  
->  # do this instead  
->  image.width = AttributeFunctions.min(400 + 15, widget.width / 2 + 15)  
+>  # this will not print anything  
+>  image.width = AttributeValue.min(400, widget.width.debug_print('widget width') / 2) + 15  
+> ```
+
+> [!NOTE]  
+> ```py  
+>  # hcenter and vcenter are composite attributes and therefore cannot be `debug_print`ed.  
+>  image.hcenter = (AttributeValue.min(400, widget.width / 2) + 15).debug_print('widget hcenter')  
 > ```  
 
 ### Style  
@@ -385,3 +410,4 @@ Use [RelativeLayout][RelativeLayout ref] with background to create shape element
 [ListView ref]: Element-Types-and-Methods#listview-extends-view  
 [layout attributes ref]: #position-and-size  
 [methods ref]: Element-Types-and-Methods  
+[attribute functions ref]: #attribute-functions  
