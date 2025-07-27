@@ -296,7 +296,7 @@ Will print `Debug attribute (name: null, id: ..., attr: WIDTH): image width = 40
 
 #### ͏
 > [!WARNING]  
-> `debug_print` only works on the final element attribute, so intermediate attributes will not be `debug_print`ed:  
+> `debug_print` only works on the final element attribute, so calling it on an intermediate attribute will do nothing:  
 > ```py  
 >  # this will not print anything  
 >  image.width = AttributeValue.min(400, widget.width.debug_print('widget width') / 2) + 15  
