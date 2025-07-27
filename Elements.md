@@ -302,11 +302,8 @@ Will print `Debug attribute (name: null, id: ..., attr: WIDTH): image width = 40
 >  image.width = AttributeValue.min(400, widget.width.debug_print('widget width') / 2) + 15  
 > ```
 
-> [!NOTE]  
-> ```py  
->  # hcenter and vcenter are composite attributes and therefore cannot be `debug_print`ed.  
->  image.hcenter = (AttributeValue.min(400, widget.width / 2) + 15).debug_print('widget hcenter')  
-> ```  
+> [!WARNING]  
+> `hcenter`, `vcenter` and `center` are composite attributes and therefore cannot be `debug_print`ed.  
 
 ### Style  
 Styling of `Button` and `ImageButton` is available using the `style` attribute.  
