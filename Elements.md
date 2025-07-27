@@ -295,15 +295,16 @@ image.width = AttributeValue.min(400, widget.width / 2).debug_print('image width
 Will print `Debug attribute (name: null, id: ..., attr: WIDTH): image width = 400.0` to logcat.  
 
 #### ͏
-> [!TIP]  
-> `debug_print` only works on the top most level attribute:  
+> [!WARNING]  
+> `debug_print` only works on the final element attribute, so intermediate attributes will not be `debug_print`ed:  
 > ```py  
 >  # this will not print anything  
 >  image.width = AttributeValue.min(400, widget.width.debug_print('widget width') / 2) + 15  
 > ```
 
-> [!WARNING]  
-> `hcenter`, `vcenter` and `center` are composite attributes and therefore cannot be `debug_print`ed.  
+> [!NOTE]  
+> `hcenter`, `vcenter` and `center` are composite attributes and therefore `debug_print`ing them would print them as `LEFT` and `TOP`.  
+> Using an indicative name is recommended.  
 
 ### Style  
 Styling of `Button` and `ImageButton` is available using the `style` attribute.  

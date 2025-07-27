@@ -27,9 +27,12 @@ Make sure to recreate the widget when changing the [`create`][create ref] callba
 Same as above, new code might find itself with an old [state][state ref].  
 Make sure to account for that, use [state tokens][state tokens ref], or manually view and fix the state in the [state tab][state tab ref].  
 
+### Layout attributes  
+- Not using [inverted][inverted attributes ref] properly.  
+- [Using `debug_print` on an intermediate attribute][layout functions debug_print warning ref].  
+
 ### Other caveats  
 - [state writeback][state writeback ref].  
-- Layout attributes (mainly [functions][layout functions warning ref] and not using [inverted][inverted attributes ref]).  
 - [`setdefault` not shadowing][setdefault warning ref].  
 - Not using [`R` and `androidR`][R androidR ref].  
 
@@ -48,4 +51,4 @@ Make sure to account for that, use [state tokens][state tokens ref], or manually
 [R androidR ref]: Widget-Module#%CD%8F
 [setdefault warning ref]: State-and-Configuration#%CD%8F
 [inverted attributes ref]: Elements#%CD%8F
-[layout functions warning ref]: Elements#%CD%8F-1
+[layout functions debug_print warning ref]: Elements#%CD%8F-1
