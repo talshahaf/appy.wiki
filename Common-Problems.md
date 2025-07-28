@@ -29,6 +29,7 @@ Make sure to account for that, use [state tokens][state tokens ref], or manually
 
 ### Layout attributes  
 - Not using [inverted][inverted attributes ref] properly.  
+- Using [attribute variables][attribute variables ref] and not including them in the element list.  
 - [Using `debug_print` on an intermediate attribute][layout functions debug_print warning ref].  
 
 ### Other caveats  
@@ -52,3 +53,4 @@ Make sure to account for that, use [state tokens][state tokens ref], or manually
 [setdefault warning ref]: State-and-Configuration#%CD%8F
 [inverted attributes ref]: Elements#%CD%8F
 [layout functions debug_print warning ref]: Elements#%CD%8F-1
+[attribute variables ref]: Elements#attribute-variables

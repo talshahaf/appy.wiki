@@ -282,6 +282,46 @@ def create(widget):
 register_widget('attribute functions example', create)  
 ```  
 
+### Attribute Variables
+By default, attribute calculations are done from scratch for every element attribute, which could be slow.  
+Attribute variables (`Var`) are invisible layout elements that save intermediate results that can be referenced:  
+
+```py  
+from appy.widgets import Button, register_widget, AttributeValue, Var  
+
+# This will work, but will recalculate num_visible for every button  
+def create_novar(widget):  
+    btns = [Button(text=f'btn{i}', vcenter=widget.vcenter) for i in range(10)]  
+    
+    # calculate how many fit on screen  
+    num_visible = widget.width / btn[0].width  
+    
+    for i, btn in enumerate(btns):  
+        # arrange them side by side moving invisible ones out of range  
+        btn.left = (i * btn[0].width).if_(i < num_visible).else_(widget.width)  
+    
+    return btns  
+    
+# num_visible will be calculated once.  
+def create_withvar(widget):  
+    btns = [Button(text=f'btn{i}', vcenter=widget.vcenter) for i in range(10)]  
+    
+    # calculate how many fit on screen  
+    num_visible = Var(widget.width / btn[0].width)  
+    
+    for i, btn in enumerate(btns):  
+        # arrange them side by side moving invisible ones out of range  
+        btn.left = (i * btn[0].width).if_(i < num_visible).else_(widget.width)  
+    
+    # Remember to include variables in the element list so they can be referenced.  
+    return [*btns, num_visible]  
+
+register_widget('attribute variables example', create)  
+```  
+
+> [!IMPORTANT]  
+> Variables are layout elements, so they need to be included in the element list in order to be referenced.  
+
 ### Debugging attribute calculation  
 Attributes computation trees can get very complicated.  
 Adding `.debug_print(name)` to the attribute will cause it's calculated value to be printed to logcat during computation.  
