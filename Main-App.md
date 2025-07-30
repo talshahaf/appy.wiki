@@ -7,13 +7,6 @@
 #### Manage Widgets  
 [Recreate][create ref] or clear widgets.  
 
-
-#### Clear Timers  
-Cancel all existing [timers][timer ref]. This might interfere with the normal behaviour of widgets.  
-
-#### Clear State  
-Clears all [state][state ref] scopes (local, nonlocal, global). Same as calling [`wipe_state`][wipe_state ref]  
-
 #### Reset Examples  
 Extracts all [examples][examples ref] scripts to the examples dir (again). This is useful if new examples were added.  
 
@@ -21,7 +14,10 @@ Extracts all [examples][examples ref] scripts to the examples dir (again). This 
 Dumps the current stacktrace of all threads (java and python). Can be viewed in [Crashes tab](#crashes-tab).  
 
 #### Restart  
-Restart the appy process. Same as calling [`restart`][restart ref]  
+Restart the entire process. Same as calling [`restart`][restart ref]  
+
+#### Reinstall Package  
+Restart and reinstall appy package.  
 
 ## Files tab  
 Manage python files.  
@@ -46,7 +42,10 @@ Run shell commands (specifically pip).
 Use the stop button to kill the child process.  
 
 ## State tab  
-View all [state][state ref] scopes. Useful for debugging.  
+View and manage all [state][state ref] scopes. Useful for debugging.  
+
+## Timers tab  
+View and manage all active [timers][timer ref]. Useful for debugging.  
 
 ## Crashes tab  
 View all crashes and stacktraces. You can also export them to a zip file.  
