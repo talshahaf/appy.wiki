@@ -178,9 +178,16 @@ This is used to allow for captures, while keeping `func` serializable.
 > [!TIP]  
 > All callback callers use this.  
 
+> [!TIP]  
+> `func` can be a coroutine and `call_general_function` can be awaited on.  
+
 > [!NOTE]  
 > Only arguments and captures declared by the callable will be passed to it.  
 > If the callable accepts **kwargs, all arguments and captures will be passed to it.  
+
+#### `call_general_function_no_async_run(func, **kwargs)`  
+Same as `call_general_function` but does not automatically call [`asyncio.run()`][asyncio run ref] if `func` is a coroutine and the called is not.  
+This should only be used when the normal behaviour is undesired.  
 
 #### `wipe_state()`  
 Clear all [state][state ref].  
@@ -226,3 +233,4 @@ Iterate over all elements and their children.
 [RelativeLayout ref]: Element-Types-and-Methods#relativelayout-extends-view  
 [apps ref]: Apps  
 [permissions ref]: https://developer.android.com/reference/android/Manifest.permission  
+[asyncio run ref]: https://docs.python.org/3/library/asyncio-runner.html#asyncio.run  

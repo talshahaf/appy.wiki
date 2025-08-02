@@ -120,6 +120,11 @@ All callbacks are called using [`call_general_function`][call_general_function r
 If a tuple is passed, the first element is the callable object and the second element is a `dict` of captures which will be passed to the callable when it is called (if it chooses to accept them).  
 The tuple must be picklable.  
 
+### Async callbacks  
+If the callable object is an [coroutine][async def ref], it is automatically handled depending on whether the caller is a coroutine itself or not.  
+This allows passing of async functions to every function with callbacks such as [`register_widget`][register_widget ref], [`post`][post ref] and [timer functions][timers ref].  
+If you need to disable this behaviour, use [`call_general_function_no_async_run`][call_general_function_no_async_run ref].  
+
 ```py  
 from appy.widgets import register_widget  
 
@@ -422,6 +427,11 @@ Use [RelativeLayout][RelativeLayout ref] with background to create shape element
 [elist getitem ref]: Widget-Module#elist-class  
 [callback ref]: #callbacks  
 [call_general_function ref]: Widget-Module#call_general_functionfunc-kwargs-  
+[async def ref]: https://docs.python.org/3/library/asyncio-task.html  
+[register_widget ref]: Widget-Control#register_widget  
+[timers ref]: Widget-Control#timers  
+[post ref]: Widget-Control#post  
+[call_general_function_no_async_run ref]: Widget-Module#call_general_function_no_async_runfunc-kwargs-  
 [widget class ref]: Widget-Module#widget-class  
 [layout attributes 1 example image]: layout_attributes1.png  
 [inverted attributes right marked image]: inverted_right_marked.png  
