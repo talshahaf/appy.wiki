@@ -179,14 +179,14 @@ This is used to allow for captures, while keeping `func` serializable.
 > All callback callers use this.  
 
 > [!TIP]  
-> `func` can be a coroutine and `call_general_function` can be awaited on.  
+> `func` can be a [coroutine][async def ref] and `call_general_function` can be awaited on.  
 
 > [!NOTE]  
 > Only arguments and captures declared by the callable will be passed to it.  
 > If the callable accepts **kwargs, all arguments and captures will be passed to it.  
 
 #### `call_general_function_no_async_run(func, **kwargs)`  
-Same as `call_general_function` but does not automatically call [`asyncio.run()`][asyncio run ref] if `func` is a coroutine and the called is not.  
+Same as `call_general_function` but does not automatically call [`asyncio.run()`][asyncio run ref] if `func` is a [coroutine][async def ref] and the called is not.  
 This should only be used when the normal behaviour is undesired.  
 
 #### `wipe_state()`  
@@ -220,6 +220,7 @@ Iterate over all elements and their children.
 [timetime ref]: https://docs.python.org/3/library/time.html#time.time  
 [post ref]: Widget-Control#post  
 [callback ref]: Elements#callbacks  
+[async def ref]: https://docs.python.org/3/library/asyncio-task.html  
 [register_widget ref]: Widget-Control#register_widget  
 [state scope ref]: State-and-Configuration#state  
 [token ref]: State-and-Configuration#state-tokens  
