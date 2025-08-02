@@ -426,12 +426,12 @@ Use [RelativeLayout][RelativeLayout ref] with background to create shape element
 [elist find_name ref]: Widget-Module#elist-class  
 [elist getitem ref]: Widget-Module#elist-class  
 [callback ref]: #callbacks  
-[call_general_function ref]: Widget-Module#call_general_functionfunc-kwargs-  
+[call_general_function ref]: Widget-Module#call_general_functionfunc-kwargs  
 [async def ref]: https://docs.python.org/3/library/asyncio-task.html  
 [register_widget ref]: Widget-Control#register_widget  
 [timers ref]: Widget-Control#timers  
 [post ref]: Widget-Control#post  
-[call_general_function_no_async_run ref]: Widget-Module#call_general_function_no_async_runfunc-kwargs-  
+[call_general_function_no_async_run ref]: Widget-Module#call_general_function_no_async_runfunc-kwargs  
 [widget class ref]: Widget-Module#widget-class  
 [layout attributes 1 example image]: layout_attributes1.png  
 [inverted attributes right marked image]: inverted_right_marked.png  
