@@ -56,6 +56,14 @@ Recurrent task tracker.
 * Using [`simple_notification`][simple_notification ref].  
 * Using [`cancel_notification`][cancel_notification ref].  
 
+## Stocklist  
+[Code][stocklist code ref]  
+Display a list of stock information.  
+* Using [coroutine callbacks][async callbacks ref].  
+* Using concurrent requests (requests_futures).  
+* Using complicated [layout attributes][layout attributes ref] to make responsive layout.  
+* Using [attribute functions][AttributeFunction ref] and [Vars][var ref].  
+
 ## Sharing  
 [Code][sharing code ref]  
 An example of displaying an image shared from another app.  
@@ -120,7 +128,9 @@ Counting user present intents.
 [background ref]: Widget-Module#backgroundnamenone-colornone-drawablenone  
 [request_permissions ref]: Widget-Module#request_permissionspermissions-timeoutnone  
 [request_config_change ref]: Widget-Module#request_config_changeconfig-timeoutnone  
+[async callbacks ref]: Elements#async-callbacks  
 [AttributeFunction ref]: Elements#attribute-functions  
+[var ref]: Elements#attribute-variables  
 [reset_refresh_buttons_if_needed ref]: Templates#reset_refresh_buttons_if_neededwidget-views  
 [java android ref]: Java-Interface#android  
 [__del__ ref]: Widget-Control#unloading  
