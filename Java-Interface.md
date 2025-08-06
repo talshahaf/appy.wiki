@@ -270,12 +270,12 @@ print(arr[2]) # prints 3
 arr[2] = 4  
 print(arr[2]) # prints 4  
 
-print(arr[1:4:2]) # prints [2, 4]  
-arr[1:4:2] = [5, 5]  
+print(arr[1:4]) # prints [2, 3, 4]  
+arr[1:4] = [8, 8, 8]  
 # print(arr) will not print the elements  
-print(arr[:])    # prints [1, 5, 3, 5, 6]  
-print(list(arr)) # prints [1, 5, 3, 5, 6]  
-arr[1:4:2] = [2, 3, 4] # error, sizes do not match  
+print(list(arr[:])) # prints [1, 8, 8, 8, 5, 6]  
+print(list(arr)) # prints [1, 8, 8, 8, 5, 6]  
+arr[1:4] = [2, 3] # error, sizes do not match  
 ```  
 
 > [!NOTE]  
