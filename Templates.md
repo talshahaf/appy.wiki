@@ -73,7 +73,8 @@ Same as [`updating_text`][updating_text ref] except:
 #### `grid_of(elements, orientation='horizontal', alignment='center', padding_top=0, padding_left=0, padding_right=0, padding_bottom=0, **grid_attributes)`  
 Place `elements` in a responsive grid, see [stocklist example][stocklist example ref].  
 returns a list of elements containing `elements` and additional [vars][Var ref].  
-The return value of this function must be added to the widget's element list.  
+> [!IMPORTANT]  
+> The return value of this function must be added to the widget's element list.  
 
 Elements are placed in horizontal/vertical rows that fits the grid size.  
 All rows except for the last one contain the same number of elements.  
