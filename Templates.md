@@ -80,7 +80,7 @@ All rows except for the last one contain the same number of elements.
 `orientation` can be 'horizontal' or 'vertical'.  
 `alignment` can be 'start', 'end', 'center', 'left', 'right', 'top', 'bottom'.  
 `padding_*` affects the padding of each element, can be a [layout attribute][layout attributes ref].  
-`grid_attributes` are the layout attributes of the grid. By default, the grid covers the whole widget.  
+`**grid_attributes` are the layout attributes of the grid. By default, the grid covers the whole widget.  
 
 [timer ref]: Widget-Control#timers  
 [update callback ref]: Widget-Control#update  
@@ -96,7 +96,7 @@ All rows except for the last one contain the same number of elements.
 [crypto example ref]: Examples#crypto  
 [bit payoff example ref]: Examples#bit-payoff  
 [stocklist example ref]: Examples#stocklist  
-[Var ref]: Elements#attribute-ariables
+[Var ref]: Elements#attribute-variables
 [layout attributes ref]: Elements#position-and-size  
 [textview ref]: Element-Types-and-Methods#textview-extends-view  
 [show_dialog ref]: Widget-Module#show_dialog  

@@ -155,6 +155,7 @@ Counting user present intents.
 [countdown code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/countdown.py
 [tasklist code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/tasklist.py
 [recurrent code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/recurrent.py
+[stocklist code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/stocklist.py
 [sharing code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/sharing.py
 [pilling code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/pilling.py
 [plotting code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/plotting.py
