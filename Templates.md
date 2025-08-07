@@ -69,6 +69,18 @@ Same as [`updating_text`][updating_text ref] except:
 > [!NOTE]  
 > `updating_text` and `updating_list` automatically handle [`reset_refresh_buttons_if_needed`][reset_refresh_buttons_if_needed ref].  
 
+## Auto grid placement  
+#### `grid_of(elements, orientation='horizontal', alignment='center', padding_top=0, padding_left=0, padding_right=0, padding_bottom=0, **grid_attributes)`  
+Place `elements` in a responsive grid, see [stocklist example][stocklist example ref].  
+returns a list of elements containing `elements` and additional [vars][Var ref].  
+The return value of this function must be added to the widget's element list.  
+
+Elements are placed in horizontal/vertical rows that fits the grid size.  
+All rows except for the last one contain the same number of elements.  
+`orientation` can be 'horizontal' or 'vertical'.  
+`alignment` can be 'start', 'end', 'center', 'left', 'right', 'top', 'bottom'.  
+`padding_*` affects the padding of each element, can be a [layout attribute][layout attributes ref].  
+`grid_attributes` are the layout attributes of the grid. By default, the grid covers the whole widget.  
 
 [timer ref]: Widget-Control#timers  
 [update callback ref]: Widget-Control#update  
@@ -83,6 +95,9 @@ Same as [`updating_text`][updating_text ref] except:
 [collection children ref]: Elements#collection-attributes  
 [crypto example ref]: Examples#crypto  
 [bit payoff example ref]: Examples#bit-payoff  
+[stocklist example ref]: Examples#stocklist  
+[Var ref]: Elements#attribute-ariables
+[layout attributes ref]: Elements#position-and-size  
 [textview ref]: Element-Types-and-Methods#textview-extends-view  
 [show_dialog ref]: Widget-Module#show_dialog  
 [switch ref]: Element-Types-and-Methods#switch-extends-textview  

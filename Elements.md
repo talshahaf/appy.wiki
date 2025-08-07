@@ -287,7 +287,7 @@ def create(widget):
 register_widget('attribute functions example', create)  
 ```  
 
-### Attribute Variables
+### Attribute Variables  
 By default, attribute calculations are done from scratch for every element attribute, which could be slow.  
 Attribute variables (`Var`) are invisible layout elements that save intermediate results that can be referenced:  
 
