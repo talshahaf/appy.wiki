@@ -63,6 +63,7 @@ Display a list of stock information.
 * Using concurrent requests (requests_futures).  
 * Using complicated [layout attributes][layout attributes ref] to make responsive layout.  
 * Using [attribute functions][AttributeFunction ref] and [Vars][var ref].  
+* Using [`grid_of`][grid_of ref].  
 
 ## Sharing  
 [Code][sharing code ref]  
@@ -131,6 +132,7 @@ Counting user present intents.
 [async callbacks ref]: Elements#async-callbacks  
 [AttributeFunction ref]: Elements#attribute-functions  
 [var ref]: Elements#attribute-variables  
+[grid_of ref]: Templates#auto-grid-placement  
 [reset_refresh_buttons_if_needed ref]: Templates#reset_refresh_buttons_if_neededwidget-views  
 [java android ref]: Java-Interface#android  
 [__del__ ref]: Widget-Control#unloading  
