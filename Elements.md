@@ -252,19 +252,27 @@ register_widget('inverted layout attributes', create)
 ![layout attributes example 2][layout attributes 2 example image]  
 
 ### Units  
-All layout attribute values can include units:  
+All layout attribute values and various others (such as textSize and lineHeight) can include units:  
 ```py  
-Button(text='1', top='5dp')  
+Button(text='1', textSize='10pt', top='5dp')  
 ```  
 
 Supported units are:  
-* `dp` - Density independent pixels  
+* `dp` or 'dip' - Density independent pixels  
 * `sp` - Scale independent pixels  
 * `in` - Inches  
 * `mm` - Millimeters  
 * `px` - Pixels  
 
 If no unit is provided, `px` is used.  
+
+#### Widget scaled units  
+All units can be prepended with `w` to get scaled according to the widget's dimensions.  
+This is useful in widgets that can also be apps.  
+
+```py  
+Button(text='2', textSize='10wpt', top='5wdp')  
+```  
 
 ### Attribute functions  
 Multiple attribute functions are available:  
