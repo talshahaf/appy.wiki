@@ -337,11 +337,11 @@ register_widget('attribute variables example', create)
 
 ### Debugging attribute calculation  
 Attributes computation trees can get very complicated.  
-Adding `.debug_print(name)` to the attribute will cause it's calculated value to be printed to logcat during computation.  
+Adding `.debug(name)` to the attribute will cause it's calculated value to be printed to logcat during computation.  
 ```py  
 ...  
   
-image.width = AttributeValue.min(400, widget.width / 2).debug_print('image width')  
+image.width = AttributeValue.min(400, widget.width / 2).debug('image width')  
   
 ...  
 ```  
@@ -349,14 +349,14 @@ Will print `Debug attribute (name: null, id: ..., attr: WIDTH): image width = 40
 
 #### ͏
 > [!WARNING]  
-> `debug_print` only works on the final element attribute, so calling it on an intermediate attribute will do nothing:  
+> `debug` only works on the final element attribute, so calling it on an intermediate attribute will do nothing:  
 > ```py  
 >  # this will not print anything  
->  image.width = AttributeValue.min(400, widget.width.debug_print('widget width') / 2) + 15  
+>  image.width = AttributeValue.min(400, widget.width.debug('widget width') / 2) + 15  
 > ```
 
 > [!NOTE]  
-> `hcenter`, `vcenter` and `center` are composite attributes and therefore `debug_print`ing them would print them as `LEFT` and `TOP`.  
+> `hcenter`, `vcenter` and `center` are composite attributes and therefore `debug`ing them would print them as `LEFT` and `TOP`.  
 > Using an indicative name is recommended.  
 
 ### Style  
