@@ -16,7 +16,7 @@ This is meant to be called in the widget's [update callback][update callback ref
 > If an error occurs during the update operation, the refresh button will not become visible after [reloading][reloading ref] unless `refresh_button_update_func` is called.  
 
 ## Editable  
-### `Editable(title='', hint='', options=None, dialog_format_hook=None, result_format_hook=None, **kwargs)`  
+#### `Editable(title='', hint='', options=None, dialog_format_hook=None, result_format_hook=None, **kwargs)`  
 A [TextView][textview ref] element that opens a dialog on click that enables editing its text.  
 `title` and `hint` are the same as in [`show_dialog`][show_dialog ref].  
 If `options` is set to `list[str]`, the dialog only allows choosing from these options.  
