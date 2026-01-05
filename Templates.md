@@ -20,9 +20,17 @@ This is meant to be called in the widget's [update callback][update callback ref
 A [TextView][textview ref] element that opens a dialog on click that enables editing its text.  
 `title` and `hint` are the same as in [`show_dialog`][show_dialog ref].  
 If `options` is set to `list[str]`, the dialog only allows choosing from these options.  
-`dialog_format_hook(text, widget)` and `result_format_hook(text, widget)` are called before and after the dialog is launched, respectively,  
-and allow for conversion between the editable text in the dialog and the actual text displayed. For example, adding a '%' sign at the end or the text and stripping it when editing.  
-`**kwargs` can be any keyword arguments that can be passed to [TextView][textview ref].  
+`**kwargs` can contain any keyword argument that can be passed to [TextView][textview ref].  
+
+#### `dialog_format_hook(text, widget)`  
+Called before the dialog is launched with the current editable value as `text`, expected to return the value of the editable textbox in the dialog.  
+If `None` is returned, the dialog will not be launched.  
+An example usage for this is to display a number with a percent sign but stripping it before a dialog is launched so that only the number is editable.  
+
+#### `result_format_hook(text, widget)`  
+Called after the dialog is launched with the value entered in the dialog as `text`, expected to return the value that will be displayed.  
+If `None` is returned, the previous value is used.  
+An example usage for this is to add a percent sign to the displayed text after the user entered a number in the dialog.  
 
 ## AutoSwitch and AutoCheckBox  
 #### `AutoSwitch(widget, state_name, checked_hook=None, initial_state=False, **kwargs)`  
