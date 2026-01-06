@@ -66,6 +66,10 @@
 [foregroundTintBlendMode(BlendMode)](https://developer.android.com/reference/android/view/View#setForegroundTintBlendMode%28android.graphics.BlendMode%29)  
 [minimumHeight(int)](https://developer.android.com/reference/android/view/View#setMinimumHeight%28int%29)  
 [minimumWidth(int)](https://developer.android.com/reference/android/view/View#setMinimumWidth%28int%29)  
+[paddingTop(int)](https://developer.android.com/reference/android/view/View#setPadding%28int,%20int,%20int,%20int%29)  
+[paddingLeft(int)](https://developer.android.com/reference/android/view/View#setPadding%28int,%20int,%20int,%20int%29)  
+[paddingBottom(int)](https://developer.android.com/reference/android/view/View#setPadding%28int,%20int,%20int,%20int%29)  
+[paddingRight(int)](https://developer.android.com/reference/android/view/View#setPadding%28int,%20int,%20int,%20int%29)  
 
 ## [ImageView](https://developer.android.com/reference/android/widget/ImageView) extends [View](#view)  
 [adjustViewBounds(bool)](https://developer.android.com/reference/android/widget/ImageView#setAdjustViewBounds%28boolean%29)  
