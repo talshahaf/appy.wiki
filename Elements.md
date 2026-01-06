@@ -112,7 +112,7 @@ register_widget('collections2', create)
 > ```  
 
 > [!NOTE]  
-> Collection `children` can reference its parent [layout attributes][layout attributes ref] using [widget attributes][widget attributes ref].  
+> Collection children can reference its parent [layout attributes][layout attributes ref] using [widget attributes][widget attributes ref].  
 
 
 > [!IMPORTANT]  
