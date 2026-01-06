@@ -1,4 +1,4 @@
-The appy.widgets contains all widget related functions and methods  
+The appy.widgets module contains all widget related functions and methods  
 
 ## Widget class  
 Every callback gets a `widget` object which contains methods for managing the widget instance.  
@@ -9,9 +9,10 @@ This is used for example, in [`interface`][interface ref] callbacks such as a Br
 Access [configuration dict][configuration ref] using the `config` or `raw_config` attributes.  
 
 ### Layout attributes  
-Similar to [element layout attributes][layout attributes ref], representing the entire widget.  
+Similar to [element layout attributes][layout attributes ref], representing the element's parent, either its container or the entire widget.  
 All attributes except width, height, iwidth and iheight are 0.  
 All element attributes are available.  
+Can also be globaly accessed using `widgets.parentattributes`.  
 
 ### State  
 Access this widget instance's [`state`][state ref].  

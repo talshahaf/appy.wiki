@@ -111,6 +111,10 @@ register_widget('collections2', create)
 > txt = child['txt']  
 > ```  
 
+> [!NOTE]  
+> Collection `children` can reference its parent [layout attributes][layout attributes ref] using [widget attributes][widget attributes ref].  
+
+
 > [!IMPORTANT]  
 > All attributes are saved only upon successful return from the current callback (without raising an exception).  
 > If you want to save data immediately, use [`state`][state ref].  
@@ -154,7 +158,9 @@ Available layout attributes are:
 * `hcenter` (horizontal)  
 * `center` (getting and setting as a pair: (horizontal, vertical))  
 
-The [`Widget`][widget class ref] class (`widget` callback parameter) also has layout attributes representing the entire widget.  
+#### Widget attributes  
+The [`Widget`][widget class ref] class (`widget` callback parameter) also has layout attributes representing the entire widget or the parent container if used by a collection child.  
+If no `widget` is available a global equivalent [parentattributes][parentattributes ref] can be used.  
 
 For example:  
 ```py  
@@ -465,5 +471,7 @@ Use [RelativeLayout][RelativeLayout ref] with background to create shape element
 [StackView ref]: Element-Types-and-Methods#stackview-extends-view  
 [ListView ref]: Element-Types-and-Methods#listview-extends-view  
 [layout attributes ref]: #position-and-size  
+[widget attributes ref]: #widget-attributes  
+[parentattributes ref]: Widgets-Module#layout-attributes  
 [methods ref]: Element-Types-and-Methods  
 [attribute functions ref]: #attribute-functions  
