@@ -156,15 +156,15 @@ register_widget('config_example', create, config=dict(text='hello world'))
 > Either trust the user to configure the widget correctly or validate the configuration values upon use.  
 
 
-[widget.state ref]: Widget-Module#state  
-[widget.locals ref]: Widget-Module#state  
-[widget.nonlocals ref]: Widget-Module#state  
-[widget.globals ref]: Widget-Module#state  
-[widget.local_token ref]: Widget-Module#state  
-[widget.nonlocal_token ref]: Widget-Module#state  
-[widget.global_token ref]: Widget-Module#state  
+[widget.state ref]: Widgets-Module#state  
+[widget.locals ref]: Widgets-Module#state  
+[widget.nonlocals ref]: Widgets-Module#state  
+[widget.globals ref]: Widgets-Module#state  
+[widget.local_token ref]: Widgets-Module#state  
+[widget.nonlocal_token ref]: Widgets-Module#state  
+[widget.global_token ref]: Widgets-Module#state  
 [register_widget ref]: Widget-Control#register_widget  
-[widget.config ref]: Widget-Module#configurations  
+[widget.config ref]: Widgets-Module#configurations  
 [configuration tab ref]: Main-App#configurations-tab  
 [bit payoff example ref]: Examples#bit-payoff  
 [shelve ref]: https://docs.python.org/3/library/shelve.html  

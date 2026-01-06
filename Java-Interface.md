@@ -398,5 +398,5 @@ See [user present example][user present example ref]
 [Null ref]: #null  
 [a.b.B class ref]: #java-class-abb  
 [__del__ ref]: Widget-Control#unloading  
-[widgets.java_context ref]: Widget-Module#java_context  
+[widgets.java_context ref]: Widgets-Module#java_context  
 [user present example ref]: Examples#user-present  

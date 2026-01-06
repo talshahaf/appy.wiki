@@ -114,20 +114,20 @@ For non-appy related stuff, such as unregistering a broadcast receiver, a global
 
 
 [callback ref]: Elements#callbacks  
-[Widget.invalidate ref]: Widget-Module#events  
+[Widget.invalidate ref]: Widgets-Module#events  
 [state ref]: State-and-Configuration#state  
 [configuration ref]: State-and-Configuration#configurations  
 [element ref]: Elements  
 [tag ref]: Elements#basic-attributes  
 [interface ref]: Java-Interface#interfaces  
-[Widget.post ref]: Widget-Module#events  
+[Widget.post ref]: Widgets-Module#events  
 [timer ref]: #timers  
 [post ref]: #post  
 [threading ref]: #threading  
 [user present example ref]: Examples#user-present  
-[set_interval ref]: Widget-Module#timers  
-[set_timeout ref]: Widget-Module#timers  
-[set_absolute_timer ref]: Widget-Module#timers  
+[set_interval ref]: Widgets-Module#timers  
+[set_timeout ref]: Widgets-Module#timers  
+[set_absolute_timer ref]: Widgets-Module#timers  
 [file tab ref]: Main-App#files-tab  
 [crash tab ref]: Main-App#crashes-tab  
 [configuration tab ref]: Main-App#configurations-tab  

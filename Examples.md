@@ -117,8 +117,8 @@ Counting user present intents.
 [collection attributes ref]: Elements#collection-attributes  
 [ListView ref]: Element-Types-and-Methods#listview-extends-view  
 [updating_list ref]: Templates#updating-list  
-[download_resource ref]: Widget-Module#download_resourceurl  
-[cache_dir ref]: Widget-Module#cache_dir  
+[download_resource ref]: Widgets-Module#download_resourceurl  
+[cache_dir ref]: Widgets-Module#cache_dir  
 [state ref]: State-and-Configuration#state  
 [configuration ref]: State-and-Configuration#configurations  
 [timer ref]: Widget-Control#timers  
@@ -126,9 +126,9 @@ Counting user present intents.
 [AdapterViewFlipper ref]: Element-Types-and-Methods#adapterviewflipper-extends-view  
 [Chronometer ref]: Element-Types-and-Methods#chronometer-extends-textview  
 [refresh_button ref]: Templates#refresh-button  
-[background ref]: Widget-Module#backgroundnamenone-colornone-drawablenone  
-[request_permissions ref]: Widget-Module#request_permissionspermissions-timeoutnone  
-[request_config_change ref]: Widget-Module#request_config_changeconfig-timeoutnone  
+[background ref]: Widgets-Module#backgroundnamenone-colornone-drawablenone  
+[request_permissions ref]: Widgets-Module#request_permissionspermissions-timeoutnone  
+[request_config_change ref]: Widgets-Module#request_config_changeconfig-timeoutnone  
 [async callbacks ref]: Elements#async-callbacks  
 [AttributeFunction ref]: Elements#attribute-functions  
 [var ref]: Elements#attribute-variables  
@@ -137,16 +137,16 @@ Counting user present intents.
 [java android ref]: Java-Interface#android  
 [__del__ ref]: Widget-Control#unloading  
 [post ref]: Widget-Control#post  
-[Widget.by_name ref]: Widget-Module#creating-widget-instances  
-[Widget.by_id ref]: Widget-Module#creating-widget-instances  
+[Widget.by_name ref]: Widgets-Module#creating-widget-instances  
+[Widget.by_id ref]: Widgets-Module#creating-widget-instances  
 [templates ref]: Templates  
 [java method ref]: Java-Interface#fields-and-methods  
 [on_config ref]: Widget-Control#on_config  
 [on_share ref]: Widget-Control#on_share  
-[file_uri ref]: Widget-Module#file_uripath  
-[show_dialog ref]: Widget-Module#show_dialogtitle-text-buttonsyes-no-edittexts-tupledialogedittext---dialogedittext--tuple-icon_resnone-timeoutnone  
-[simple_notification ref]: Widget-Module#simple_notificationtitle-content-channel_name-channel_description-iconnone-clicknone-notification_idnone-build_hooknone  
-[cancel_notification ref]: Widget-Module#cancel_notificationnotification_id  
+[file_uri ref]: Widgets-Module#file_uripath  
+[show_dialog ref]: Widgets-Module#show_dialogtitle-text-buttonsyes-no-edittexts-tupledialogedittext---dialogedittext--tuple-icon_resnone-timeoutnone  
+[simple_notification ref]: Widgets-Module#simple_notificationtitle-content-channel_name-channel_description-iconnone-clicknone-notification_idnone-build_hooknone  
+[cancel_notification ref]: Widgets-Module#cancel_notificationnotification_id  
 [pil ref]: https://pillow.readthedocs.io/en/stable/
 [matplotlib ref]: https://matplotlib.org/stable/users/index
 [crypto code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/crypto.py

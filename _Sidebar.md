@@ -10,6 +10,6 @@
 ### [[Elements]]
 ### [[Element Types and Methods]]
 ### [[State and Configuration]]
-### [[Widget Module]]
+### [[Widgets Module]]
 ### [[Apps]]
 ### [[Templates]]

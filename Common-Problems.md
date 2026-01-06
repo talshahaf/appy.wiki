@@ -49,7 +49,7 @@ Make sure to account for that, use [state tokens][state tokens ref], or manually
 [state tokens ref]: State-and-Configuration#state-tokens
 [state tab ref]: Main-App#state-tab
 [state writeback ref]: State-and-Configuration#%CD%8F-1
-[R androidR ref]: Widget-Module#%CD%8F
+[R androidR ref]: Widgets-Module#%CD%8F
 [setdefault warning ref]: State-and-Configuration#%CD%8F
 [inverted attributes ref]: Elements#%CD%8F
 [layout functions debug warning ref]: Elements#%CD%8F-1

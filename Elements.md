@@ -429,26 +429,26 @@ Use [RelativeLayout][RelativeLayout ref] with background to create shape element
     image.alpha = 50  
 ```  
   
-[elist ref]: Widget-Module#elist-class  
-[elist find_id ref]: Widget-Module#elist-class  
-[elist find_name ref]: Widget-Module#elist-class  
-[elist getitem ref]: Widget-Module#elist-class  
+[elist ref]: Widgets-Module#elist-class  
+[elist find_id ref]: Widgets-Module#elist-class  
+[elist find_name ref]: Widgets-Module#elist-class  
+[elist getitem ref]: Widgets-Module#elist-class  
 [callback ref]: #callbacks  
-[call_general_function ref]: Widget-Module#call_general_functionfunc-kwargs  
+[call_general_function ref]: Widgets-Module#call_general_functionfunc-kwargs  
 [async def ref]: https://docs.python.org/3/library/asyncio-task.html  
 [register_widget ref]: Widget-Control#register_widget  
 [timers ref]: Widget-Control#timers  
 [post ref]: Widget-Control#post  
-[call_general_function_no_async_run ref]: Widget-Module#call_general_function_no_async_runfunc-kwargs  
-[widget class ref]: Widget-Module#widget-class  
+[call_general_function_no_async_run ref]: Widgets-Module#call_general_function_no_async_runfunc-kwargs  
+[widget class ref]: Widgets-Module#widget-class  
 [layout attributes 1 example image]: layout_attributes1.png  
 [inverted attributes right marked image]: inverted_right_marked.png  
 [inverted attributes wrong image]: inverted_wrong.png  
 [layout attributes 2 example image]: layout_attributes2.png  
 [state ref]: State-and-Configuration#state  
 [bootstrap ref]: https://getbootstrap.com/docs/4.0/components/buttons/  
-[download_resource ref]: Widget-Module#download_resourceurl  
-[Widget.color ref]: Widget-Module#color-r0-g0-b0-a255  
+[download_resource ref]: Widgets-Module#download_resourceurl  
+[Widget.color ref]: Widgets-Module#color-r0-g0-b0-a255  
 [ImageView ref]: Element-Types-and-Methods#imageview-extends-view  
 [ImageButton ref]: Element-Types-and-Methods#imagebutton-extends-imageview  
 [TextView ref]: Element-Types-and-Methods#textview-extends-view  

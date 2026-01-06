@@ -63,9 +63,9 @@ View all crashes and stacktraces. You can also export them to a zip file.
 [error indicator]: error_indicator.png  
 [state ref]: State-and-Configuration#state  
 [timer ref]: Widget-Control#timers  
-[wipe_state ref]: Widget-Module#wipe_state  
+[wipe_state ref]: Widgets-Module#wipe_state  
 [examples ref]: Examples  
-[restart ref]: Widget-Module#restart  
+[restart ref]: Widgets-Module#restart  
 [configuration ref]: State-and-Configuration#configurations  
 [faulthandler ref]: https://docs.python.org/3/library/faulthandler.html  
 [create ref]:  Widget-Control#create  

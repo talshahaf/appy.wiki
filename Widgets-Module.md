@@ -1,4 +1,4 @@
-The appy.widget contains all widget related functions and methods  
+The appy.widgets contains all widget related functions and methods  
 
 ## Widget class  
 Every callback gets a `widget` object which contains methods for managing the widget instance.  

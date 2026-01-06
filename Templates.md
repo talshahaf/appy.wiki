@@ -98,9 +98,9 @@ All rows except for the last one contain the same number of elements.
 [reloading ref]: Widget-Control#update  
 [register_widget ref]: Widget-Control#register_widget  
 [refresh_button ref]: #refresh-button  
-[background ref]: Widget-Module#backgroundnamenone-colornone-drawablenone  
+[background ref]: Widgets-Module#backgroundnamenone-colornone-drawablenone  
 [reset_refresh_buttons_if_needed ref]: #reset_refresh_buttons_if_neededwidget-views  
-[elist ref]: Widget-Module#elist-class  
+[elist ref]: Widgets-Module#elist-class  
 [updating_text ref]: #updating-text  
 [collection children ref]: Elements#collection-attributes  
 [crypto example ref]: Examples#crypto  
@@ -109,7 +109,7 @@ All rows except for the last one contain the same number of elements.
 [Var ref]: Elements#attribute-variables
 [layout attributes ref]: Elements#position-and-size  
 [textview ref]: Element-Types-and-Methods#textview-extends-view  
-[show_dialog ref]: Widget-Module#show_dialog  
+[show_dialog ref]: Widgets-Module#show_dialog  
 [switch ref]: Element-Types-and-Methods#switch-extends-textview  
 [checkbox ref]: Element-Types-and-Methods#checkbox-extends-textview  
 [state ref]: State-and-Configuration#state  
