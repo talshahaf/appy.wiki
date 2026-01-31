@@ -134,6 +134,7 @@ def create(widget):
 When calling [`register_widget`][register_widget ref], a widget can declare configurations.  
 Configurations make the widget customizable by users without requiring them to modify the code.  
 Configurations values are read only and can only be changed in the [configurations tab][configuration tab ref].  
+Configurations are initially set for all widget instances but can be selectively overridden for every instance.  
 Configuration values can be edited in json format or in raw form (by using the `_nojson` suffix).  
 Use [`widget.config`][widget.config ref] to read configuration values (json loads is applied, `None` if failed to loads).  
 Use [`widget.raw_config`][widget.config ref] to read raw configuration values (str, no json loads is applied).  

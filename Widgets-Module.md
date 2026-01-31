@@ -108,13 +108,17 @@ This function blocks until the user reacts to all requests, but no more than `ti
 Check whether `permissions` are approved.  
 Returns a tuple: `(list of approved permissions, list of denied permissions)`.  
 
-#### `request_config_change(config, timeout=None)`  
-Display a config change popup for the supplied config key  
+#### `request_config_change(config, all_widgets=False, timeout=None)`  
+Display a config change popup for the supplied config key.  
+If `all_widgets` is `True`, the config popup will let the user to change the widget config for all instances (See [Configuration][configuration ref]).  
+If `all_widgets` is `False`, the config popup will be set to change the configuration of that specific widget by default but will still allow the user to change the configuration for all instances as well.  
 This function blocks until the user is done, but no more than `timeout` seconds (if given).  
 
-#### `start_config_activity()`  
-Go to the configuration screen of this widget.  
+#### `start_config_activity(all_widgets=False)`  
+Go to the configuration screen of this widget (See [Configuration][configuration ref]).  
 This lets the user quickly configure the behaviour of the widget.  
+If `all_widgets` is `True`, go to the configuration screen for all widgets.  
+If `all_widgets` is `False`, go to the configuration screen of this specific widget instance.  
 This function does not block.  
 
 <h4 id="show_dialog"></h4>  

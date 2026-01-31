@@ -29,6 +29,7 @@ Use the goto button to navigate to the examples folder and load python files fro
 
 ## Configurations tab  
 View and edit widgets [configurations][configuration ref].  
+Configurations are set for all widgets of the same type but can also be overridden for specific instances.  
 Configurations are encoded as json strings and are converted to python dicts.  
 
 ## Apps tab
