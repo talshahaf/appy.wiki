@@ -124,8 +124,8 @@
 [alignment(str)][alignment ref]  
 [autoTextSize(bool)][autotextsize ref]  
 [shadowPosition(str)][shadow ref]  
+[shadowColor(str)][shadow ref]  
 [shadowRadius(str)][shadow ref]  
-[shadowPosition(str)][shadow ref]  
 [compoundDrawables(int, int, int, int)](https://developer.android.com/reference/android/widget/TextView#setCompoundDrawablesWithIntrinsicBounds%28int,%20int,%20int,%20int%29)  
 [compoundDrawablesRelative(int, int, int, int)](https://developer.android.com/reference/android/widget/TextView#setCompoundDrawablesRelativeWithIntrinsicBounds%28int,%20int,%20int,%20int%29)  
 
