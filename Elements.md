@@ -398,16 +398,27 @@ Available styles:
 [![](styles.png)](styles.png)  
 
 ### Alignment  
-The `alignment` attribute controls the text alignment.  
-It affects only `TextView`, `Chronometer` and `TextClock`. Available alignments are:  
+The `alignment` attribute controls the text alignment (see [gravity][gravity ref]).  
+Available alignments are:  
 * `top`, `top_left`, `top_center`, `top_right`, `top_start`, `top_end`  
 * `left`, `start`, `right`, `end`  
 * `center`, `center_horizontal`, `center_vertical`, `center_left`, `center_start`, `center_right`, `center_end`  
 * `bottom`, `bottom_left`, `bottom_center`, `bottom_right`, `bottom_start`, `bottom_end`  
 
+### Auto Text Size  
+`autoTextSize(bool)` can be used to auto change the text size to fill its dimensions.  
+> [!IMPORTANT]  
+> In order to properly use this option both width and height must be properly defined explicitly or implicitly (using left+right/top+bottom respectively).  
+
 ### Tint and background  
-* tint(int) - 0xAARRGGBB (you can use [Widget.color][Widget.color ref])  
-* backgroundTint(int) - 0xAARRGGBB (you can use [widget.color][widget.color ref])  
+* `tint(int)` - 0xAARRGGBB (you can use [Widget.color][Widget.color ref])  
+* `backgroundTint(int)` - 0xAARRGGBB (you can use [widget.color][widget.color ref])  
+
+### Shadow  
+Adds a limited shadow effect to text (see [shadow][shadow ref]).  
+* `shadowPosition('center'|'left'|'right')`  
+* `shadowColor('black'|'white')`  
+* `shadowRadius('small'|'medium'|'large')`  
 
 Background can be any [saved image][download_resource ref] or resource.  
 For convenience, the following shapes are available:  
@@ -475,3 +486,5 @@ Use [RelativeLayout][RelativeLayout ref] with background to create shape element
 [parentattributes ref]: Widgets-Module#layout-attributes  
 [methods ref]: Element-Types-and-Methods  
 [attribute functions ref]: #attribute-functions  
+[gravity ref]: https://developer.android.com/reference/android/view/Gravity  
+[shadow ref]: https://developer.android.com/reference/android/widget/TextView#attr_android:shadowColor  

@@ -19,6 +19,9 @@ Restart the entire process. Same as calling [`restart`][restart ref]
 #### Reinstall Package  
 Restart and reinstall appy package.  
 
+#### Clear Cache Dir  
+Remove all files and directories from the widgets cache dir.  
+
 ## Files tab  
 Manage python files.  
 Each python file can be reloaded (re-reading the file) or unloaded.  
