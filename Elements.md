@@ -415,7 +415,7 @@ Available alignments are:
 * `backgroundTint(int)` - 0xAARRGGBB (you can use [widget.color][widget.color ref])  
 
 ### Shadow  
-Adds a limited shadow effect to text (see [shadow][shadow ref]).  
+Adds a limited shadow effect to text (see [shadow attributes][shadow ref]).  
 * `shadowPosition('center'|'left'|'right')`  
 * `shadowColor('black'|'white')`  
 * `shadowRadius('small'|'medium'|'large')`  

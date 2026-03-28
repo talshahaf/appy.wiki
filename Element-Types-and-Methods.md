@@ -122,6 +122,10 @@
 [selectAllOnFocus(bool)](https://developer.android.com/reference/android/widget/TextView#setSelectAllOnFocus%28boolean%29)  
 [cursorVisible(bool)](https://developer.android.com/reference/android/widget/TextView#setCursorVisible%28boolean%29)  
 [alignment(str)][alignment ref]  
+[autoTextSize(bool)][autotextsize ref]  
+[shadowPosition(str)][shadow ref]  
+[shadowRadius(str)][shadow ref]  
+[shadowPosition(str)][shadow ref]  
 [compoundDrawables(int, int, int, int)](https://developer.android.com/reference/android/widget/TextView#setCompoundDrawablesWithIntrinsicBounds%28int,%20int,%20int,%20int%29)  
 [compoundDrawablesRelative(int, int, int, int)](https://developer.android.com/reference/android/widget/TextView#setCompoundDrawablesRelativeWithIntrinsicBounds%28int,%20int,%20int,%20int%29)  
 
@@ -219,6 +223,8 @@ started(bool)
 [basic attributes ref]: Elements#basic-attributes  
 [style ref]: Elements#style  
 [alignment ref]: Elements#alignment  
+[autotextsize ref]: Elements#auto-text-size  
+[shadow ref]: Elements#shadow  
 [layout attributes ref]: Elements#position-and-size  
 [inverted layout attributes ref]: Elements#inverted-attributes  
 [tint ref]: Elements#tint-and-background  
