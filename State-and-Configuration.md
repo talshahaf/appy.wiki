@@ -172,7 +172,7 @@ Access via [`widget.global_config`][widget.config ref] and [`widget.raw_global_c
 [widget.global_token ref]: Widgets-Module#state  
 [register_widget ref]: Widget-Control#register_widget  
 [widget.config ref]: Widgets-Module#configurations  
-[widget.declare_global_config ref]: Widgets-Module#  
+[widget.declare_global_config ref]: Widgets-Module#declare_global_configkey-default_value-descriptionnone  
 [configuration tab ref]: Main-App#configurations-tab  
 [bit payoff example ref]: Examples#bit-payoff  
 [shelve ref]: https://docs.python.org/3/library/shelve.html  
