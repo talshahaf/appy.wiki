@@ -116,7 +116,7 @@ If `all_widgets` is `False`, the config popup will be set to change the configur
 This function blocks until the user is done, but no more than `timeout` seconds (if given).  
 
 #### `request_global_config_change(config, all_widgets=False, timeout=None)`  
-Same as above, but goes to the [global configuration][global configurations ref] instead.  
+Same as above, but displays the [global configuration][global configurations ref] popup instead.  
 Can be called as a static method as well, but doing so would automatically set `all_widgets=True`.  
 
 #### `declare_global_config(key, default_value, description=None)`  
