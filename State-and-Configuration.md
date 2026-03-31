@@ -152,6 +152,12 @@ register_widget('config_example', create, config=dict(text='hello world'))
 ...  
 ```  
 
+#### Global Configurations  
+Same as a the configurations above but visible to all widgets (and also customizable per widget instance).  
+This is useful for common settings like background color or language.  
+Declare a global configuration using [`widget.declare_global_config`][widget.declare_global_config ref]
+Access via [`widget.global_config`][widget.config ref] and [`widget.raw_global_config`][widget.config ref].  
+
 > [!WARNING]  
 > There is no type safety for configurations.  
 > Either trust the user to configure the widget correctly or validate the configuration values upon use.  
@@ -166,6 +172,7 @@ register_widget('config_example', create, config=dict(text='hello world'))
 [widget.global_token ref]: Widgets-Module#state  
 [register_widget ref]: Widget-Control#register_widget  
 [widget.config ref]: Widgets-Module#configurations  
+[widget.declare_global_config ref]: Widgets-Module#  
 [configuration tab ref]: Main-App#configurations-tab  
 [bit payoff example ref]: Examples#bit-payoff  
 [shelve ref]: https://docs.python.org/3/library/shelve.html  

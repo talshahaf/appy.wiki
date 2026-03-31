@@ -7,6 +7,7 @@ This is used for example, in [`interface`][interface ref] callbacks such as a Br
 
 ### Configurations  
 Access [configuration dict][configuration ref] using the `config` or `raw_config` attributes.  
+Access [global configuration dict][global configurations ref] using the `global_config` or `raw_global_config` attributes.  
 
 ### Layout attributes  
 Similar to [element layout attributes][layout attributes ref], representing the element's parent, either its container or the entire widget.  
@@ -114,6 +115,17 @@ If `all_widgets` is `True`, the config popup will let the user to change the wid
 If `all_widgets` is `False`, the config popup will be set to change the configuration of that specific widget by default but will still allow the user to change the configuration for all instances as well.  
 This function blocks until the user is done, but no more than `timeout` seconds (if given).  
 
+#### `request_global_config_change(config, all_widgets=False, timeout=None)`  
+Same as above, but goes to the [global configuration][global configurations ref] instead.  
+Can be called as a static method as well, but doing so would automatically set `all_widgets=True`.  
+
+#### `declare_global_config(key, default_value, description=None)`  
+Create a [global configuration][global configurations ref] entry.  
+If it already exists, it is updated.  
+
+#### `get_global_config_dict(widget_id, raw=False)`  
+Static version of the `global_config` and `raw_global_config` [attributes][configuration attributes ref].  
+
 #### `start_config_activity(all_widgets=False)`  
 Go to the configuration screen of this widget (See [Configuration][configuration ref]).  
 This lets the user quickly configure the behaviour of the widget.  
@@ -138,10 +150,11 @@ Shows a [Toast][Toast ref] message.
 #### `color(r=0, g=0, b=0, a=255)` or `color(name, a=255)`  
 Create a 32bit color: 0xAARRGGBB.  
 
-#### `background(name=None, color=None, drawable=None)`  
+#### `background(widget=None, name=None, color=None, drawable=None)`  
 Creates a background element ([RelativeLayout][RelativeLayout ref])  
 Available `drawable` values are: `'rounded_rect'` (default), `'rect'`, and `'oval'`.  
-The default color is (0, 0, 0, 100) (semitransparent black).  
+The default color is (0, 0, 0, 100) (semitransparent black) but can be changed via the `background_color` [global configurations][global configurations ref].  
+If widget is passed, `background` would have access to its `widget_id` which allows for setting individual background color per widget with [global configurations][global configurations ref].  
 
 > [!NOTE]  
 > The order in the element lists determines the z-index of the element.  
@@ -219,6 +232,8 @@ Iterate over all elements and their children.
 [user present example ref]: Examples#user-present  
 [interface ref]: Java-Interface#interfaces  
 [configuration ref]: State-and-Configuration#configurations  
+[configuration attributes ref]: #Configurations  
+[global configurations ref]: State-and-Configuration#global-configurations  
 [layout attributes ref]: Elements#position-and-size  
 [state ref]: State-and-Configuration#state  
 [timer ref]: Widget-Control#timers  
