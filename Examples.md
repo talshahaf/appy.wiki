@@ -33,6 +33,7 @@ Nobody ever mentions the weather.
 * Using [`AttributeFunction`][AttributeFunction ref].  
 * Using [`reset_refresh_buttons_if_needed`][reset_refresh_buttons_if_needed ref].  
 * Using [`on_config`][on_config ref].  
+* Using [`autoTextSize`][auto text size ref].  
 
 ## Countdown  
 [Code][countdown code ref]  
@@ -64,6 +65,7 @@ Display a list of stock information.
 * Using complicated [layout attributes][layout attributes ref] to make responsive layout.  
 * Using [attribute functions][AttributeFunction ref] and [Vars][var ref].  
 * Using [`grid_of`][grid_of ref].  
+* Using [text shadows][shadow attributes ref].  
 
 ## Sharing  
 [Code][sharing code ref]  
@@ -133,6 +135,8 @@ Counting user present intents.
 [AttributeFunction ref]: Elements#attribute-functions  
 [var ref]: Elements#attribute-variables  
 [grid_of ref]: Templates#auto-grid-placement  
+[shadow attributes ref]: Elements#shadow  
+[auto text size ref]: Elements#auto-text-size  
 [reset_refresh_buttons_if_needed ref]: Templates#reset_refresh_buttons_if_neededwidget-views  
 [java android ref]: Java-Interface#android  
 [__del__ ref]: Widget-Control#unloading  
