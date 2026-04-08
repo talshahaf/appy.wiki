@@ -4,6 +4,12 @@ Below is a list of common problems when using and developing with Appy:
 Widgets appear differently depending on your screen resolution and display setting.  
 The easiest way to solve this is to either make the widget larger or configure a different size factor for that widget in the [settings][settings ref] tab.  
 
+### Widget content on the edges is not visible / widget content does not take all of its available space  
+Sometimes there's a mismatch between the widget's size as reported by the widget provider and its actual size.  
+To solve that, adjust the width correction and the height correction settings in the [settings][settings ref] tab.  
+Use smaller values to make the widget smaller (useful in the first case).  
+Use larger values to make the widget bigger (useful in the second case).  
+
 ### Tracing back exceptions  
 Tracing exceptions can be hard as the runtime context switches back from java to python multiple times.  
 You can view the last unhandled exception for a loaded file in the [files tab][files tab ref].  
