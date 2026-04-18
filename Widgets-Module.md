@@ -51,6 +51,7 @@ See [timers][timer ref].
 * `size(self)` - Get the actual current widget instance size in pixels. Returns a tuple: `(width, height)`  
 * `widget_id` - `int` representing the current widget instance. Can be used to create a Widget instance.  
 * `R` and `androidR` - The `R` and `android.R` classes in android containing resources such as drawables.  
+* `set_last_error(error: str | BaseException)` - Set the last error message for this widget, useful if you want to report an error but can still continue.  
 #### ͏
 > [!TIP]  
 > It is advised to use this method instead of accessing the java classes directly with `java.clazz.appy.R.drawable()` or `java.clazz.android.R.drawable().`  
