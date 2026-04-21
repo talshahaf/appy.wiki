@@ -134,6 +134,10 @@ If `all_widgets` is `True`, go to the configuration screen for all widgets.
 If `all_widgets` is `False`, go to the configuration screen of this specific widget instance.  
 This function does not block.  
 
+#### `start_global_config_activity(all_widgets=False)`  
+Same as above, but displays the [global configuration][global configurations ref] configuration screen instead.  
+Can be called as a static method as well, but doing so would automatically set `all_widgets=True`.  
+
 <h4 id="show_dialog"></h4>  
 
 #### `show_dialog(title, text, buttons=('Yes', 'No'), edittexts: tuple[DialogEditText, ...] | DialogEditText = tuple(), icon_res=None, timeout=None)`  
