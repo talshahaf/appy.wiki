@@ -149,6 +149,13 @@ This function returns either `button_index` or `(button_index, texts...)`
 `texts` are the values of the editable text boxes.  
 This function block until the user reacts to the dialog, but no more than `timeout` seconds (if given).  
 
+#### `show_option_dialog(title, options: tuple[str | tuple[str, str], ...], timeout=None)`  
+Show an option dialog to the user.  
+If an options element is a single `str`, it is the text to display as that option.  
+If an options element is a pair, the first `str` is the text to display. If the user picks this option, a confirmation dialog will appear with the second `str` as its text.  
+Returns the index of the chosen option or `-1` if the dialog was canceled.  
+This function block until the user reacts to the dialog, but no more than `timeout` seconds (if given).  
+
 #### `toast(text, long=False)`  
 Shows a [Toast][Toast ref] message.  
 
