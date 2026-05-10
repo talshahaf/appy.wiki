@@ -15,8 +15,9 @@ All attributes except width and height are 0.
 All element attributes are available.  
 Can also be globaly accessed using `widgets.parentattributes`.  
 
-#### Whole attribute  
-In order to access the entire widget's dimensions while inside a container, use `whole` (or globally: `widgets.wholewidgetattributes`).  
+#### Whole attributes  
+In order to access the entire widget's dimensions while inside a container, use `whole`  
+(or globally: `widgets.wholewidgetattributes`).  
 ```py  
 from appy.widgets import TextView, ListView, register_widget  
 def create(widget):  
