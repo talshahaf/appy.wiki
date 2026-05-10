@@ -11,9 +11,21 @@ Access [global configuration dict][global configurations ref] using the `global_
 
 ### Layout attributes  
 Similar to [element layout attributes][layout attributes ref], representing the element's parent, either its container or the entire widget.  
-All attributes except width, height, iwidth and iheight are 0.  
+All attributes except width and height are 0.  
 All element attributes are available.  
 Can also be globaly accessed using `widgets.parentattributes`.  
+
+#### Whole attribute  
+In order to access the entire widget's dimensions while inside a container, use `whole` (or globally: `widgets.wholewidgetattributes`).  
+```py  
+from appy.widgets import TextView, ListView, register_widget  
+def create(widget):  
+    return [ListView(top=10, left=10, bottom=10, right=10,  
+                     #                                                  Child width would be the same as the ListView container  
+                     #                                                                      Child height would always be a fifth of the whole widget  
+                     children=[TextView(text=str(i), autoTextSize=True, width=widget.width, height=widget.whole.height / 5) for i in range(10)])]  
+register_widget('whole example', create)  
+```
 
 ### State  
 Access this widget instance's [`state`][state ref].  

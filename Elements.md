@@ -29,6 +29,7 @@ All elements have these basic attributes:
 * `tag` - general purpose `AttrDict`. Must be picklable.  
 * `type` - (read-only) the element's type as a string.  
 * `click` - set [callback (callable or tuple)][callback ref] accepting `(widget, views, view)` to be called when the element is clicked.  
+* `update(**kwargs)` - set multiple attributes at the same time.  
 
 And [layout attributes][layout attributes ref]  
 
