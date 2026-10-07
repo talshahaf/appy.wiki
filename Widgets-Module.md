@@ -67,7 +67,7 @@ See [timers][timer ref].
 * `set_last_error(error: str | BaseException)` - Set the last error message for this widget, useful if you want to report an error but can still continue.  
 * `set_file_error(error: str | BaseException)` - Similar to `set_last_error` but the error will be associated with the entire python file instead of this specific widget instance.  
 * `set_settings_action_text(text)` - Set the custom action display text for this widget's configure dialog. See also [`on_settings_action`][on_settings_action ref].  
-* `views_snapshot()` - Gets a read-only element list snaphot similar to the `views` argument in [widget callbacks][register_widget ref]. Useful in contexts where the `views` argument is unavailable (such as accessing it from another widget instance).  
+* `views_snapshot()` - Gets a read-only element list snaphot similar to the `views` argument in [widget callbacks][register_widget common arguments ref]. Useful in contexts where the `views` argument is unavailable (such as accessing it from another widget instance).  
 * `description` - Read-only, a line describing this specific widget instance displayed in Appy's widget select menus. Can be used to manually implement a widget selection dialog.  
 * `title` - Get or set this widget's app title. (See [on_app callback][on_app callback ref]).  
 
@@ -304,3 +304,4 @@ Iterate over all elements and their children.
 [asyncio run ref]: https://docs.python.org/3/library/asyncio-runner.html#asyncio.run  
 [on_settings_action ref]: Widget-Control#on_settings_action  
 [on_app callback ref]: Widget-Control#on_app  
+[register_widget common arguments ref]: Widget-Control#Common-Arguments  

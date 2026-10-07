@@ -6,7 +6,7 @@ A button element that handles updating information.
 When clicked, it fires an operation and becomes invisible until the operation is done.  
 Also supports scheduling future updates using a [timeout timer][timer ref] or an [interval timer][timer ref].  
 If `initial_refresh`, update will also occur when the button is created. `widget` argument must be supplied if `initial_refresh` is on.  
-`**button_attributes` are passed directly to the underlying `Button`.  
+`**button_attributes` are passed directly to the underlying [Button][button ref].  
 
 #### refresh_button_update_func(widget, views)  
 Makes all refresh buttons with errors visible.  
@@ -64,7 +64,7 @@ An alternative to [`register_widget`][register_widget ref] for creating a single
 * `adapter` is a function `(widget, textview_element, value)` used to transform the return value of `on_refresh` to the text displayed. If the operation failed, `adapter` will not be called. The `adapter` function can also change the text's style depending on the value (See [bit payoff example][bit payoff example ref]).  
 * `initial_value` - If supplied, `adapter` will be called with `initial_value` when creating the widget. This is useless if `initial_refresh` is enabled.  
 * `last_update` - If this is enabled, an additional text element will be added displaying the last successful refresh datetime.  
-* `direction` - Can be either `'left'` or `'right'`. Determines where the refresh button is placed.  
+* `direction` - Can be either `'left'` or `'right'`. Determines where the [refresh button][refresh_button ref] is placed.  
 * `create_hook` - Called after setting up the ui to allow for ui customization (See [crypto example][crypto example ref]).  
 * `update_hook` - Called after refreshing the text (on_refresh + adapter) to allow for ui customization.  
 * `config_change_hook` - Called when the widget's configuration is changed (same as the `on_config` argument to [`register_widget`][register_widget ref]). Unless this function returns `True`, configuration change also triggers a refresh.  
@@ -113,6 +113,7 @@ All rows except for the last one contain the same number of elements.
 [Var ref]: Elements#attribute-variables
 [layout attributes ref]: Elements#position-and-size  
 [textview ref]: Element-Types-and-Methods#textview-extends-view  
+[button ref]: Element-Types-and-Methods#button-extends-textview 
 [show_dialog ref]: Widgets-Module#show_dialog  
 [switch ref]: Element-Types-and-Methods#switch-extends-textview  
 [checkbox ref]: Element-Types-and-Methods#checkbox-extends-textview  

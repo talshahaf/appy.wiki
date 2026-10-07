@@ -2,9 +2,10 @@
 ### `register_widget(name, create, update=None, config=None, config_description=None, on_config=None, on_share=None, on_app=None, on_settings_action=None, debug=False)`  
 Declare a new widget. Once this is called, the widget will appear in the widget menu.  
 
+#### Common Arguments  
 Most of the arguments to this function are [callbacks][callback ref] that are supplied with some common arguments:
 * [`widget`][widget class ref] - Used to control widget behaviour.  
-* `views` - [`elist`][elist class ref], contains all the [elements][element ref] displayed in this widget. Supports inserting modifying and removing elements.  
+* `views` - [`elist`][elist class ref], contains all the [elements][element ref] displayed in this widget. Supports inserting modifying and removing elements. Changes will be applied after the callback returns (See [Post][post ref]).  
 
 #### `create`  
 [Callback][callback ref] `(widget, is_app)` when the widget is chosen, expected to return a list of elements to be displayed.  
@@ -142,6 +143,6 @@ For non-appy related stuff, such as unregistering a broadcast receiver, a global
 [configuration tab ref]: Main-App#configurations-tab  
 [manage widgets ref]: Main-App#manage-widgets  
 [apps ref]: Apps  
-[set_settings_action_text]: Widgets-Module#set_settings_action_text  
+[set_settings_action_text ref]: Widgets-Module#set_settings_action_text  
 [widget class ref]: Widgets-Module#Widget-class  
 [elist class ref]: Widgets-Module#elist-class  
