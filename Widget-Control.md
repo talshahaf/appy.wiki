@@ -143,6 +143,6 @@ For non-appy related stuff, such as unregistering a broadcast receiver, a global
 [configuration tab ref]: Main-App#configurations-tab  
 [manage widgets ref]: Main-App#manage-widgets  
 [apps ref]: Apps  
-[set_settings_action_text ref]: Widgets-Module#set_settings_action_text  
+[set_settings_action_text ref]: Widgets-Module#misc  
 [widget class ref]: Widgets-Module#Widget-class  
 [elist class ref]: Widgets-Module#elist-class  

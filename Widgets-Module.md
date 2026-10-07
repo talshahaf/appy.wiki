@@ -304,4 +304,4 @@ Iterate over all elements and their children.
 [asyncio run ref]: https://docs.python.org/3/library/asyncio-runner.html#asyncio.run  
 [on_settings_action ref]: Widget-Control#on_settings_action  
 [on_app callback ref]: Widget-Control#on_app  
-[register_widget common arguments ref]: Widget-Control#Common-Arguments  
+[register_widget common arguments ref]: Widget-Control#common-arguments  
