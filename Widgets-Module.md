@@ -65,6 +65,12 @@ See [timers][timer ref].
 * `widget_id` - `int` representing the current widget instance. Can be used to create a Widget instance.  
 * `R` and `androidR` - The `R` and `android.R` classes in android containing resources such as drawables.  
 * `set_last_error(error: str | BaseException)` - Set the last error message for this widget, useful if you want to report an error but can still continue.  
+* `set_file_error(error: str | BaseException)` - Similar to `set_last_error` but the error will be associated with the entire python file instead of this specific widget instance.  
+* `set_settings_action_text(text)` - Set the custom action display text for this widget's configure dialog. See also [`on_settings_action`][on_settings_action ref].  
+* `views_snapshot()` - Gets a read-only element list snaphot similar to the `views` argument in [widget callbacks][register_widget ref]. Useful in contexts where the `views` argument is unavailable (such as accessing it from another widget instance).  
+* `description` - Read-only, a line describing this specific widget instance displayed in Appy's widget select menus. Can be used to manually implement a widget selection dialog.  
+* `title` - Get or set this widget's app title. (See [on_app callback][on_app callback ref]).  
+
 #### ͏
 > [!TIP]  
 > It is advised to use this method instead of accessing the java classes directly with `java.clazz.appy.R.drawable()` or `java.clazz.android.R.drawable().`  
@@ -169,11 +175,16 @@ If an options element is a pair, the first `str` is the text to display. If the 
 Returns the index of the chosen option or `-1` if the dialog was canceled.  
 This function block until the user reacts to the dialog, but no more than `timeout` seconds (if given).  
 
+#### `show_confirmation(title, text, icon_res=None, timeout=None)`  
+Helper function to show a confirmation dialog to the user.  
+`icon_res` and `timeout` are the same as in `show_dialog`.  
+
 #### `toast(text, long=False)`  
 Shows a [Toast][Toast ref] message.  
 
 #### `color(r=0, g=0, b=0, a=255)` or `color(name, a=255)`  
 Create a 32bit color: 0xAARRGGBB.  
+`name` can be any `str` that represents a color (hex or color name).  
 
 #### `background(widget=None, name=None, color=None, drawable=None)`  
 Creates a background element ([RelativeLayout][RelativeLayout ref])  
@@ -239,16 +250,27 @@ Clear all [state][state ref].
 List of elements.  
 A list with additional element finding functions:  
 
-#### `find_id(self, id)`  
-Find element by it's unique [`id`][basic attributes ref].  
+#### `find_all(name=None, id=None)`  
+Searches recursively for elements that match `name` or `id` (only one may be supplied).  
+Returns a list of all matches or `[]` if none found.  
 
-#### `find_name(self, name)`  
-Find elements by their [`name` attribute][basic attributes ref].  
-Returns a list of results.  
+#### `find(name=None, id=None)`  
+Searches recursively for elements that match `name` or `id` (only one may be supplied).  
+Returns the first such match or `None` if none found.  
 
-#### `__getitem__(self, index_or_name)`  
-If `int`, get element (or an `elist`) by index.  
-If `str`, find elements using `find_name(self, name)`.  
+#### `get(name=None, id=None)`  
+Searches recursively for elements that match `name` or `id` (only one may be supplied).  
+Returns the first such match or raises KeyError if none found.  
+
+#### `__getitem__(self, item)`  
+If `slice`, get elements by slice.  
+If `int`, get element by id or by index if id is not found.  
+If `str`, get element by name (first occurrence).  
+
+#### `__delitem__(self, item)`
+If `slice`, deletes elements by slice.  
+If `int`, delete elements by id or by index if id is not found.  
+If `str`, deletes all elements by name (non recursively).  
 
 #### `all(self)`  
 Iterate over all elements and their children.  
@@ -280,3 +302,5 @@ Iterate over all elements and their children.
 [apps ref]: Apps  
 [permissions ref]: https://developer.android.com/reference/android/Manifest.permission  
 [asyncio run ref]: https://docs.python.org/3/library/asyncio-runner.html#asyncio.run  
+[on_settings_action ref]: Widget-Control#on_settings_action  
+[on_app callback ref]: Widget-Control#on_app  

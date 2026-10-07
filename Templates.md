@@ -1,11 +1,12 @@
 The `template` module provides commonly used widget components.  
 
 ## Refresh Button  
-#### `RefreshButton(on_click, name=None, initial_refresh=True, widget=None, timeout=None, interval=None)`  
+#### `RefreshButton(click, name=None, size=None, initial_refresh=None, widget=None, timeout=None, interval=None, **button_attributes)`  
 A button element that handles updating information.  
 When clicked, it fires an operation and becomes invisible until the operation is done.  
 Also supports scheduling future updates using a [timeout timer][timer ref] or an [interval timer][timer ref].  
 If `initial_refresh`, update will also occur when the button is created. `widget` argument must be supplied if `initial_refresh` is on.  
+`**button_attributes` are passed directly to the underlying `Button`.  
 
 #### refresh_button_update_func(widget, views)  
 Makes all refresh buttons with errors visible.  
@@ -54,20 +55,23 @@ Each element can either be a key (chr) or a dict specifying:
 A default lower-case qwerty layout.  
 
 ## Updating text  
-#### `updating_text(name, initial_value=None, on_refresh=None, background=True, adapter=None, initial_refresh=None, timeout=None, interval=None, last_update=True, config=None, config_description=None, create_hook=None, update_hook=None, debug=None)`  
+#### `updating_text(name, initial_value=None, on_refresh=None, background=True, adapter=None, initial_refresh=None, timeout=None, interval=None, last_update=True, direction='left', config=None, config_description=None, create_hook=None, update_hook=None, config_change_hook=None, on_share=None, on_app=None, settings_action_hook=None, debug=None)`  
 An alternative to [`register_widget`][register_widget ref] for creating a single text with refresh button displaying information (See [bit payoff example][bit payoff example ref])  
-* `name`, `config`, `config_description` are passed directly to [`register_widget`][register_widget ref].  
+* `name`, `config`, `config_description`, `on_share`, `on_app` are passed directly to [`register_widget`][register_widget ref].  
 * `background` can be a `bool` or a `dict`, a `bool` means whether a background is added and a `dict` will be passed as parameters to [`background()`][background ref].  
 * `initial_refresh`, `timeout`, `interval` are passed to [`refresh_button`][refresh_button ref].  
 * `on_refresh` is the operation to perform when refresh is clicked. Return `None` to indicate failure. Any other return value will be passed to `adapter`.  
 * `adapter` is a function `(widget, textview_element, value)` used to transform the return value of `on_refresh` to the text displayed. If the operation failed, `adapter` will not be called. The `adapter` function can also change the text's style depending on the value (See [bit payoff example][bit payoff example ref]).  
 * `initial_value` - If supplied, `adapter` will be called with `initial_value` when creating the widget. This is useless if `initial_refresh` is enabled.  
 * `last_update` - If this is enabled, an additional text element will be added displaying the last successful refresh datetime.  
+* `direction` - Can be either `'left'` or `'right'`. Determines where the refresh button is placed.  
 * `create_hook` - Called after setting up the ui to allow for ui customization (See [crypto example][crypto example ref]).  
 * `update_hook` - Called after refreshing the text (on_refresh + adapter) to allow for ui customization.  
+* `config_change_hook` - Called when the widget's configuration is changed (same as the `on_config` argument to [`register_widget`][register_widget ref]). Unless this function returns `True`, configuration change also triggers a refresh.  
+* `settings_action_hook` - Called when the widget's custom action is selected from it's config menu (same as the `on_settings_action` argument to [`register_widget`][register_widget ref]). Unless this function returns `True`, the custom action also triggers a refresh.  
 
 ## Updating list  
-#### `updating_list(name, initial_values=None, on_refresh=None, background=True, adapter=None, initial_refresh=None, timeout=None, interval=None, last_update=True, config=None, config_description=None, create_hook=None, update_hook=None, debug=None)`  
+#### `updating_list(name, initial_values=None, on_refresh=None, background=True, adapter=None, initial_refresh=None, timeout=None, interval=None, last_update=True, direction='right', config=None, config_description=None, create_hook=None, update_hook=None, config_change_hook=None, on_share=None, on_app=None, settings_action_hook=None, debug=None)`  
 An alternative to [`register_widget`][register_widget ref] for creating a refreshable list of values (See [crypto example][crypto example ref]).  
 Same as [`updating_text`][updating_text ref] except:  
 * `initial_values` (instead of `initial_value`) is a list of values.  

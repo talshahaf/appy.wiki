@@ -362,6 +362,10 @@ new.java.lang.Thread(MyRunnable()).start()
 > [!NOTE]  
 > All methods implementing the interface's methods must be decorated with `@override`.  
 
+> [!NOTE]  
+> In order to make the garbage collection of interfaces work, constructing an interface returns a wrapper object rather than the actual class defined.  
+> The wrapper object forwards all accesses to the underlying class. It can also be directly accessed using `.__pythonobj__`.  
+
 ## Android  
 Many android methods require a valid Context instance. the [`widgets.java_context`][widgets.java_context ref] method will retrieve the appy Service (which is a valid android `Context`).  
 

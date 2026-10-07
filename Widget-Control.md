@@ -1,6 +1,10 @@
 ## register_widget  
-### `register_widget(name, create, update=None, config=None, config_description=None, on_config=None, on_share=None, on_app=None, debug=False)`  
+### `register_widget(name, create, update=None, config=None, config_description=None, on_config=None, on_share=None, on_app=None, on_settings_action=None, debug=False)`  
 Declare a new widget. Once this is called, the widget will appear in the widget menu.  
+
+Most of the arguments to this function are [callbacks][callback ref] that are supplied with some common arguments:
+* [`widget`][widget class ref] - Used to control widget behaviour.  
+* `views` - [`elist`][elist class ref], contains all the [elements][element ref] displayed in this widget. Supports inserting modifying and removing elements.  
 
 #### `create`  
 [Callback][callback ref] `(widget, is_app)` when the widget is chosen, expected to return a list of elements to be displayed.  
@@ -37,6 +41,11 @@ This callback can optionally return the app title and the app icons to use:
 Currently supported selectors are either `menu` for the app grid icon and `shortcut` for homescreen shortcuts.  
 
 The returned value can be either: `None`, `title`, `icon/icons`, a pair: `(title, icon/icons)` or `dict(title=title, icon(s)=icon(s))`.  
+
+#### `on_settings_action`  
+[Callback][callback ref] `(widget, views)` when the custom action button in the widget configure menu is clicked.  
+Custom action is used to implement a user action without specifically adding a button and crowding the widget's UI.  
+The custom action display text can be set using [`widget.set_settings_action_text`][set_settings_action_text ref].  
 
 > [!IMPORTANT]  
 > Reloading a python file will not call any callbacks and reloading the widget instance (after an error) will only call update.  
@@ -133,3 +142,6 @@ For non-appy related stuff, such as unregistering a broadcast receiver, a global
 [configuration tab ref]: Main-App#configurations-tab  
 [manage widgets ref]: Main-App#manage-widgets  
 [apps ref]: Apps  
+[set_settings_action_text]: Widgets-Module#set_settings_action_text  
+[widget class ref]: Widgets-Module#Widget-class  
+[elist class ref]: Widgets-Module#elist-class  

@@ -58,6 +58,8 @@ View all crashes and stacktraces. You can also export them to a zip file.
 * Size factor. Used to correct wrong sized widgets, can be configured globaly or for specific widgets.  
 * Width and height corrections. Used to correct wrong widget measurements reported by the widget provider, can be configured globaly or for specific widgets.  
 * Auto reload python files.  
+* Debug bounding boxes. Add bounding boxes to all elements of all widgets, used to debug element placements and sizes.  
+* Disable or enable [GIL][gil ref] in python (GIL disabled by default).  
 * Preferred script directory. Click to copy to clipboard.  
 * Appy python version.  
 
@@ -74,3 +76,4 @@ View all crashes and stacktraces. You can also export them to a zip file.
 [faulthandler ref]: https://docs.python.org/3/library/faulthandler.html  
 [create ref]:  Widget-Control#create  
 [apps ref]: Apps  
+[gil ref]: https://docs.python.org/3/c-api/threads.html  
