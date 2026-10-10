@@ -17,10 +17,13 @@ This is meant to be called in the widget's [update callback][update callback ref
 > If an error occurs during the update operation, the refresh button will not become visible after [reloading][reloading ref] unless `refresh_button_update_func` is called.  
 
 ## Editable  
-#### `Editable(title='', hint='', options=None, dialog_format_hook=None, result_format_hook=None, **kwargs)`  
+#### `Editable(title='', hint='', options=list[str] | None = None, emptytext='_', dialog_format_hook=None, result_format_hook=None, state_name=None, widget=None, presets: list[EditablePreset] | None = None, **kwargs)`  
 A [TextView][textview ref] element that opens a dialog on click that enables editing its text.  
 `title` and `hint` are the same as in [`show_dialog`][show_dialog ref].  
-If `options` is set to `list[str]`, the dialog only allows choosing from these options.  
+If `options` is set, the dialog only allows choosing from these options.  
+Since an empty element is impossible to click on, use `emptytext` to specify what should be displayed when the user inputs an empty value. `emptytext` should be a value that is not a valid input as it is considered to be `''`.  
+If `state_name` is supplied a [state][state ref] variable is automatically updated, similar to `AutoSwitch` and `AutoCheckBox` below. Note that `widget` also must be supplied if `state_name` is used.  
+If `presets` is set, more buttons will appear in the dialog for selecting preset values. `EditablePreset.preset_cb` will be called when the preset is selected and is expected to return the preset value.  
 `**kwargs` can contain any keyword argument that can be passed to [TextView][textview ref].  
 
 #### `dialog_format_hook(text, widget)`  

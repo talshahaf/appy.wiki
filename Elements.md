@@ -407,7 +407,7 @@ Available alignments are:
 * `bottom`, `bottom_left`, `bottom_center`, `bottom_right`, `bottom_start`, `bottom_end`  
 
 ### Auto Text Size  
-`autoTextSize(bool)` can be used to auto change the text size to fill its dimensions.  
+`autoTextSize=True` or `textSize='auto'` can be used to auto change the text size to fill its dimensions.  
 > [!IMPORTANT]  
 > In order to properly use this option both width and height must be properly defined explicitly or implicitly (using left+right/top+bottom respectively).  
 

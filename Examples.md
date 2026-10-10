@@ -25,6 +25,8 @@ A simple RSS viewer.
 * Using a [collection][collection attributes ref] ([`AdapterViewFlipper`][AdapterViewFlipper ref]).  
 * Using [`refresh_button`][refresh_button ref].  
 * Displaying an image from url (See [`download_resource`][download_resource ref]).  
+* Using [`on_settings_action` callback][on_settings_action ref].  
+* Using [`set_settings_action_text`][set_settings_action_text ref].  
 
 ## Weather  
 [Code][weather code ref]  
@@ -33,7 +35,7 @@ Nobody ever mentions the weather.
 * Using [`AttributeFunction`][AttributeFunction ref].  
 * Using [`reset_refresh_buttons_if_needed`][reset_refresh_buttons_if_needed ref].  
 * Using [`on_config`][on_config ref].  
-* Using [`autoTextSize`][auto text size ref].  
+* Using [`textSize='auto'`][auto text size ref].  
 
 ## Countdown  
 [Code][countdown code ref]  
@@ -151,6 +153,8 @@ Counting user present intents.
 [show_dialog ref]: Widgets-Module#show_dialogtitle-text-buttonsyes-no-edittexts-tupledialogedittext---dialogedittext--tuple-icon_resnone-timeoutnone  
 [simple_notification ref]: Widgets-Module#simple_notificationtitle-content-channel_name-channel_description-iconnone-clicknone-notification_idnone-build_hooknone  
 [cancel_notification ref]: Widgets-Module#cancel_notificationnotification_id  
+[set_settings_action_text ref]: Widgets-Module#misc  
+[on_settings_action ref]: Widget-Control#on_settings_action  
 [pil ref]: https://pillow.readthedocs.io/en/stable/
 [matplotlib ref]: https://matplotlib.org/stable/users/index
 [crypto code ref]: https://github.com/talshahaf/appy/blob/master/app/src/main/python/examples/crypto.py
