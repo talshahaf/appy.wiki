@@ -5,7 +5,7 @@ Declare a new widget. Once this is called, the widget will appear in the widget 
 #### Common Arguments  
 Most of the arguments to this function are [callbacks][callback ref] that are supplied with some common arguments:
 * [`widget`][widget class ref] - Used to control widget behaviour.  
-* `views` - [`elist`][elist class ref], contains all the [elements][element ref] displayed in this widget. Supports inserting modifying and removing elements. Changes will be applied after the callback returns (See [Post][post ref]).  
+* `views` - [`elist`][elist class ref], contains all the [elements][element ref] displayed in this widget. Supports inserting, modifying and removing elements. Changes will be applied after the callback returns (See [Post][post ref]).  
 
 #### `create`  
 [Callback][callback ref] `(widget, is_app)` when the widget is chosen, expected to return a list of elements to be displayed.  
@@ -38,7 +38,7 @@ Android allows sharing of `text` and/or multiple files (`data` as `dict(file_uri
 [Callback][callback ref] `(widget)` when a widget is created as an [app][apps ref].  
 This callback can optionally return the app title and the app icons to use:  
 `title` should be `str`.  
-`icons` should be a single `bytes` or a `PIL.Image` object, or a `dict` with keys as selectors specifing when to use which icon.  
+`icons` should be a single `bytes` or a `PIL.Image` object, or a `dict` with keys as selectors specifying when to use which icon.  
 Currently supported selectors are either `menu` for the app grid icon and `shortcut` for homescreen shortcuts.  
 
 The returned value can be either: `None`, `title`, `icon/icons`, a pair: `(title, icon/icons)` or `dict(title=title, icon(s)=icon(s))`.  
@@ -56,7 +56,7 @@ The custom action display text can be set using [`widget.set_settings_action_tex
 #### `debug`  
 `True|False` when `True`, the widget is created with a little red dot on the top right corner, clicking it would cause the widget's `create` method to be called again.  
 
-## Persistency  
+## Persistence  
 Because Android services can be killed and restarted anytime, everything must be saved to disk and therefore be serializable.  
 This includes [state][state ref], [callbacks][callback ref], [configurations][configuration ref] and [elements][element ref] (and all of their attributes, such as [tag][tag ref]).  
 Serialization is done using `pickle`. Specifically, there is no serialization of lambda-functions. See [callbacks][callback ref].  
@@ -64,14 +64,14 @@ Serialization is done using `pickle`. Specifically, there is no serialization of
 ## Threading  
 All widget callbacks are called from worker threads and only one widget instance's callback will run at any given moment.  
 However, [java interfaces][interface ref] can be called from any thread, (depends on the caller).  
-For thread communication between interfaces and the widget's ui, use [`Widget.post()`][Widget.post ref] or [`Widget.invalidate()`][Widget.invalidate ref].  
+For thread communication between interfaces and the widget's UI, use [`Widget.post()`][Widget.post ref] or [`Widget.invalidate()`][Widget.invalidate ref].  
 See [user present example][user present example ref].  
 
 ## Post  
 [`Widget.post()`][Widget.post ref] is used to schedule a call to a callback, which will be called after the current callback has exited.  
-This is useful in some cases, because ui updates occur only when callbacks exit.  
-For example, when making a button that changes it's visibility and requesting a url.  
-This is because the url operation blocks, and updating the ui requires returning from the callback:  
+This is useful in some cases, because UI updates occur only when callbacks exit.  
+For example, when making a button that changes its visibility and requesting a url.  
+This is because the url operation blocks, and updating the UI requires returning from the callback:  
 
 ```py  
 ...  
@@ -105,20 +105,20 @@ Timers are set using [`set_interval`][set_interval ref], [`set_timeout`][set_tim
 
 ### Errors  
 When an exception is raised, the widget instance will display an error widget which allows reloading (calling update).  
-The last exception from each widget type can be viewed in the [File tab][file tab ref].  
+The last exception from each widget type can be viewed in the [Files tab][files tab ref].  
 
 > [!IMPORTANT]  
-> Not all exceptions can be associated to a specific widget and therefore will not be displayed there.  
+> Not all exceptions can be associated with a specific widget and therefore will not be displayed there.  
 > The logcat tab should be used in those cases.  
 
-Appy process crashes can be viewed in the [crash tab][crash tab ref].  
+Appy process crashes can be viewed in the [crashes tab][crashes tab ref].  
 
 ### Unloading  
 When a python file is unloaded, all Appy related ([state][state ref], [timers][timer ref], [posts][post ref]) are cleaned up.  
 For non-appy related stuff, such as unregistering a broadcast receiver, a global `__del__` function can be defined. (See [user present example][user present example ref])  
 
 > [!CAUTION]  
-> `__del__` should not be used to cleanup python objects  
+> `__del__` should not be used to clean up python objects  
 > `__del__` should not block  
 > `__del__` should not raise exceptions  
 
@@ -138,11 +138,11 @@ For non-appy related stuff, such as unregistering a broadcast receiver, a global
 [set_interval ref]: Widgets-Module#timers  
 [set_timeout ref]: Widgets-Module#timers  
 [set_absolute_timer ref]: Widgets-Module#timers  
-[file tab ref]: Main-App#files-tab  
-[crash tab ref]: Main-App#crashes-tab  
+[files tab ref]: Main-App#files-tab  
+[crashes tab ref]: Main-App#crashes-tab  
 [configuration tab ref]: Main-App#configurations-tab  
 [manage widgets ref]: Main-App#manage-widgets  
 [apps ref]: Apps  
 [set_settings_action_text ref]: Widgets-Module#misc  
-[widget class ref]: Widgets-Module#Widget-class  
+[widget class ref]: Widgets-Module#widget-class  
 [elist class ref]: Widgets-Module#elist-class  

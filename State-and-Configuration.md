@@ -20,7 +20,7 @@ def create(widget):
     widget.state.x = 1  
   
     widget.globals('x')  
-    #sets 'x' var in global scope  
+    # sets 'x' var in global scope  
     widget.state.x = 2  
   
     # 'x' is still global  
@@ -37,7 +37,7 @@ def create(widget):
 ...  
 ```  
 
-Additionaly, `get` and `setdefault` methods are available.  
+Additionally, `get` and `setdefault` methods are available.  
 #### ͏
 > [!WARNING]  
 > `setdefault` is considered a write operation and therefore shadowing does not occur.  
@@ -62,10 +62,10 @@ def update(widget, views):
     print(widget.state.get('y')) # prints None  
   
     # sets local x to 2 although x is already available in nonlocal scope  
-    widget.setdefault('x', 2)  
+    widget.state.setdefault('x', 2)  
   
     # x remains 2 because x exists in the same scope (locals)  
-    widget.setdefault('x', 3)  
+    widget.state.setdefault('x', 3)  
   
     # local x (2) shadows nonlocal x (1)  
     print(widget.state.get('x')) # prints 2  
@@ -74,7 +74,7 @@ def update(widget, views):
     widget.nonlocals('x')  
   
     # x remains 1 because x exists in the same scope (nonlocals)  
-    widget.setdefault('x', 4)  
+    widget.state.setdefault('x', 4)  
   
     # nonlocal x is used  
     print(widget.state.get('x')) # prints 1  
@@ -133,11 +133,11 @@ def create(widget):
 ### Configurations  
 When calling [`register_widget`][register_widget ref], a widget can declare configurations.  
 Configurations make the widget customizable by users without requiring them to modify the code.  
-Configurations values are read only and can only be changed in the [configurations tab][configuration tab ref].  
+Configuration values are read only and can only be changed in the [configurations tab][configuration tab ref].  
 Configurations are initially set for all widget instances but can be selectively overridden for every instance.  
 Configuration values can be edited in json format or in raw form (by using the `_nojson` suffix).  
-Use [`widget.config`][widget.config ref] to read configuration values (json loads is applied, `None` if failed to loads).  
-Use [`widget.raw_config`][widget.config ref] to read raw configuration values (str, no json loads is applied).  
+Use [`widget.config`][widget.config ref] to read configuration values (`json.loads` is applied, `None` if `loads` fails).  
+Use [`widget.raw_config`][widget.config ref] to read raw configuration values (str, no `json.loads` is applied).  
 See [bit payoff example][bit payoff example ref].  
 
 ```py  
@@ -153,7 +153,7 @@ register_widget('config_example', create, config=dict(text='hello world'))
 ```  
 
 #### Global Configurations  
-Same as a the configurations above but visible to all widgets (and also customizable per widget instance).  
+Same as the configurations above but visible to all widgets (and also customizable per widget instance).  
 This is useful for common settings like background color or language.  
 Declare a global configuration using [`widget.declare_global_config`][widget.declare_global_config ref]
 Access via [`widget.global_config`][widget.config ref] and [`widget.raw_global_config`][widget.config ref].  

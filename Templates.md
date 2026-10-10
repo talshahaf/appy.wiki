@@ -17,7 +17,7 @@ This is meant to be called in the widget's [update callback][update callback ref
 > If an error occurs during the update operation, the refresh button will not become visible after [reloading][reloading ref] unless `refresh_button_update_func` is called.  
 
 ## Editable  
-#### `Editable(title='', hint='', options=list[str] | None = None, emptytext='_', dialog_format_hook=None, result_format_hook=None, state_name=None, widget=None, presets: list[EditablePreset] | None = None, **kwargs)`  
+#### `Editable(title='', hint='', options: list[str] | None = None, emptytext='_', dialog_format_hook=None, result_format_hook=None, state_name=None, widget=None, presets: list[EditablePreset] | None = None, **kwargs)`  
 A [TextView][textview ref] element that opens a dialog on click that enables editing its text.  
 `title` and `hint` are the same as in [`show_dialog`][show_dialog ref].  
 If `options` is set, the dialog only allows choosing from these options.  
@@ -32,7 +32,7 @@ If `None` is returned, the dialog will not be launched.
 An example usage for this is to display a number with a percent sign but stripping it before a dialog is launched so that only the number is editable.  
 
 #### `result_format_hook(text, widget)`  
-Called after the dialog is launched with the value entered in the dialog as `text`, expected to return the value that will be displayed.  
+Called after the dialog is dismissed with the value entered in the dialog as `text`, expected to return the value that will be displayed.  
 If `None` is returned, the previous value is used.  
 An example usage for this is to add a percent sign to the displayed text after the user entered a number in the dialog.  
 
@@ -68,10 +68,10 @@ An alternative to [`register_widget`][register_widget ref] for creating a single
 * `initial_value` - If supplied, `adapter` will be called with `initial_value` when creating the widget. This is useless if `initial_refresh` is enabled.  
 * `last_update` - If this is enabled, an additional text element will be added displaying the last successful refresh datetime.  
 * `direction` - Can be either `'left'` or `'right'`. Determines where the [refresh button][refresh_button ref] is placed.  
-* `create_hook` - Called after setting up the ui to allow for ui customization (See [crypto example][crypto example ref]).  
-* `update_hook` - Called after refreshing the text (on_refresh + adapter) to allow for ui customization.  
+* `create_hook` - Called after setting up the UI to allow for customization (See [crypto example][crypto example ref]).  
+* `update_hook` - Called after refreshing the text (on_refresh + adapter) to allow for UI customization.  
 * `config_change_hook` - Called when the widget's configuration is changed (same as the `on_config` argument to [`register_widget`][register_widget ref]). Unless this function returns `True`, configuration change also triggers a refresh.  
-* `settings_action_hook` - Called when the widget's custom action is selected from it's config menu (same as the `on_settings_action` argument to [`register_widget`][register_widget ref]). Unless this function returns `True`, the custom action also triggers a refresh.  
+* `settings_action_hook` - Called when the widget's custom action is selected from its config menu (same as the `on_settings_action` argument to [`register_widget`][register_widget ref]). Unless this function returns `True`, the custom action also triggers a refresh.  
 
 ## Updating list  
 #### `updating_list(name, initial_values=None, on_refresh=None, background=True, adapter=None, initial_refresh=None, timeout=None, interval=None, last_update=True, direction='right', config=None, config_description=None, create_hook=None, update_hook=None, config_change_hook=None, on_share=None, on_app=None, settings_action_hook=None, debug=None)`  
@@ -82,16 +82,16 @@ Same as [`updating_text`][updating_text ref] except:
 * `adapter` will be called on each element in that list (`initial_values` or `on_refresh` return value) with an [`elist`][elist ref] containing a single textview (See [collection children][collection children ref]). `adapter` can modify that list to customize list items.  
 
 > [!NOTE]  
-> `updating_text` and `updating_list` automatically handle [`reset_refresh_buttons_if_needed`][reset_refresh_buttons_if_needed ref].  
+> `updating_text` and `updating_list` automatically handle [`refresh_button_update_func`][refresh_button_update_func ref].  
 
 ## Auto grid placement  
 #### `grid_of(elements, orientation='horizontal', alignment='center', padding_top=0, padding_left=0, padding_right=0, padding_bottom=0, min_element_width=None, max_element_width=None, min_element_height=None, max_element_height=None, **grid_attributes)`  
 Place `elements` in a responsive grid, see [stocklist example][stocklist example ref].  
-returns a list of elements containing `elements` and additional [vars][Var ref].  
+Returns a list of elements containing `elements` and additional [vars][Var ref].  
 > [!IMPORTANT]  
 > The return value of this function must be added to the widget's element list.  
 
-Elements are placed in horizontal/vertical rows that fits the grid size.  
+Elements are placed in horizontal/vertical rows that fit the grid size.  
 All rows except for the last one contain the same number of elements.  
 `orientation` can be 'horizontal' or 'vertical'.  
 `alignment` can be 'start', 'end', 'center', 'left', 'right', 'top', 'bottom'.  
@@ -105,8 +105,8 @@ All rows except for the last one contain the same number of elements.
 [reloading ref]: Widget-Control#update  
 [register_widget ref]: Widget-Control#register_widget  
 [refresh_button ref]: #refresh-button  
-[background ref]: Widgets-Module#backgroundnamenone-colornone-drawablenone  
-[reset_refresh_buttons_if_needed ref]: #reset_refresh_buttons_if_neededwidget-views  
+[background ref]: Widgets-Module#backgroundwidgetnone-namenone-colornone-drawablenone  
+[refresh_button_update_func ref]: #refresh_button_update_funcwidget-views  
 [elist ref]: Widgets-Module#elist-class  
 [updating_text ref]: #updating-text  
 [collection children ref]: Elements#collection-attributes  

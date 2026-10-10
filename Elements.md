@@ -14,7 +14,7 @@ Available non-collection elements are:
 * [AnalogClock][AnalogClock ref]  
 * [RelativeLayout][RelativeLayout ref]  
 
-Collections are elements which displays their children in various ways.  
+Collections are elements which display their children in various ways.  
 Available collections are:  
 * [GridView][GridView ref]  
 * [AdapterViewFlipper][AdapterViewFlipper ref]  
@@ -113,7 +113,7 @@ register_widget('collections2', create)
 > ```  
 
 > [!NOTE]  
-> Collection children can reference its parent [layout attributes][layout attributes ref] using [widget attributes][widget attributes ref].  
+> Collection children can reference their parent [layout attributes][layout attributes ref] using [widget attributes][widget attributes ref].  
 
 
 > [!IMPORTANT]  
@@ -126,7 +126,7 @@ If a tuple is passed, the first element is the callable object and the second el
 The tuple must be picklable.  
 
 ### Async callbacks  
-If the callable object is an [coroutine][async def ref], it is automatically handled depending on whether the caller is a coroutine itself or not.  
+If the callable object is a [coroutine][async def ref], it is automatically handled depending on whether the caller is a coroutine itself or not.  
 This allows passing of async functions to every function with callbacks such as [`register_widget`][register_widget ref], [`post`][post ref] and [timer functions][timers ref].  
 If you need to disable this behaviour, use [`call_general_function_no_async_run`][call_general_function_no_async_run ref].  
 
@@ -146,7 +146,7 @@ register_widget('callbacks', (create, dict(a=1, b=2)), (update, dict(c=3, d=4)))
 ```  
 
 ## Position and size  
-Each element's position and size are determined using it's layout attributes.  
+Each element's position and size are determined using its layout attributes.  
 Each layout attribute is some function of other layout attributes (any element's layout attribute).  
 Available layout attributes are:  
 * `width`  
@@ -211,9 +211,9 @@ btn2.top = btn1.bottom + 30
 Which results in:  
 ![inverted attributes wrong][inverted attributes wrong image]  
 
-The problem here is that `btn1.bottom` is the distance from the bottom of `btn1` to the bottom of the widget and `btn2.top` is the distance from the top of btn1 from the top of the widget.  
+The problem here is that `btn1.bottom` is the distance from the bottom of `btn1` to the bottom of the widget and `btn2.top` is the distance from the top of btn2 from the top of the widget.  
 To solve this every layout attribute has an inverted counterpart prefixed with 'i'.  
-For example: `btn1.ibottom` is the distance from the top of the widget to the bottom of `btn1` (as opposed `btn1.bottom`, which is the distance from the bottom of the widget to the bottom of `btn1`).  
+For example: `btn1.ibottom` is the distance from the top of the widget to the bottom of `btn1` (as opposed to `btn1.bottom`, which is the distance from the bottom of the widget to the bottom of `btn1`).  
 Referencing this in `btn2.top` gives us exactly what we wanted above.  
 ```py  
 ...  
@@ -250,7 +250,7 @@ def create(widget):
     btn1.hcenter = widget.hcenter  
     btn2.hcenter = widget.hcenter  
     # center around the vertical center without overlapping  
-    btn1.bottom = widget.ivcenter  
+    btn1.bottom = widget.vcenter  
     btn2.top = widget.vcenter  
     return [btn1, btn2]  
 
@@ -298,6 +298,7 @@ def create(widget):
     image.adjustViewBounds = True  
     # image width will be half the width of the widget but not wider than 400 pixels.  
     image.width = AttributeValue.min(400, widget.width / 2)  
+    return [image]  
   
 register_widget('attribute functions example', create)  
 ```  
@@ -314,11 +315,11 @@ def create_novar(widget):
     btns = [Button(text=f'btn{i}', vcenter=widget.vcenter) for i in range(10)]  
     
     # calculate how many fit on screen  
-    num_visible = widget.width / btn[0].width  
+    num_visible = widget.width / btns[0].width  
     
     for i, btn in enumerate(btns):  
         # arrange them side by side moving invisible ones out of range  
-        btn.left = (i * btn[0].width).if_(i < num_visible).else_(widget.width)  
+        btn.left = (i * btns[0].width).if_(i < num_visible).else_(widget.width)  
     
     return btns  
     
@@ -327,16 +328,16 @@ def create_withvar(widget):
     btns = [Button(text=f'btn{i}', vcenter=widget.vcenter) for i in range(10)]  
     
     # calculate how many fit on screen  
-    num_visible = Var(widget.width / btn[0].width)  
+    num_visible = Var(widget.width / btns[0].width)  
     
     for i, btn in enumerate(btns):  
         # arrange them side by side moving invisible ones out of range  
-        btn.left = (i * btn[0].width).if_(i < num_visible).else_(widget.width)  
+        btn.left = (i * btns[0].width).if_(i < num_visible).else_(widget.width)  
     
     # Remember to include variables in the element list so they can be referenced.  
     return [*btns, num_visible]  
 
-register_widget('attribute variables example', create)  
+register_widget('attribute variables example', create_withvar)  
 ```  
 
 > [!IMPORTANT]  
@@ -344,7 +345,7 @@ register_widget('attribute variables example', create)
 
 ### Debugging attribute calculation  
 Attributes computation trees can get very complicated.  
-Adding `.debug(name)` to the attribute will cause it's calculated value to be printed to logcat during computation.  
+Adding `.debug(name)` to the attribute will cause its calculated value to be printed to logcat during computation.  
 ```py  
 ...  
   
@@ -368,7 +369,7 @@ Will print `Debug attribute (name: null, id: ..., attr: WIDTH): image width = 40
 
 ### Style  
 Styling of `Button` and `ImageButton` is available using the `style` attribute.  
-The button styles were inspired from [bootstrap][bootstrap ref].  
+The button styles were inspired by [bootstrap][bootstrap ref].  
 Available button styles are:  
 * `{name}`  
 * `outline_{name}`  
@@ -412,8 +413,8 @@ Available alignments are:
 > In order to properly use this option both width and height must be properly defined explicitly or implicitly (using left+right/top+bottom respectively).  
 
 ### Tint and background  
-* `tint(int)` - 0xAARRGGBB (you can use [Widget.color][Widget.color ref])  
-* `backgroundTint(int)` - 0xAARRGGBB (you can use [widget.color][widget.color ref])  
+* `tint(int)` - 0xAARRGGBB (you can use [widgets.color][widgets.color ref])  
+* `backgroundTint(int)` - 0xAARRGGBB (you can use [widgets.color][widgets.color ref])  
 
 ### Shadow  
 Adds a limited shadow effect to text (see [shadow attributes][shadow ref]).  
@@ -437,14 +438,12 @@ Use [RelativeLayout][RelativeLayout ref] with background to create shape element
     image.backgroundResource = java.clazz.appy.R.drawable().rounded_rect  
   
     # since tint uses a color filter, a tint color with alpha is not the same as setting the alpha.  
-    image.tint = Widget.color(r=255, a=128)  
+    image.tint = widgets.color(r=255, a=128)  
     # the image itself is half visible  
     image.alpha = 128  
   
-    # yellow background  
-    image.backgroundTint = Widget.color(r=255, g=255)  
     # faint yellow background  
-    image.alpha = 50  
+    image.backgroundTint = widgets.color(r=255, g=255, a=50)  
 ```  
   
 [elist ref]: Widgets-Module#elist-class  
@@ -466,7 +465,7 @@ Use [RelativeLayout][RelativeLayout ref] with background to create shape element
 [state ref]: State-and-Configuration#state  
 [bootstrap ref]: https://getbootstrap.com/docs/4.0/components/buttons/  
 [download_resource ref]: Widgets-Module#download_resourceurl  
-[Widget.color ref]: Widgets-Module#color-r0-g0-b0-a255  
+[widgets.color ref]: Widgets-Module#colorr0-g0-b0-a255-or-colorname-a255  
 [ImageView ref]: Element-Types-and-Methods#imageview-extends-view  
 [ImageButton ref]: Element-Types-and-Methods#imagebutton-extends-imageview  
 [TextView ref]: Element-Types-and-Methods#textview-extends-view  

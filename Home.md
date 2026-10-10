@@ -1,6 +1,6 @@
 ## Overview
 
-With Appy you can create widgets in python. Giving you the power to make small utilities for you homescreen with ease.  
+With Appy you can create widgets in python. Giving you the power to make small utilities for your homescreen with ease.  
 
 ## Installation  
 

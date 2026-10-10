@@ -54,9 +54,9 @@ View and manage all active [timers][timer ref]. Useful for debugging.
 ## Crashes tab  
 View all crashes and stacktraces. You can also export them to a zip file.  
 
-## Settings tab:  
-* Size factor. Used to correct wrong sized widgets, can be configured globaly or for specific widgets.  
-* Width and height corrections. Used to correct wrong widget measurements reported by the widget provider, can be configured globaly or for specific widgets.  
+## Settings tab  
+* Size factor. Used to correct wrong sized widgets, can be configured globally or for specific widgets.  
+* Width and height corrections. Used to correct wrong widget measurements reported by the widget provider, can be configured globally or for specific widgets.  
 * Auto reload python files.  
 * Debug bounding boxes. Add bounding boxes to all elements of all widgets, used to debug element placements and sizes.  
 * Disable or enable [GIL][gil ref] in python (GIL disabled by default).  

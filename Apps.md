@@ -9,15 +9,7 @@ The [`create`][create ref] callback passed to [`register_widget`][register_widge
 
 ### `on_app` Callback  
 [`on_app`][on_app ref] is an optional callback to [`register_widget`][register_widget ref].  
-If supplied and the widget was added as an app, it will be called after [`create`][create ref] to setup the app's attributes: title and icon.  
-- title (str) - Display name, if not supplied the widget name is used.  
-- icon (bytes or [PIL.Image][pil image ref]) - app icon, if not supplied the default appy icon is used. The icon should be a square and relatively small (At most 128x128).  
-
-[`on_app`][on_app ref] can return either:  
-- a title (str)  
-- an icon (bytes or [PIL.Image][pil image ref])  
-- a tuple (title, icon)  
-- a dict {'title': title, 'icon': icon}  
+If supplied and the widget was added as an app, it will be called after [`create`][create ref] to setup the app's attributes: title and icon. See [`on_app`][on_app ref] for more details.  
 
 ### Shortcuts  
 Apps can also have homescreen shortcuts for easier access.  

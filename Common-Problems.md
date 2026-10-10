@@ -1,7 +1,7 @@
 Below is a list of common problems when using and developing with Appy:  
 
 ### Widget content is overlapping/too large  
-Widgets appear differently depending on your screen resolution and display setting.  
+Widgets appear differently depending on your screen resolution and display settings.  
 The easiest way to solve this is to either make the widget larger or configure a different size factor for that widget in the [settings][settings ref] tab.  
 
 ### Widget content on the edges is not visible / widget content does not take all of its available space  
@@ -16,7 +16,7 @@ You can view the last unhandled exception for a loaded file in the [files tab][f
 It's best to start from the bottom of the trace and work your way up.  
 
 Most common errors include:  
-- Setting a non existant [property][element properties ref] on an [element][elements ref] or passing a wrong type to that property.  
+- Setting a non existent [property][element properties ref] on an [element][elements ref] or passing a wrong type to that property.  
 - Passing a wrong type to a java method.  
 
 ### Code updates and `create`  

@@ -1,5 +1,5 @@
 The appy.java module allows full interaction with the android java frameworks.  
-the only limitation is the inability to create a new class. However, you can implement an interface.  
+The one limitation is the inability to create a new class. However, you can implement an interface.  
 
 ## new and clazz  
 The appy.java module exports two objects, [`new`][new ref] and [`clazz`][clazz ref]:  
@@ -65,17 +65,17 @@ str2 = StringBuilder('goodbye world')
 ```java  
 package a.b;  
 public class B {  
-    # to demonstrate static field access  
+    // to demonstrate static field access  
     public static int a = 10;  
-    # and non-static field access  
+    // and non-static field access  
     public int b = 20;  
       
-    # calling a static method  
+    // calling a static method  
     public static int getA() {  
         return a;  
     }  
       
-    # calling a non-static method  
+    // calling a non-static method  
     public int getB() {  
         return b;  
     }  
@@ -91,7 +91,7 @@ public class B {
     }  
       
     public void setB(Long value) {  
-        b = (int)value;  
+        b = value.intValue();  
         a = 3;  
     }  
 }  
@@ -159,7 +159,7 @@ print(dir(b)) # prints ['a', 'b', 'getA', 'getB', 'setB']
 * Auto upcasting and unpacking for objects: a method returning `Object` which happens to be a `Long` (packed long) will be converted to python `int`.  
 
 ## Class of object  
-you can get the object's class instance by using the invert operator (`~`):  
+You can get the object's class instance by using the invert operator (`~`):  
 ```py  
 from appy.java import new  
 b = new.a.b.B()  
@@ -180,16 +180,16 @@ b2 = B()
 > ```  
 
 ## Method Overloading and Explicit Casting  
-Java allows for multiple methods to have the same name as long as they different number of arguments or different argument types.  
+Java allows for multiple methods to have the same name as long as they have different number of arguments or different argument types.  
 Java also allows for auto type conversions when calling methods:  
-  * downcasting  
+  * widening  
     * `int` -> `long`  
     * `float` -> `double`  
   * auto packing/unpacking  
     * `Integer` -> `int`  
     * `long` -> `Long`  
 
-And since python has much less primitive types, some overloading are inaccessible unless explicit casting is used:  
+And since python has much less primitive types, some overloads are inaccessible unless explicit casting is used:  
 #### Primitive Casting:  
 Assuming [a.b.B class][a.b.B class ref] exists,  
 ```py  
@@ -245,7 +245,7 @@ b_arr3 = B_arr(3)
 
 # make an array of b (length 1) given an existing instance of b  
 b = new.a.b.B()  
-# get it's class  
+# get its class  
 B = ~b  
 # get the array class of that class  
 B_arr = B[()]  
@@ -255,7 +255,7 @@ b_arr4 = B_arr([b])
 # multidimensional  
 matrix = jlong[()][()]([jlong[()]([1,2,3]),  
                         jlong[()]([4,5,6]),  
-                        jlong[()]([7,8,9])]  
+                        jlong[()]([7,8,9])])  
 # get the B matrix class to build a B matrix later  
 B_matrix = clazz.a.b.B[()][()]()  
 ```  
@@ -270,7 +270,7 @@ print(arr[2]) # prints 3
 arr[2] = 4  
 print(arr[2]) # prints 4  
 
-print(arr[1:4]) # prints [2, 3, 4]  
+print(arr[1:4]) # prints [2, 4, 4]  
 arr[1:4] = [8, 8, 8]  
 # print(arr) will not print the elements  
 print(list(arr[:])) # prints [1, 8, 8, 8, 5, 6]  
@@ -295,7 +295,7 @@ These arrays also have the method `value()` that converts them into a suitable p
 from appy.java import new, jbyte, jchar, Null  
 
 byte_array = jbyte[()](b'12345')  
-char_array = jbyte[()]('12345')  
+char_array = jchar[()]('12345')  
 print(byte_array.value()) # prints b'12345'  
 print(char_array.value()) # prints 12345  
 
@@ -323,7 +323,7 @@ else:
 ```  
 
 ## Generics  
-Generics in java exists only in compile time.  
+Generics in java exist only at compile time.  
 At runtime, all is considered an `Object` instance.  
 For example, `ArrayList<Integer>` is `ArrayList<Object>` at runtime, and casting is performed when fetching elements.  
 Casting can throw an exception (`ClassCastException`).  
@@ -367,20 +367,19 @@ new.java.lang.Thread(MyRunnable()).start()
 > The wrapper object forwards all accesses to the underlying class. It can also be directly accessed using `.__pythonobj__`.  
 
 ## Android  
-Many android methods require a valid Context instance. the [`widgets.java_context`][widgets.java_context ref] method will retrieve the appy Service (which is a valid android `Context`).  
+Many android methods require a valid Context instance. The [`widgets.java_context`][widgets.java_context ref] method will retrieve the appy Service (which is a valid android `Context`).  
 
 Since extending a class is not supported, registering a broadcast receiver is done using `appy.BroadcastInterfaceBridge` which extends `BroadcastReceiver` and calls a supplied `appy.BroadcastInterface` which can be implemented:  
 ```py  
-import time  
 from appy.java import implements, override, clazz, new  
 from appy.widgets import java_context  
 
 class Receiver(implements(clazz.appy.BroadcastInterface())):     
-    @java.override  
+    @override  
     def onReceive(*args, **kwargs):  
         print('got intent!')  
          
-intentFilter = java.new.android.content.IntentFilter(java.clazz.android.content.Intent().ACTION_USER_PRESENT)  
+intentFilter = new.android.content.IntentFilter(clazz.android.content.Intent().ACTION_USER_PRESENT)  
 bridge = new.appy.BroadcastInterfaceBridge(Receiver())  
 java_context().registerReceiver(bridge, intentFilter)  
 
@@ -391,8 +390,8 @@ def __del__():
 
 See [user present example][user present example ref]  
 > [!NOTE]  
-> When a python file gets unloaded (from the files screen), a module can define [`__del__`][__del__ ref] which will be called when the module gets unloaded  
-> This should be used only for java clean-ups, such as unregistering broadcast receivers  
+> When a python file gets unloaded (from the files screen), a module can define [`__del__`][__del__ ref] which will be called when the module gets unloaded.  
+> This should be used only for java clean-ups, such as unregistering broadcast receivers.  
 
 > [!CAUTION]  
 > **There is no guarantee that [`__del__`][__del__ ref] will be called (only when the user explicitly deletes the python file)**  

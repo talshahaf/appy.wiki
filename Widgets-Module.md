@@ -13,7 +13,7 @@ Access [global configuration dict][global configurations ref] using the `global_
 Similar to [element layout attributes][layout attributes ref], representing the element's parent, either its container or the entire widget.  
 All attributes except width and height are 0.  
 All element attributes are available.  
-Can also be globaly accessed using `widgets.parentattributes`.  
+Can also be globally accessed using `widgets.parentattributes`.  
 
 #### Whole attributes  
 In order to access the entire widget's dimensions while inside a container, use `whole`  
@@ -67,7 +67,7 @@ See [timers][timer ref].
 * `set_last_error(error: str | BaseException)` - Set the last error message for this widget, useful if you want to report an error but can still continue.  
 * `set_file_error(error: str | BaseException)` - Similar to `set_last_error` but the error will be associated with the entire python file instead of this specific widget instance.  
 * `set_settings_action_text(text)` - Set the custom action display text for this widget's configure dialog. See also [`on_settings_action`][on_settings_action ref].  
-* `views_snapshot()` - Gets a read-only element list snaphot similar to the `views` argument in [widget callbacks][register_widget common arguments ref]. Useful in contexts where the `views` argument is unavailable (such as accessing it from another widget instance).  
+* `views_snapshot()` - Gets a read-only element list snapshot similar to the `views` argument in [widget callbacks][register_widget common arguments ref]. Useful in contexts where the `views` argument is unavailable (such as accessing it from another widget instance).  
 * `description` - Read-only, a line describing this specific widget instance displayed in Appy's widget select menus. Can be used to manually implement a widget selection dialog.  
 * `title` - Get or set this widget's app title. (See [on_app callback][on_app callback ref]).  
 
@@ -85,7 +85,7 @@ See [timers][timer ref].
 Downloads a resource from url.  
 Returns the local path to the resource.  
 This function blocks.  
-Use the `file_uri` function when passing the url to element's `uri*` attributes.  
+Use the `file_uri` function when passing the url to element's `*URI` attributes.  
 
 ```py  
 from appy import widgets  
@@ -131,7 +131,7 @@ Returns a tuple: `(list of approved permissions, list of denied permissions)`.
 
 #### `request_config_change(config, all_widgets=False, timeout=None)`  
 Display a config change popup for the supplied config key.  
-If `all_widgets` is `True`, the config popup will let the user to change the widget config for all instances (See [Configuration][configuration ref]).  
+If `all_widgets` is `True`, the config popup will let the user change the widget config for all instances (See [Configuration][configuration ref]).  
 If `all_widgets` is `False`, the config popup will be set to change the configuration of that specific widget by default but will still allow the user to change the configuration for all instances as well.  
 This function blocks until the user is done, but no more than `timeout` seconds (if given).  
 
@@ -154,26 +154,26 @@ If `all_widgets` is `False`, go to the configuration screen of this specific wid
 This function does not block.  
 
 #### `start_global_config_activity(all_widgets=False)`  
-Same as above, but displays the [global configuration][global configurations ref] configuration screen instead.  
+Same as above, but displays the [global configuration][global configurations ref] screen instead.  
 Can be called as a static method as well, but doing so would automatically set `all_widgets=True`.  
 
 <h4 id="show_dialog"></h4>  
 
 #### `show_dialog(title, text, buttons=('Yes', 'No'), edittexts: tuple[DialogEditText, ...] | DialogEditText = tuple(), icon_res=None, timeout=None)`  
 Show a dialog to the user, optionally with editable text boxes or option selectors.  
-`edittexts`: a single `DialogEditText(initial_text='', hint='', options=None)` object or a tuple of it.  
+`edittexts`: a single `DialogEditText(initial_text='', hint='', options=None)` object or a tuple of them.  
 If `options` is not `None`, the corresponding text box will not be editable and the user will be able to choose between the given options.  
 This function returns either `button_index` or `(button_index, texts...)`  
 `button_index` is the button index that the user clicked on or `-1` if the dialog was cancelled.  
 `texts` are the values of the editable text boxes.  
-This function block until the user reacts to the dialog, but no more than `timeout` seconds (if given).  
+This function blocks until the user reacts to the dialog, but no more than `timeout` seconds (if given).  
 
 #### `show_option_dialog(title, options: tuple[str | tuple[str, str], ...], timeout=None)`  
 Show an option dialog to the user.  
 If an options element is a single `str`, it is the text to display as that option.  
 If an options element is a pair, the first `str` is the text to display. If the user picks this option, a confirmation dialog will appear with the second `str` as its text.  
 Returns the index of the chosen option or `-1` if the dialog was canceled.  
-This function block until the user reacts to the dialog, but no more than `timeout` seconds (if given).  
+This function blocks until the user reacts to the dialog, but no more than `timeout` seconds (if given).  
 
 #### `show_confirmation(title, text, icon_res=None, timeout=None)`  
 Helper function to show a confirmation dialog to the user.  
@@ -217,7 +217,7 @@ Cancels a notification if it exists. Does nothing if it doesn't.
 #### `restart()`  
 Restart the entire process.  
 
-#### `register_widget(name, create, update=None, config=None)`  
+#### `register_widget(name, create, update=None, config=None, config_description=None, on_config=None, on_share=None, on_app=None, on_settings_action=None, debug=False)`  
 Registers a widget named `name`.  
 See [register_widget][register_widget ref]  
 
@@ -240,7 +240,7 @@ This is used to allow for captures, while keeping `func` serializable.
 > If the callable accepts **kwargs, all arguments and captures will be passed to it.  
 
 #### `call_general_function_no_async_run(func, **kwargs)`  
-Same as `call_general_function` but does not automatically call [`asyncio.run()`][asyncio run ref] if `func` is a [coroutine][async def ref] and the called is not.  
+Same as `call_general_function` but does not automatically call [`asyncio.run()`][asyncio run ref] if `func` is a [coroutine][async def ref] and the caller is not.  
 This should only be used when the normal behaviour is undesired.  
 
 #### `wipe_state()`  
@@ -270,7 +270,7 @@ If `str`, get element by name (first occurrence).
 #### `__delitem__(self, item)`
 If `slice`, deletes elements by slice.  
 If `int`, delete elements by id or by index if id is not found.  
-If `str`, deletes all elements by name (non recursively).  
+If `str`, deletes all elements by name (non-recursively).  
 
 #### `all(self)`  
 Iterate over all elements and their children.  
@@ -279,7 +279,7 @@ Iterate over all elements and their children.
 [user present example ref]: Examples#user-present  
 [interface ref]: Java-Interface#interfaces  
 [configuration ref]: State-and-Configuration#configurations  
-[configuration attributes ref]: #Configurations  
+[configuration attributes ref]: #configurations  
 [global configurations ref]: State-and-Configuration#global-configurations  
 [layout attributes ref]: Elements#position-and-size  
 [state ref]: State-and-Configuration#state  
